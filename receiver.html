@@ -1,0 +1,27 @@
+<html>
+	<head>
+		<meta charset=""UTF-8 />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Iframe</title>
+		
+	</head>
+	<body>
+        <h1 id='head'>This is a sample page.</h1>
+		<div id="mess"></div><br />
+		<button id="btnVid" onclick="mess_to_parent('Message from child')">Change In Parent</button><br />
+    </body>
+</html>
+<script>
+	window.addEventListener("message", function(event) {		
+		if (event.origin == "http://localhost") {
+			//alert(message.data);
+			document.getElementById('head').innerHTML = event.data.type;
+			//window.parent.postMessage("Message from iframe", '*');
+			event.source.postMessage("message from iframe", event.origin);
+		}
+	},false);
+
+	function mess_to_parent(mess) {
+		window.parent.postMessage(mess, '*');
+	}
+	</script>
