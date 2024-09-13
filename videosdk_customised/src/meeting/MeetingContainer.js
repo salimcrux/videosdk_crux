@@ -281,7 +281,7 @@ export function MeetingContainer({ onMeetingLeave }) {
     if (whisperModeParticipantIdRef.current?.senderId === participant.id) {
       setWhisperModeParticipantId(null);
     }
-    if (participantMode !== participantModes.STEALTH) {
+    if (participantMode !== participantModes.STEALTH && participant.metaData.mode !== participantModes.STEALTH) {
       toast(
         `${trimSnackBarText(nameTructed(participant.displayName, 15))} ${
           participantLeftReason === meetingLeftReasons.TAB_BROWSER_CLOSED

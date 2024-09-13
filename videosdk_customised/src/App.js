@@ -80,14 +80,6 @@ const App = () => {
     "only screen and (max-width: 768px)"
   ).matches;
 
-  useEffect(() => {
-    if (isMobile) {
-      window.onbeforeunload = () => {
-        return "Are you sure you want to exit?";
-      };
-    }
-  }, [isMobile]);
-
   // ------------------- Added by Salim ----------------------------// 
   useEffect(() => {  
     setToken(searchParams.get("token")); // uncomment for Agent
@@ -99,7 +91,7 @@ const App = () => {
 
   return (
     <>
-      {isMeetingStarted ? (
+      {isMeetingStarted || (participantMode == "AGENT" && clegId && meetingId && token && !isMeetingLeft) ? (
         <MeetingAppProvider
           clegId={clegId} // Salim
           selectedMic={selectedMic}
@@ -125,6 +117,9 @@ const App = () => {
               //webcamEnabled: webcamOn,
               name: participantName ? participantName : "TestUser",
               multiStream: false,
+              metaData : {
+                mode : participantMode
+              }
             }}
             token={token}
             reinitialiseMeetingOnConfigChange={true}
