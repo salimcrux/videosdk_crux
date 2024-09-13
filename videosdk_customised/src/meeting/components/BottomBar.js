@@ -965,7 +965,7 @@ export function BottomBar({ bottomBarHeight }) {
                               />
                             ) : icon === BottomBarButtonTypes.RECORDING &&
                             (stealthModeClicked ||
-                              participantMode !== 
+                              participantMode === 
                                 participantModes.STEALTH) ? (
                               <RecordingBTN isMobile={isMobile} isTab={isTab} />
                             ) : icon ===
@@ -1007,7 +1007,6 @@ export function BottomBar({ bottomBarHeight }) {
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
           <>
-            <RecordingBTN />
             <RaiseHandBTN isMobile={isMobile} isTab={isTab} />
             <MicBTN />
             <WebCamBTN />
