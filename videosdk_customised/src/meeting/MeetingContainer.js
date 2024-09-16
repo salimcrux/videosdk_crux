@@ -421,15 +421,6 @@ export function MeetingContainer({ onMeetingLeave }) {
     }
   }, [isLandscape]);
 
-  useEffect(() => {
-    window.addEventListener("beforeunload", (event) => {
-      setParticipantLeftReason(meetingLeftReasons.TAB_BROWSER_CLOSED);
-      console.log("participant left because of tab closed");
-      event.preventDefault();
-      event.returnValue = "";
-    });
-  }, []);
-
   return (
     <div
       // style={{ height: windowHeight }}
