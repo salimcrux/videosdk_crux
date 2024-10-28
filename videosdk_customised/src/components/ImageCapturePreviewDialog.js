@@ -84,6 +84,7 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                       ref={canvasRef}
                       id="previewCanvas"
                       className="object-contain h-1/2 w-1/2"
+                      style={{display : "none"}}
                     />
 
                     <Cropper
