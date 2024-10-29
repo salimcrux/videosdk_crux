@@ -1,8 +1,9 @@
 <?php
 	//$token1 = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTY3ODcwNzcxMiwiZXhwIjoxNjc4NzE4NTEyfQ.4xWedLkv6MB3WvJ5d6Dtv0P7Ksid28JVghY092VqruY';
 	//$vidUrl = 'http://localhost:3001/videosdk/?mode=CLIENT&token='.$token;
-	// tested
+
 	$mode = (($_REQUEST)?$_REQUEST['mode']:"" );
+	$clegid = (($_REQUEST)?$_REQUEST['clegid']:"" );
 
 	$curl = curl_init("https://rcvautonew.ipru.co/api/videosdk/get-token/");
 	
@@ -17,7 +18,7 @@
 	$token = str_replace('"', '', curl_exec($curl) );	
 	curl_close($curl);
 
-	$vidUrl = "http://localhost:3001/videosdk/cruxcalls/build/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=$mode&clegid=1qaz2wsx&title=Meeting Title";
+	$vidUrl = "http://localhost:3001/videosdk/cruxcalls/build/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title";
 	//$vidUrl = "http://localhost:3000/videosdkbuild/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=CruxUser22&clegid=1qaz2wsx";
 	//$vidUrl = "http://localhost/videosdk/receiver.html";
 
@@ -146,9 +147,9 @@
 						});
 					}					
 					console.log(event.data.info);
-					document.getElementById('rep').innerHTML = event.data.info;					
+					//document.getElementById('rep').innerHTML = event.data.info;									
 				//}
-			});			
+			});
 
 			let other = null;
 			let features = 'menubar=yes,location=yes,resizable=yes,scrollbars=yes,status=yes,width=900';
@@ -159,9 +160,13 @@
 			// 	let other = window.open(elem, '_blank');	
 			// 	other.focus();							
 			// });
+			function disableBeforeUnload() {
+				window.onbeforeunload = null;
+			}
 
 			function openVidsdk(vidUrl) {
 				//let url = '<?php //echo $vidUrl ?>';	
+				disableBeforeUnload();
 				let elem = document.getElementById("fr").src=vidUrl;	
 				let other = window.open(elem, '_blank');	
 				other.focus();
