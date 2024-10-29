@@ -8,8 +8,8 @@ import { PromoInfographic } from "./PromoInfographic";
 
 function ParticipantGrid({ participantIds, isPresenting, sideBarMode }) {
   const { promoText, promoUrl } = useMeetingAppContext(); // Salim
-  console.log('Text11: ',promoText);
-  console.log('Url11: ',promoUrl);
+  //console.log('Text11: ',promoText);
+  //console.log('Url11: ',promoUrl);
   const isMobile = window.matchMedia(
     "only screen and (max-width: 768px)"
   ).matches;
@@ -122,7 +122,7 @@ const meetingTitle = searchParams.get("title");
                             ? "md:max-w-7xl 2xl:max-w-[1480px] "
                             : "md:max-w-lg 2xl:max-w-2xl"
                         } overflow-clip overflow-hidden  p-1`}
-                      >
+                      > 
                         {participantId == "NULL" ? (
                           <PromoInfographic title={promoText} url={promoUrl}/>
                           // <PromoImage />

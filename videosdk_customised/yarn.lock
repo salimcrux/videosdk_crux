@@ -2123,17 +2123,17 @@
     "@typescript-eslint/types" "5.48.1"
     eslint-visitor-keys "^3.3.0"
 
-"@videosdk.live/js-sdk@0.0.60":
-  version "0.0.60"
-  resolved "https://registry.npmjs.org/@videosdk.live/js-sdk/-/js-sdk-0.0.60.tgz"
-  integrity sha512-HrAgBwwNqLBJF5VNJf95tyxxI58HUvw3450AwesImiGtRRpRdblTw/qlKtixsmDrpgE22iNJxDK4ObHSSUtzrg==
+"@videosdk.live/js-sdk@0.0.96":
+  version "0.0.96"
+  resolved "https://registry.npmjs.org/@videosdk.live/js-sdk/-/js-sdk-0.0.96.tgz"
+  integrity sha512-uEcfkAyKhcctg/RYCnDPaBQjVDZsHF+Eg6aG/+ZEHMp62vYHZbpmw/kxVxMr6Hcq4+fq1LiP2xkrNGEPpayFog==
 
-"@videosdk.live/react-sdk@^0.1.64":
-  version "0.1.64"
-  resolved "https://registry.npmjs.org/@videosdk.live/react-sdk/-/react-sdk-0.1.64.tgz"
-  integrity sha512-BXS3I72u6M1OXxCxlydiIO/eXX8NpQZnhnQotaNgW7imaNGK+gDs/2h4ctayxF7RLEqGq062aMj+mK6en0KEcg==
+"@videosdk.live/react-sdk@^0.1.100":
+  version "0.1.100"
+  resolved "https://registry.npmjs.org/@videosdk.live/react-sdk/-/react-sdk-0.1.100.tgz"
+  integrity sha512-J03ZoD+ZC2EMtdPFLTJjwKsYA07+NhjdHIXZMbOZ/dJwtMkV1MN0WFScsuCmciF82b3pojWcWC9UqwiO0eoKQQ==
   dependencies:
-    "@videosdk.live/js-sdk" "0.0.60"
+    "@videosdk.live/js-sdk" "0.0.96"
     events "^3.3.0"
 
 "@videosdk.live/videosdk-media-processor-web@0.0.12":

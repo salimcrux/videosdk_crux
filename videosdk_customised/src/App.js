@@ -118,7 +118,8 @@ const App = () => {
               name: participantName ? participantName : "TestUser",
               multiStream: false,
               metaData : {
-                mode : participantMode
+                mode : participantMode,
+                clegId : clegId
               }
             }}
             token={token}

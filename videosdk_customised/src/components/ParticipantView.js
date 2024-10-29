@@ -15,6 +15,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
     micOn,
     isLocal,
     mode,
+    metaData
   } = useParticipant(participantId);
 
   const [participantResolution, setParticipantResolution] = useState(null);
@@ -217,6 +218,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           image={image}
           open={showImagePreview}
           setOpen={setShowImagePreview}
+          metaData={metaData}
         />
       )}
       <CornerDisplayName

@@ -9,6 +9,31 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
   const [drawComplete, setDrawComplete] = useState(false);
   const [imageSrc, setImageSrc] = useState(null);
 
+// ***** added by Salim **************************//  
+  const [buttonColor, setButtonColor] = useState("bg-transparent");
+  const [buttonEnabled, setButtonEnabled] = useState(false);
+  const handleColorChange = () => { 
+    setButtonColor("bg-green-800"); // Change this to your desired color
+    setButtonEnabled(true);        // Enable the "Upload" button
+    console.log(buttonColor);
+  };
+  const handleButtonDisabled = () => { 
+    setButtonColor("bg-transparent"); 
+    setButtonEnabled(false);
+  };
+
+  useEffect(() => {
+    //console.log("buttonColor updated:", buttonColor);
+  }, [buttonColor, buttonEnabled]);
+
+  let url = new URL(window.location.href);
+  let searchParams = new URLSearchParams(url.search);
+  //const clegId = metaData.clegId;
+  const clegId = searchParams.get("clegid");
+  const title = searchParams.get("title");
+  const roomid = searchParams.get("roomid");
+// ***********************************************//
+
   useEffect(() => {
     if (open && image) {
       let canvas = canvasRef.current;
@@ -26,6 +51,7 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
         var url = canvas.toDataURL("image/png");
 
         setImageSrc(url);
+        //console.log("Base64 Image Data:", base64ImageData);
 
         setDrawComplete(true);
       }
@@ -46,7 +72,33 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
     if (typeof cropper !== "undefined") {
       setCropData(cropper.getCroppedCanvas().toDataURL());
     }
+
   };
+
+  const saveBase64AsFile = (base64Data) => {
+    const data = {
+      clegid: clegId,
+      title: title,   
+      roomid: roomid,   
+      //image: base64Data.split(',')[1], // Get the base64 encoded part of the image
+      image: base64Data
+    };
+    try {
+        // const response = fetch('http://localhost:3000/base64upload/', {
+        const response = fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)        
+      }).then(() => {
+        alert('Image uploaded successfully!');
+      });
+      
+    } catch (error) {
+      //console.error('Error:', error);
+    }
+  }
 
   return (
     <>
@@ -84,6 +136,7 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                       ref={canvasRef}
                       id="previewCanvas"
                       className="object-contain h-1/2 w-1/2"
+                      style={{display : "none"}}
                     />
 
                     <Cropper
@@ -115,6 +168,7 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                       onClick={() => {
                         setCropButtonClicked(true);
                         getCropData();
+                        handleColorChange();
                       }}
                     >
                       Crop Image
@@ -143,6 +197,7 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                       type="button"
                       className="rounded border border-white bg-transparent px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
                       onClick={() => {
+                        handleButtonDisabled();
                         setOpen(false);
                       }}
                     >
@@ -150,9 +205,13 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                     </button>
                     <button
                       type="button"
-                      className="rounded border border-white bg-transparent px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
+                      disabled={!buttonEnabled}
+                      className={`rounded border border-white ${buttonColor} px-4 py-2 text-sm font-medium text-white hover:bg-gray-700`}
                       onClick={() => {
                         // Here the logic for uploading the captured image needs to be added (on click of Upload)
+                        //saveBase64AsFile(imageSrc, "/pics/imageData.txt");
+                        //saveBase64AsFile(getCropData()); // ------
+                        saveBase64AsFile(cropData);
                         setOpen(false);
                       }}
                     >

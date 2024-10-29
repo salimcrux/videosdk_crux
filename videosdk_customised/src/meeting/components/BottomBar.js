@@ -885,13 +885,18 @@ export function BottomBar({ bottomBarHeight }) {
       className="flex items-center justify-center"
       style={{ height: bottomBarHeight }}
     >
-      <LeaveBTN />
+      {participantMode !== participantModes.AGENT && (
+        <LeaveBTN />
+      )}
+      
       {participantMode === participantModes.STEALTH && <SWITCHSTEALTHMODEBTN />}
 
       {(stealthModeClicked || participantMode !== participantModes.STEALTH) && (
         <>
           <WebCamBTN />
-          <LandscapeModeBTN />
+          {participantMode !== participantModes.AGENT && (
+            <LandscapeModeBTN />
+          )}          
           <MicBTN />
         </>
       )}
@@ -943,7 +948,7 @@ export function BottomBar({ bottomBarHeight }) {
                           >
                             {icon === BottomBarButtonTypes.RAISE_HAND &&
                             (stealthModeClicked ||
-                              participantMode !== participantModes.STEALTH) ? (
+                              participantMode !== participantModes.AGENT) ? (
                               <RaiseHandBTN isMobile={isMobile} isTab={isTab} />
                             ) : icon === BottomBarButtonTypes.SCREEN_SHARE &&
                             (stealthModeClicked ||
@@ -968,13 +973,15 @@ export function BottomBar({ bottomBarHeight }) {
                               participantMode === 
                                 participantModes.STEALTH) ? (
                               <RecordingBTN isMobile={isMobile} isTab={isTab} />
-                            ) : icon ===
-                              BottomBarButtonTypes.MEETING_ID_COPY ? (
-                              <MeetingIdCopyBTN
-                                isMobile={isMobile}
-                                isTab={isTab}
-                              />
-                            ) : icon ===
+                            ) : 
+                            // icon ===
+                            //   BottomBarButtonTypes.MEETING_ID_COPY ? (
+                            //   <MeetingIdCopyBTN
+                            //     isMobile={isMobile}
+                            //     isTab={isTab}
+                            //   />
+                            // ) :
+                            icon ===
                                 BottomBarButtonTypes.SCREEN_SHARE_MODE_BUTTON &&
                               participantMode === participantModes.AGENT ? (
                               <ScreenShareModeBTN />
@@ -1007,10 +1014,14 @@ export function BottomBar({ bottomBarHeight }) {
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
           <>
+          {participantMode === participantModes.CLIENT && (
             <RaiseHandBTN isMobile={isMobile} isTab={isTab} />
+          )}
+            
             <MicBTN />
             <WebCamBTN />
             <ScreenShareBTN isMobile={isMobile} isTab={isTab} />
+            
             {participantMode === participantModes.AGENT && (
               <>
                 <ScreenShareModeBTN />
@@ -1019,8 +1030,9 @@ export function BottomBar({ bottomBarHeight }) {
             )}
             </>
         )}
-
-        <LeaveBTN />
+        {participantMode !== participantModes.AGENT && (
+          <LeaveBTN />
+        )}                
       </div>
 
       <div className="flex items-center justify-center">
