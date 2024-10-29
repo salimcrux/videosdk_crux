@@ -1,2 +1,5 @@
 # Ignore all node_modules folders at any depth
 **/node_modules/
+
+# Ignore pics folder
+pics/
