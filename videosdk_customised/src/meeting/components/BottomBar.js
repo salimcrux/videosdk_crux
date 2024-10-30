@@ -981,11 +981,12 @@ export function BottomBar({ bottomBarHeight }) {
                             //     isTab={isTab}
                             //   />
                             // ) :
-                            icon ===
-                                BottomBarButtonTypes.SCREEN_SHARE_MODE_BUTTON &&
-                              participantMode === participantModes.AGENT ? (
-                              <ScreenShareModeBTN />
-                            ) : icon === BottomBarButtonTypes.END_MEETING &&
+                            // icon ===
+                            //     BottomBarButtonTypes.SCREEN_SHARE_MODE_BUTTON &&
+                            //   participantMode === participantModes.AGENT ? (
+                            //   <ScreenShareModeBTN />
+                            // ) : 
+                            icon === BottomBarButtonTypes.END_MEETING &&
                               participantMode === participantModes.AGENT ? (
                               <EndBTN />
                             ) : null}
@@ -1024,7 +1025,7 @@ export function BottomBar({ bottomBarHeight }) {
             
             {participantMode === participantModes.AGENT && (
               <>
-                <ScreenShareModeBTN />
+                {/* <ScreenShareModeBTN /> */}
                 <EndBTN />
               </>
             )}
