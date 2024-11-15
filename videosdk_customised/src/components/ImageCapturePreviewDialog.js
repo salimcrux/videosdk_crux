@@ -84,19 +84,26 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
       image: base64Data
     };
     try {
-        const response = fetch('http://localhost:3000/videosdk_crux/api/save_image/', {
-        // const response = fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
+        // fetch('http://localhost:3000/videosdk_crux/api/save_image/', {
+        fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json' 
         },
         body: JSON.stringify(data)        
-      }).then(() => {
-        alert('Image uploaded successfully!');
+      }).then((resp) => {        
+        return resp.json();
+      }).then((json) => {
+        console.log(json);
+        if (json.status == 'success') {
+          window.parent.suttle_notify_mini("Image uploaded successfully","upload","green");
+        } else {
+          window.parent.suttle_notify_mini("Image upload failed","upload","red");
+        }
       });
-      
     } catch (error) {
-      //console.error('Error:', error);
+      console.error('Error:', error);
     }
   }
 

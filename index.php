@@ -18,7 +18,8 @@
 	$token = str_replace('"', '', curl_exec($curl) );	
 	curl_close($curl);
 
-	$vidUrl = "http://localhost:3001/videosdk/cruxcalls/build/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title";
+	//$vidUrl = "http://localhost:3001/videosdk/cruxcalls/build/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title";
+	$vidUrl = "http://localhost:3001/webphone/video/build/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title";
 	//$vidUrl = "http://localhost:3000/videosdkbuild/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=CruxUser22&clegid=1qaz2wsx";
 	//$vidUrl = "http://localhost/videosdk/receiver.html";
 
@@ -142,7 +143,7 @@
 						send_to_vidsdk({
 							type: 'virtualBG',
 							data: {
-								vbgUrl: 'https://cdn.videosdk.live/virtual-background/san-fran.jpeg'
+								vbgUrl: '/webphone/images/IPRU_AGENT_BG_1.jpg'
 							}
 						});
 					}					
@@ -188,7 +189,7 @@
 				>
 			</iframe>
 			<!-- <div id="logo"></div> -->
-			<img id="logo" src="imgs/CDPL_TM_Logo.png" alt=""> 
+			<!-- <img id="logo" src="imgs/CDPL_TM_Logo.png" alt="">  -->
 			
 		</div>
 		
