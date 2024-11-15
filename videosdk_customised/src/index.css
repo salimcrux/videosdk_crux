@@ -46,6 +46,10 @@ div .button {
   object-fit: contain;
   overflow:hidden
 }
+/* .video-cover{
+  object-fit: contain;
+} */
+ 
 textarea:focus{
   outline: none;
   border-color: none;

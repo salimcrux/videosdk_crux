@@ -138,11 +138,11 @@ export const MobileIconButton = ({
         style={{ zIndex: 999 }}
         className={`${
           tooltipShow ? "" : "hidden"
-        } overflow-hidden flex flex-col items-center justify-center pb-1`}
+        } overflow-hidden flex flex-col items-center justify-center pb-1 text-sm` }
         ref={tooltipRef}
       >
         <div className={"rounded-md p-1.5 bg-black "}>
-          <p className="text-base text-white ">{tooltipTitle || ""}</p>
+          <p className="text-sm text-white ">{tooltipTitle || ""}</p>
         </div>
       </div>
     </>

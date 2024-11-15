@@ -163,8 +163,8 @@ const OutlineIconTextButton = ({
         } overflow-hidden flex flex-col items-center justify-center pt-1`}
         ref={tooltipRef}
       >
-        <div className={"rounded-md p-1.5 bg-black "}>
-          <p className="text-base text-white ">{tooltipTitle || ""}</p>
+        <div className={"rounded-md  bg-black "}>
+          <p className="text-sm text-white ">{tooltipTitle || ""}</p>
         </div>
       </div>
     </>

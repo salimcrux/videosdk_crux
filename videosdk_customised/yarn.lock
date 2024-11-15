@@ -1070,6 +1070,16 @@
   resolved "https://registry.npmjs.org/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz"
   integrity sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==
 
+"@coreui/icons-react@^2.3.0":
+  version "2.3.0"
+  resolved "https://registry.npmjs.org/@coreui/icons-react/-/icons-react-2.3.0.tgz"
+  integrity sha512-s4jjCrtHnqnu30GLcfDbtWxEaB7imBQ5E6w89JzP5Jd6EV6o38tR0RNix4nXRubayJKAvIjlwZWOKEFNG0NM7Q==
+
+"@coreui/icons@^3.0.1":
+  version "3.0.1"
+  resolved "https://registry.npmjs.org/@coreui/icons/-/icons-3.0.1.tgz"
+  integrity sha512-u9UKEcRMyY9pa4jUoLij8pAR03g5g6TLWV33/Mx2ix8sffyi0eO4fLV8DSTQljDCw938zt7KYog5cVKEAJUxxg==
+
 "@csstools/normalize.css@*":
   version "12.0.0"
   resolved "https://registry.npmjs.org/@csstools/normalize.css/-/normalize.css-12.0.0.tgz"
@@ -2123,17 +2133,17 @@
     "@typescript-eslint/types" "5.48.1"
     eslint-visitor-keys "^3.3.0"
 
-"@videosdk.live/js-sdk@0.0.96":
-  version "0.0.96"
-  resolved "https://registry.npmjs.org/@videosdk.live/js-sdk/-/js-sdk-0.0.96.tgz"
-  integrity sha512-uEcfkAyKhcctg/RYCnDPaBQjVDZsHF+Eg6aG/+ZEHMp62vYHZbpmw/kxVxMr6Hcq4+fq1LiP2xkrNGEPpayFog==
+"@videosdk.live/js-sdk@0.0.99":
+  version "0.0.99"
+  resolved "https://registry.npmjs.org/@videosdk.live/js-sdk/-/js-sdk-0.0.99.tgz"
+  integrity sha512-j1/Hu0+hC6WTUNE0cSNTS0spi7Ab9mzdBQj4u2y90/e1OMxhc2AEUNHEGU5h0Wd8ia2e7zcp4i6H1sABvnEvSA==
 
-"@videosdk.live/react-sdk@^0.1.100":
-  version "0.1.100"
-  resolved "https://registry.npmjs.org/@videosdk.live/react-sdk/-/react-sdk-0.1.100.tgz"
-  integrity sha512-J03ZoD+ZC2EMtdPFLTJjwKsYA07+NhjdHIXZMbOZ/dJwtMkV1MN0WFScsuCmciF82b3pojWcWC9UqwiO0eoKQQ==
+"@videosdk.live/react-sdk@^0.1.103":
+  version "0.1.103"
+  resolved "https://registry.npmjs.org/@videosdk.live/react-sdk/-/react-sdk-0.1.103.tgz"
+  integrity sha512-c/OvvVtugASXu4z7tFFGz+ZF8fqs8Rl4v7tUDcneWLLIgyNXu/lYF0C89LCRENC5eoRa326RUmEkLppdYJo3lw==
   dependencies:
-    "@videosdk.live/js-sdk" "0.0.96"
+    "@videosdk.live/js-sdk" "0.0.99"
     events "^3.3.0"
 
 "@videosdk.live/videosdk-media-processor-web@0.0.12":
@@ -4576,6 +4586,11 @@ fs.realpath@^1.0.0:
   resolved "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz"
   integrity sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw==
 
+fsevents@^2.3.2, fsevents@~2.3.2:
+  version "2.3.2"
+  resolved "https://registry.npmjs.org/fsevents/-/fsevents-2.3.2.tgz"
+  integrity sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==
+
 function-bind@^1.1.1:
   version "1.1.1"
   resolved "https://registry.npmjs.org/function-bind/-/function-bind-1.1.1.tgz"
@@ -6145,6 +6160,11 @@ lru-cache@^6.0.0:
   dependencies:
     yallist "^4.0.0"
 
+lucide-react@^0.454.0:
+  version "0.454.0"
+  resolved "https://registry.npmjs.org/lucide-react/-/lucide-react-0.454.0.tgz"
+  integrity sha512-hw7zMDwykCLnEzgncEEjHeA6+45aeEzRYuKHuyRSOPkhko+J3ySGjGIzu+mmMfDFG1vazHepMaYFYHbTFAZAAQ==
+
 magic-string@^0.25.0, magic-string@^0.25.7:
   version "0.25.9"
   resolved "https://registry.npmjs.org/magic-string/-/magic-string-0.25.9.tgz"
@@ -7478,7 +7498,7 @@ react-dev-utils@^12.0.1:
     strip-ansi "^6.0.1"
     text-table "^0.2.0"
 
-"react-dom@^16 || ^17 || ^18", "react-dom@^16.8.0 || ^17.0.0 || ^18.0.0", react-dom@^18.2.0, react-dom@>=16:
+"react-dom@^16 || ^17 || ^18", "react-dom@^16.8.0 || ^17.0.0 || ^18.0.0", react-dom@^18.2.0, react-dom@>=16, react-dom@>=17:
   version "18.2.0"
   resolved "https://registry.npmjs.org/react-dom/-/react-dom-18.2.0.tgz"
   integrity sha512-6IMTriUmvsjHUjNtEDudZfuDQUoWXVxKHhlEGSk81n4YFS+r/Kl99wXiwlVXtPBtJenozv2P+hxDsw9eA7Xo6g==
@@ -7599,7 +7619,7 @@ react-toastify@^9.1.1:
   dependencies:
     clsx "^1.1.1"
 
-"react@^16 || ^17 || ^18", "react@^16.13.1 || ^17 || ^18", "react@^16.8.0 || ^17.0.0 || ^18.0.0", react@^18.2.0, "react@>= 16", react@>=16, react@>=16.0.0, react@>=16.6.0, react@>=16.8.0:
+"react@^16 || ^17 || ^18", "react@^16.13.1 || ^17 || ^18", "react@^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0-rc", "react@^16.8.0 || ^17.0.0 || ^18.0.0", react@^18.2.0, "react@>= 16", react@>=16, react@>=16.0.0, react@>=16.6.0, react@>=16.8.0, react@>=17:
   version "18.2.0"
   resolved "https://registry.npmjs.org/react/-/react-18.2.0.tgz"
   integrity sha512-/3IjMdb2L9QbBdWiW5e3P2/npwMBaU9mHCSCUzNln0ZCYbcfTsGbTJrU/kGemdH2IWmB2ioZ+zkxtmq6g09fGQ==

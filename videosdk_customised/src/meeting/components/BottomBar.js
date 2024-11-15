@@ -14,6 +14,8 @@ import {
 } from "@heroicons/react/24/outline";
 import { CheckCircleIcon } from "@heroicons/react/24/solid";
 import recordingBlink from "../../static/animations/recording-blink.json";
+// import { PipBTN } from "../components/Pip/";
+
 import useIsRecording from "../../hooks/useIsRecording";
 import RecordingIcon from "../../icons/Bottombar/RecordingIcon";
 import MicOnIcon from "../../icons/Bottombar/MicOnIcon";
@@ -22,12 +24,14 @@ import WebcamOnIcon from "../../icons/Bottombar/WebcamOnIcon";
 import WebcamOffIcon from "../../icons/Bottombar/WebcamOffIcon";
 import ScreenShareIcon from "../../icons/Bottombar/ScreenShareIcon";
 import ChatIcon from "../../icons/Bottombar/ChatIcon";
+import EndMeetingIcon from "../../icons/Bottombar/EndMeetingIcon";
 import ParticipantsIcon from "../../icons/Bottombar/ParticipantsIcon";
 import EndIcon from "../../icons/Bottombar/EndIcon";
 import RaiseHandIcon from "../../icons/Bottombar/RaiseHandIcon";
 import { OutlinedButton } from "../../components/buttons/OutlinedButton";
 import useIsTab from "../../hooks/useIsTab";
 import useIsMobile from "../../hooks/useIsMobile";
+import useWindowSize from "../../hooks/useWindowSize";
 import { MobileIconButton } from "../../components/buttons/MobileIconButton";
 import {
   meetingModes,
@@ -43,8 +47,10 @@ import FullScreenIcon from "../../icons/Bottombar/FullScreenIcon";
 import { toast } from "react-toastify";
 import { nameTructed, trimSnackBarText } from "../../utils/helper";
 import OutlineIconTextButton from "../../components/buttons/OutlineIconTextButton";
+import PipLayout from "../../components/PipLayout";
 
-export function BottomBar({ bottomBarHeight }) {
+
+export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   const {
     sideBarMode,
     setSideBarMode,
@@ -54,8 +60,46 @@ export function BottomBar({ bottomBarHeight }) {
     setSelectedWebcamDevice,
     participantMode,
     stealthModeClicked,
-    setStealthModeClicked,  
+    setStealthModeClicked,
   } = useMeetingAppContext();
+
+
+  // const PipBTN = () => {
+  //   //   const { PipLayout, localParticipant } = useMeeting();
+    
+  //     const handleLeaveClick = () => {
+  //       toast(
+  //         `Pip Mode On.`,
+  //         {
+  //           position: 'top-left',
+  //           autoClose: 4000,
+  //           hideProgressBar: true,
+  //           closeButton: false,
+  //           pauseOnHover: true,
+  //           draggable: true,
+  //           progress: undefined,
+  //           theme: 'light',
+  //         }
+  //       );
+  //       window.parent.postMessage('Pip Mode Off');
+  //       // leave();
+  //       PipLayout()
+  //     };
+    
+  //     return (
+  //       <button
+  //         onClick={handleLeaveClick}
+  //         className="fixed bottom-4 right-4 p-2 rounded-full bg-red-500 text-white hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+  //         title="Picture In Picture"
+  //       >
+  //         <PictureInPicture className="h-6 w-6" />
+  //       </button>
+  //     );
+  //   };
+
+
+
+
 
   const RaiseHandBTN = ({ isMobile, isTab }) => {
     const { publish } = usePubSub("RAISE_HAND");
@@ -63,7 +107,11 @@ export function BottomBar({ bottomBarHeight }) {
       publish("Raise Hand");
     };
 
-    return isMobile || isTab ? (
+    const { width } = useWindowSize();
+    const isNewMobile = useIsMobile(400);
+
+
+    return isNewMobile ? (
       <MobileIconButton
         id="RaiseHandBTN"
         tooltipTitle={"Raise hand"}
@@ -119,7 +167,7 @@ export function BottomBar({ bottomBarHeight }) {
       }
     };
 
-    return isMobile ? (
+    return isNewMobile ? (
       <MobileIconButton
         Icon={RecordingIcon}
         onClick={_handleClick}
@@ -149,7 +197,7 @@ export function BottomBar({ bottomBarHeight }) {
         lottieOption={isRecording ? defaultOptions : null}
         isRequestProcessing={isRequestProcessing}
       />
-    ) : isTab ? (
+    ) : (
       <OutlinedButton
         Icon={RecordingIcon}
         onClick={_handleClick}
@@ -168,7 +216,7 @@ export function BottomBar({ bottomBarHeight }) {
         lottieOption={isRecording ? defaultOptions : null}
         isRequestProcessing={isRequestProcessing}
       />
-    ) : null;
+    );
   };
 
   const MicBTN = () => {
@@ -345,6 +393,85 @@ export function BottomBar({ bottomBarHeight }) {
     );
   };
 
+  const PipBTN = ({ setIsPipLayoutActive }) => {
+    // Track the current state of PiP layout
+    const [isPipModeOn, setIsPipModeOn] = useState(false);
+  
+    const handleClick = () => {
+      
+        setIsPipLayoutActive((prevIsPipLayoutActive)=>{
+            toast(`Pip Mode ${!prevIsPipLayoutActive ? 'On' : 'Off'}`, {
+            position: "top-left",
+            autoClose: 2000,
+            hideProgressBar: true,
+            closeButton: false,
+            pauseOnHover: true, 
+            draggable: true,
+            progress: undefined,
+            theme: "light",
+          });
+          return !prevIsPipLayoutActive
+        });
+    };
+  
+    return (
+      <OutlineIconTextButton
+        onClick={handleClick}
+        buttonText={
+          <img
+            src="https://picsum.photos/20/20"
+            alt="End Meeting Icon"
+            style={{ width: '20px', height: '20px', marginRight: '8px' }}
+          />
+        }
+        tooltip={
+          <img
+            src="https://your-image-url.com/icon.png"
+            alt="End Meeting Icon"
+            style={{ width: '20px', height: '20px', marginRight: '8px' }}
+          />
+        }
+      />
+    );
+  };
+
+  // const PipBTN = ({setIsPipLayoutActive}) => {
+  //   // const { PipLayout , localParticipant } = useMeeting();
+
+  //   return (
+  //     <OutlineIconTextButton
+  //       onClick={() => {
+  //         toast(
+  //           `Pip Mode On`,
+  //           {
+  //             position: "top-left",
+  //             autoClose: 4000,
+  //             hideProgressBar: true,
+  //             closeButton: false,
+  //             pauseOnHover: true,
+  //             draggable: true,
+  //             progress: undefined,
+  //             theme: "light",
+  //           }
+  //         );
+  //         setIsPipLayoutActive(true)
+  //         // return PipLayout();
+  //       }}
+  //       buttonText={<img
+  //         src="https://picsum.photos/20/20"
+  //         alt="End Meeting Icon"
+  //         style={{ width: '20px', height: '20px', marginRight: '8px' }}
+  //       />}
+  //       tooltip={<img
+  //         src="https://your-image-url.com/icon.png"
+  //         alt="End Meeting Icon"
+  //         style={{ width: '20px', height: '20px', marginRight: '8px' }}
+  //       />}
+  //     />
+  //   );
+   
+  // };
+
   const EndBTN = () => {
     const { end, localParticipant } = useMeeting();
 
@@ -368,11 +495,53 @@ export function BottomBar({ bottomBarHeight }) {
           );
           end();
         }}
-        buttonText={"End Meeting"}
-        tooltip={"End Meeting"}
+        buttonText={<img
+          src="https://picsum.photos/20/20"
+          alt="End Meeting Icon"
+          style={{ width: '20px', height: '20px', marginRight: '8px' }}
+        />}
+        tooltip={<img
+          src="https://your-image-url.com/icon.png"
+          alt="End Meeting Icon"
+          style={{ width: '20px', height: '20px', marginRight: '8px' }}
+        />}
       />
     );
   };
+
+  // Salim -------------------------------------------------------
+  const EndMeetingButton = () => {
+    const { end, localParticipant } = useMeeting();
+  
+    return (
+      <OutlinedButton
+        Icon={EndMeetingIcon}
+        // Icon={EndIcon}
+        bgColor="bg-red-150"
+        onClick={() => {
+          toast(
+            `${trimSnackBarText(
+              nameTructed(localParticipant.displayName, 15)
+            )} end the meeting.`,
+            {
+              position: "top-left",
+              autoClose: 4000,
+              hideProgressBar: true,
+              closeButton: false,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: "light",
+            }            
+          );
+          window.parent.postMessage({type:"notify", info:"End the meeting."}, '*');
+          end();
+        }}
+        tooltip="End Meeting"
+      />
+    );
+  };
+  // Salim --------------------------------------------------------
 
   const WebCamBTN = () => {
     const mMeeting = useMeeting();
@@ -418,7 +587,7 @@ export function BottomBar({ bottomBarHeight }) {
               if (allowedVirtualBackground) {
                 track = await getVideoTrack({
                   useVirtualBackground: useVirtualBackground,
-                });                
+                });
               } else {
                 track = await createCameraVideoTrack({
                   cameraId: selectedWebcamDevice.id,
@@ -576,10 +745,22 @@ export function BottomBar({ bottomBarHeight }) {
     );
   };
 
+  let windowsize = 0;
+
+  if (participantMode === participantModes.AGENT) {
+    windowsize = 450;
+  } else if (participantMode === participantModes.CLIENT) {
+    windowsize = 400;
+  }
+  console.log(participantModes.CLIENT);
+  
+  const isNewMobile = useIsMobile(windowsize);
+
+
   const ScreenShareBTN = ({ isMobile, isTab }) => {
     const { localScreenShareOn, toggleScreenShare, presenterId } = useMeeting();
 
-    return isMobile || isTab ? (
+    return isNewMobile ? (
       <MobileIconButton
         id="screen-share-btn"
         tooltipTitle={
@@ -610,7 +791,7 @@ export function BottomBar({ bottomBarHeight }) {
             ? localScreenShareOn
               ? false
               : true
-            : isMobile
+            : isNewMobile
             ? true
             : false
         }
@@ -715,9 +896,12 @@ export function BottomBar({ bottomBarHeight }) {
               draggable: true,
               progress: undefined,
               theme: "light",
-            }            
+            }
           );
-          window.parent.postMessage({type:"notify", info:"Left the meeting."}, '*');
+          window.parent.postMessage(
+            { type: "notify", info: "Left the meeting." },
+            "*"
+          );
           leave();
         }}
         tooltip="Leave Meeting"
@@ -726,7 +910,7 @@ export function BottomBar({ bottomBarHeight }) {
   };
 
   const ChatBTN = ({ isMobile, isTab }) => {
-    return isMobile || isTab ? (
+    return isNewMobile ? (
       <MobileIconButton
         tooltipTitle={"Chat"}
         buttonText={"Chat"}
@@ -764,7 +948,7 @@ export function BottomBar({ bottomBarHeight }) {
     // const participantCount = [...participants.keys()].filter(
     //   (key) => key.substring(0, 7) !== participantModes.STEALTH
     // ).length;
-    return isMobile || isTab ? (
+    return isNewMobile ? (
       <MobileIconButton
         tooltipTitle={"Participants"}
         isFocused={sideBarMode === sideBarModes.PARTICIPANTS}
@@ -801,7 +985,9 @@ export function BottomBar({ bottomBarHeight }) {
     return (
       <div className="flex items-center justify-center lg:ml-0 ml-4 mt-4 xl:mt-0">
         <div className="flex border-2 border-gray-850 p-2 rounded-md items-center justify-center">
-          <h1 className="sm:text-black md:text-white lg:text-black text-white text-base ">{meetingId}</h1>
+          <h1 className="sm:text-black md:text-white lg:text-black text-white text-base ">
+            {meetingId}
+          </h1>
           <button
             className="ml-2"
             onClick={() => {
@@ -868,42 +1054,56 @@ export function BottomBar({ bottomBarHeight }) {
     []
   );
 
+  // const otherFeatures = [
+  //   { icon: BottomBarButtonTypes.RAISE_HAND },
+  //   { icon: BottomBarButtonTypes.SCREEN_SHARE },
+  //   { icon: BottomBarButtonTypes.CHAT },
+  //   { icon: BottomBarButtonTypes.RECORDING },
+  //   { icon: BottomBarButtonTypes.PARTICIPANTS },
+  //   { icon: BottomBarButtonTypes.MEETING_ID_COPY },
+  //   { icon: BottomBarButtonTypes.LANDSCAPE_MODE_BUTTON },
+  //   { icon: BottomBarButtonTypes.SCREEN_SHARE_MODE_BUTTON },
+  //   { icon: BottomBarButtonTypes.END_MEETING },
+  // ];
+
+
   const otherFeatures = [
-    { icon: BottomBarButtonTypes.RAISE_HAND },
+    ...(participantMode !== participantModes.AGENT ? [{ icon: BottomBarButtonTypes.RAISE_HAND }] : []),
     { icon: BottomBarButtonTypes.SCREEN_SHARE },
     { icon: BottomBarButtonTypes.CHAT },
-    { icon: BottomBarButtonTypes.RECORDING },
+    ...(participantMode !== participantModes.AGENT ? [{ icon: BottomBarButtonTypes.RECORDING }] : []),
+    // { icon: BottomBarButtonTypes.RECORDING },
     { icon: BottomBarButtonTypes.PARTICIPANTS },
     { icon: BottomBarButtonTypes.MEETING_ID_COPY },
     { icon: BottomBarButtonTypes.LANDSCAPE_MODE_BUTTON },
     { icon: BottomBarButtonTypes.SCREEN_SHARE_MODE_BUTTON },
     { icon: BottomBarButtonTypes.END_MEETING },
-  ];
+];
 
-  return isMobile || isTab ? (
+  const { width } = useWindowSize();
+
+
+  return isNewMobile ? (
     <div
       className="flex items-center justify-center"
       style={{ height: bottomBarHeight }}
     >
-      {participantMode !== participantModes.AGENT && (
-        <LeaveBTN />
-      )}
-      
+      {participantMode !== participantModes.AGENT && <LeaveBTN />}
+
       {participantMode === participantModes.STEALTH && <SWITCHSTEALTHMODEBTN />}
 
       {(stealthModeClicked || participantMode !== participantModes.STEALTH) && (
         <>
           <WebCamBTN />
-          {participantMode !== participantModes.AGENT && (
-            <LandscapeModeBTN />
-          )}          
+          {participantMode !== participantModes.AGENT && <LandscapeModeBTN />}
           <MicBTN />
         </>
       )}
       {/* <MicBTN />
       <WebCamBTN />
       <LandscapeModeBTN /> */}
-      <OutlinedButton Icon={EllipsisHorizontalIcon} onClick={handleClickFAB} />
+      {/* <EndBTN/> */}
+      <OutlinedButton Icon={EllipsisHorizontalIcon} onClick={handleClickFAB} tooltip={"Menu"} />
       <Transition appear show={Boolean(open)} as={Fragment}>
         <Dialog
           as="div"
@@ -949,32 +1149,37 @@ export function BottomBar({ bottomBarHeight }) {
                             {icon === BottomBarButtonTypes.RAISE_HAND &&
                             (stealthModeClicked ||
                               participantMode !== participantModes.AGENT) ? (
-                              <RaiseHandBTN isMobile={isMobile} isTab={isTab} />
+                              <RaiseHandBTN
+                              //  isMobile={isMobile} isTab={isTab} 
+                               />
                             ) : icon === BottomBarButtonTypes.SCREEN_SHARE &&
-                            (stealthModeClicked ||
-                              participantMode !== 
-                                participantModes.STEALTH) ? (
+                              (stealthModeClicked ||
+                                participantMode !==
+                                  participantModes.STEALTH) ? (
                               <ScreenShareBTN
-                                isMobile={isMobile}
-                                isTab={isTab}
+                              // isMobile={isMobile}
+                              // isTab={isTab}
                               />
                             ) : icon === BottomBarButtonTypes.CHAT &&
-                            (stealthModeClicked ||
-                              participantMode !== 
-                                participantModes.STEALTH) ? (
-                              <ChatBTN isMobile={isMobile} isTab={isTab} />
+                              (stealthModeClicked ||
+                                participantMode !==
+                                  participantModes.STEALTH) ? (
+                              <ChatBTN
+                              //  isMobile={isMobile} isTab={isTab} 
+                               />
                             ) : icon === BottomBarButtonTypes.PARTICIPANTS ? (
                               <ParticipantsBTN
-                                isMobile={isMobile}
-                                isTab={isTab}
+                                // isMobile={isMobile}
+                                // isTab={isTab}
                               />
                             ) : icon === BottomBarButtonTypes.RECORDING &&
-                            (stealthModeClicked ||
-                              participantMode === 
-                                participantModes.STEALTH) ? (
-                              <RecordingBTN isMobile={isMobile} isTab={isTab} />
-                            ) : 
-                            // icon ===
+                              (stealthModeClicked ||
+                                participantMode ===
+                                  participantModes.STEALTH) ? (
+                              <RecordingBTN
+                              //  isMobile={isMobile} isTab={isTab} 
+                               />
+                            ) : // icon ===
                             //   BottomBarButtonTypes.MEETING_ID_COPY ? (
                             //   <MeetingIdCopyBTN
                             //     isMobile={isMobile}
@@ -985,11 +1190,14 @@ export function BottomBar({ bottomBarHeight }) {
                             //     BottomBarButtonTypes.SCREEN_SHARE_MODE_BUTTON &&
                             //   participantMode === participantModes.AGENT ? (
                             //   <ScreenShareModeBTN />
-                            // ) : 
+                            // ) :
                             icon === BottomBarButtonTypes.END_MEETING &&
                               participantMode === participantModes.AGENT ? (
-                              <EndBTN />
-                            ) : null}
+                              // <EndBTN/>
+                              <EndMeetingButton/>
+                            ) : null
+                            }
+                               
                           </div>
                         );
                       })}
@@ -1004,7 +1212,7 @@ export function BottomBar({ bottomBarHeight }) {
     </div>
   ) : (
     // <div className="md:flex lg:px-2 xl:px-6 pb-2 px-2 hidden">
-    <div className="md:flex lg:px-2 xl:px-6 pb-2 px-2 hidden lg:ml-32 ml-4 mt-4 xl:mt-0">
+    <div className="md:flex lg:px-2 xl:px-6 pb-2 px-2 lg:ml-25 ml-1 mt-4 xl:mt-0">
       {/* <MeetingIdCopyBTN /> */}
 
       <div className="flex flex-1 items-center justify-center" ref={tollTipEl}>
@@ -1015,34 +1223,52 @@ export function BottomBar({ bottomBarHeight }) {
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
           <>
-          {participantMode === participantModes.CLIENT && (
-            <RaiseHandBTN isMobile={isMobile} isTab={isTab} />
-          )}
-            
+            {participantMode === participantModes.CLIENT && (
+              <RaiseHandBTN
+              //  isMobile={isMobile} isTab={isTab} 
+               />
+            )}
+            <PipBTN setIsPipLayoutActive={setIsPipLayoutActive}/>
             <MicBTN />
             <WebCamBTN />
-            <ScreenShareBTN isMobile={isMobile} isTab={isTab} />
-            
+            <ScreenShareBTN
+            //  isMobile={isMobile} isTab={isTab} 
+             />
+             
+        {(stealthModeClicked ||
+          participantMode !== participantModes.STEALTH) && (
+          <ChatBTN 
+          // isMobile={isMobile} isTab={isTab} 
+          />
+        )}
+        <ParticipantsBTN 
+        // isMobile={isMobile} isTab={isTab} 
+        />
+     
+
             {participantMode === participantModes.AGENT && (
               <>
                 {/* <ScreenShareModeBTN /> */}
-                <EndBTN />
+                {/* <EndBTN /> */}
+                <EndMeetingButton />
               </>
             )}
-            </>
+          </>
         )}
-        {participantMode !== participantModes.AGENT && (
-          <LeaveBTN />
-        )}                
+        {participantMode !== participantModes.AGENT && <LeaveBTN />}
       </div>
 
-      <div className="flex items-center justify-center">
+      {/* <div className="flex items-center justify-center">
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
-          <ChatBTN isMobile={isMobile} isTab={isTab} />
+          <ChatBTN 
+          // isMobile={isMobile} isTab={isTab} 
+          />
         )}
-        <ParticipantsBTN isMobile={isMobile} isTab={isTab} />
-      </div>
+        <ParticipantsBTN 
+        // isMobile={isMobile} isTab={isTab} 
+        />
+      </div> */}
     </div>
   );
 }

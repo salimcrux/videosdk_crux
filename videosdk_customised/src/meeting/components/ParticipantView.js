@@ -1,9 +1,9 @@
 import React, { useMemo } from "react";
 import { useMeeting } from "@videosdk.live/react-sdk";
 import { MemoizedParticipantGrid } from "../../components/ParticipantGrid";
-import { useMeetingAppContext } from "../../context/MeetingAppContext";
+import PipLayout from "../../components/PipLayout";
 
-function ParticipantsViewer({ isPresenting, sideBarMode }) {
+function ParticipantsViewer({ isPipLayoutActive, isPresenting, sideBarMode }) {
   const {
     participants,
     pinnedParticipants,
@@ -17,10 +17,6 @@ function ParticipantsViewer({ isPresenting, sideBarMode }) {
     "only screen and (max-width: 768px)"
   ).matches;
 
-  const { stealthParticipantArr } = useMeetingAppContext();
-
-  const { isLandscape } = useMeetingAppContext();
-
   const participantIds = useMemo(() => {
     const pinnedParticipantId = [...pinnedParticipants.keys()].filter(
       (participantId) => {
@@ -29,25 +25,18 @@ function ParticipantsViewer({ isPresenting, sideBarMode }) {
     );
     const regularParticipantIds = [...participants.keys()].filter(
       (participantId) => {
-        // return (
-        //   ![...pinnedParticipants.keys()].includes(participantId) &&
-        //   localParticipant.id != participantId
-        // );
-        return !stealthParticipantArr.includes(participantId); // Suggested
+        return (
+          ![...pinnedParticipants.keys()].includes(participantId) &&
+          localParticipant.id != participantId
+        );
       }
     );
 
-    // Suggested
-    let ids = [...regularParticipantIds].slice(
-      0,
-      isPresenting ? (isMobile ? 2 : 6) : 16
-    );
-
-    // const ids = [
-    //   localParticipant.id,
-    //   ...pinnedParticipantId,
-    //   ...regularParticipantIds,
-    // ].slice(0, isPresenting ? (isMobile ? 2 : 6) : 16);
+    const ids = [
+      localParticipant.id,
+      ...pinnedParticipantId,
+      ...regularParticipantIds,
+    ].slice(0, isPresenting ? (isMobile ? 2 : 6) : 16);
 
     if (activeSpeakerId) {
       if (!ids.includes(activeSpeakerId)) {
@@ -57,20 +46,25 @@ function ParticipantsViewer({ isPresenting, sideBarMode }) {
     return ids;
   }, [
     participants,
-    stealthParticipantArr,
     activeSpeakerId,
     pinnedParticipants,
     presenterId,
     localScreenShareOn,
   ]);
+ 
 
+  // return 
   return (
+    isPipLayoutActive?
+    <PipLayout participantIds={participantIds}/>
+    :
     <MemoizedParticipantGrid
       participantIds={participantIds}
       isPresenting={isPresenting}
       sideBarMode={sideBarMode}
     />
   );
+  
 }
 
 const MemorizedParticipantView = React.memo(
@@ -78,7 +72,8 @@ const MemorizedParticipantView = React.memo(
   (prevProps, nextProps) => {
     return (
       prevProps.sideBarMode === nextProps.sideBarMode &&
-      prevProps.isPresenting === nextProps.isPresenting
+      prevProps.isPresenting === nextProps.isPresenting &&
+      prevProps.isPipLayoutActive === nextProps.isPipLayoutActive
     );
   }
 );

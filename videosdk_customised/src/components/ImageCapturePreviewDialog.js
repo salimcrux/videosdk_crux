@@ -84,7 +84,7 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
       image: base64Data
     };
     try {
-        // fetch('http://localhost:3000/videosdk_crux/api/save_image/', {
+        // fetch('http://localhost:3000/videosdk_crux-main/api/save_image/', {
         fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
         method: 'POST',
         headers: {
@@ -134,7 +134,11 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="w-9/12 h-5/6 transform relative overflow-hidden rounded bg-gray-750 p-4 text-left align-middle flex flex-col items-center shadow-xl transition-all">
+                {/* <Dialog.Panel className="w-9/12 h-5/6 transform relative overflow-hidden rounded bg-gray-750 p-4 text-left align-middle flex flex-col items-center shadow-xl transition-all"> */}
+                <Dialog.Panel
+  className="w-full sm:w-11/12 md:w-9/12 lg:w-8/12 xl:w-6/12 h-full sm:h-5/6 md:h-4/5 lg:h-3/4 xl:h-2/3 transform relative overflow-hidden rounded-xl sm:rounded-xl md:rounded-xl bg-gray-750 p-4 text-left align-middle flex flex-col items-center shadow-xl transition-all opacity-100 scale-100">
+
+
                   <Dialog.Title className="text-base font-medium  text-white w-full ">
                     Preview
                   </Dialog.Title>
@@ -181,18 +185,33 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                       Crop Image
                     </button>
                   </div>
-                  {cropData && cropButtonClicked && (
+                  {/* {cropData && cropButtonClicked && (
                     <div className="flex flex-col w-full">
                       <span className="text-white font-semibold">
                         After Crop Image
                       </span>
                       <img
-                        className="object-contain h-1/4 w-1/2 mt-3"
-                        src={cropData}
-                        alt="cropped"
-                      />
+  className="object-scale-down mt-3"
+  style={{ height: '500px', width: '700px' }}
+  src={cropData}
+  alt="cropped"
+/>
                     </div>
-                  )}
+                  )} */}
+                  {cropData && cropButtonClicked && (
+  <div className="flex flex-col w-full items-center mt-3">
+    <span className="text-white font-semibold">
+      After Crop Image
+    </span>
+    <img
+      className="object-contain mt-3"
+      style={{ maxHeight: '200px', maxWidth: '700px', width: '100%' }}
+      src={cropData}
+      alt="cropped"
+    />
+  </div>
+)}
+
 
                   {!drawComplete && (
                     <p className="absolute text-white  h-full w-full text-center">
@@ -200,30 +219,30 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                     </p>
                   )}
                   <div className="mt-6 flex w-full  justify-end gap-5">
-                    <button
-                      type="button"
-                      className="rounded border border-white bg-transparent px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
-                      onClick={() => {
-                        handleButtonDisabled();
-                        setOpen(false);
-                      }}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="button"
-                      disabled={!buttonEnabled}
-                      className={`rounded border border-white ${buttonColor} px-4 py-2 text-sm font-medium text-white hover:bg-gray-700`}
-                      onClick={() => {
-                        // Here the logic for uploading the captured image needs to be added (on click of Upload)
-                        //saveBase64AsFile(imageSrc, "/pics/imageData.txt");
-                        //saveBase64AsFile(getCropData()); // ------
-                        saveBase64AsFile(cropData);
-                        setOpen(false);
-                      }}
-                    >
-                      Upload
-                    </button>
+                  <div className="flex space-x-2">
+  <button
+    type="button"
+    className="rounded border border-white bg-transparent px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
+    onClick={() => {
+      handleButtonDisabled();
+      setOpen(false);
+    }}
+  >
+    Cancel
+  </button>
+  <button
+    type="button"
+    disabled={!buttonEnabled}
+    className={`rounded border border-white ${buttonColor} px-4 py-2 text-sm font-medium text-white hover:bg-gray-700`}
+    onClick={() => {
+      saveBase64AsFile(cropData);
+      setOpen(false);
+    }}
+  >
+    Upload
+  </button>
+</div>
+
                   </div>
                 </Dialog.Panel>
               </Transition.Child>

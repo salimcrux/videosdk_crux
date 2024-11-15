@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/webphone/video/build/static/css/main.01164e02.css",
-    "main.js": "/webphone/video/build/static/js/main.4931cde8.js",
+    "main.css": "/webphone/video/build/static/css/main.c2abcd42.css",
+    "main.js": "/webphone/video/build/static/js/main.f9da24aa.js",
     "index.html": "/webphone/video/build/index.html",
-    "main.01164e02.css.map": "/webphone/video/build/static/css/main.01164e02.css.map",
-    "main.4931cde8.js.map": "/webphone/video/build/static/js/main.4931cde8.js.map"
+    "main.c2abcd42.css.map": "/webphone/video/build/static/css/main.c2abcd42.css.map",
+    "main.f9da24aa.js.map": "/webphone/video/build/static/js/main.f9da24aa.js.map"
   },
   "entrypoints": [
-    "static/css/main.01164e02.css",
-    "static/js/main.4931cde8.js"
+    "static/css/main.c2abcd42.css",
+    "static/js/main.f9da24aa.js"
   ]
 }

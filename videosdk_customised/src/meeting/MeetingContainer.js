@@ -313,6 +313,7 @@ export function MeetingContainer({ onMeetingLeave }) {
   });
 
   const isPresenting = mMeeting.presenterId ? true : false;
+  const [isPipLayoutActive, setIsPipLayoutActive] = useState(false)
 
   useEffect(() => {
     mMeetingRef.current = mMeeting;
@@ -470,6 +471,7 @@ export function MeetingContainer({ onMeetingLeave }) {
                   ) : meetingMode === meetingModes.SCREEN_SHARE ? null : (
                     <div className={`flex h-1/3 md:flex-1`}>
                       <MemorizedParticipantView
+                        isPipLayoutActive={isPipLayoutActive}
                         isPresenting={isPresenting}
                         sideBarMode={sideBarMode}
                       />
@@ -488,6 +490,7 @@ export function MeetingContainer({ onMeetingLeave }) {
                     />
                   ) : meetingMode === meetingModes.SCREEN_SHARE ? null : (
                     <MemorizedParticipantView
+                      isPipLayoutActive={isPipLayoutActive}
                       isPresenting={isPresenting}
                       sideBarMode={sideBarMode}
                     />
@@ -501,7 +504,7 @@ export function MeetingContainer({ onMeetingLeave }) {
               />
             </div>
 
-            <BottomBar bottomBarHeight={bottomBarHeight} />
+            <BottomBar setIsPipLayoutActive={setIsPipLayoutActive} bottomBarHeight={bottomBarHeight} />
           </>
         ) : (
           <></>

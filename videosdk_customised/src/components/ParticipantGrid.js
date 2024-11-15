@@ -148,6 +148,7 @@ const meetingTitle = searchParams.get("title");
     </div>
     </>
   );
+  
 }
 
 export const MemoizedParticipantGrid = React.memo(
