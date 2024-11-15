@@ -89,7 +89,7 @@ export const OutlinedButton = ({
         }}
       >
         <div
-          className={`flex items-center justify-center  rounded-lg ${
+          className={`flex items-center justify-center border  rounded-lg ${
             bgColor ? `${bgColor}` : isFocused ? "bg-white" : "bg-gray-750"
           } ${
             mouseOver
@@ -97,7 +97,8 @@ export const OutlinedButton = ({
               : borderColor
               ? `border-2 border-[${borderColor}] border-solid`
               : bgColor
-              ? "border-2 border-transparent border-solid"
+              // ? "border-2 border-transparent border-solid"
+              ? "border-2 border-solid border-[#ffffff33]"
               : "border-2 border-solid border-[#ffffff33]"
           } md:m-2 m-1`}
           style={{

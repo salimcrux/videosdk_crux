@@ -312,8 +312,18 @@ export function MeetingContainer({ onMeetingLeave }) {
     onRecordingStateChanged: _handleOnRecordingStateChanged,
   });
 
-  const isPresenting = mMeeting.presenterId ? true : false;
-  const [isPipLayoutActive, setIsPipLayoutActive] = useState(false)
+  const isPresenting = mMeeting.presenterId ? true : false;  
+  
+  // --------------- Salim ------------------------------------//
+  const [isPipLayoutActive, setIsPipLayoutActive] = useState(null);
+  useEffect(() => {
+    if (participantMode === participantModes.AGENT) {
+      setIsPipLayoutActive(true);
+    } else if (participantMode === participantModes.CLIENT) {
+      setIsPipLayoutActive(false);
+    }
+  }, [participantMode]);
+  // ----------------------------------------------------------//
 
   useEffect(() => {
     mMeetingRef.current = mMeeting;

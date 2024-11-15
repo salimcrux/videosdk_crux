@@ -97,10 +97,6 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   //     );
   //   };
 
-
-
-
-
   const RaiseHandBTN = ({ isMobile, isTab }) => {
     const { publish } = usePubSub("RAISE_HAND");
     const RaiseHand = () => {
@@ -424,13 +420,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
             style={{ width: '20px', height: '20px', marginRight: '8px' }}
           />
         }
-        tooltip={
-          <img
-            src="https://your-image-url.com/icon.png"
-            alt="End Meeting Icon"
-            style={{ width: '20px', height: '20px', marginRight: '8px' }}
-          />
-        }
+        tooltip="dsdfsdfs"
       />
     );
   };
@@ -515,8 +505,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   
     return (
       <OutlinedButton
-        Icon={EndMeetingIcon}
-        // Icon={EndIcon}
+        // Icon={EndMeetingIcon}
+        Icon={EndIcon}
         bgColor="bg-red-150"
         onClick={() => {
           toast(
