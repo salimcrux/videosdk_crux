@@ -27,6 +27,7 @@ import ChatIcon from "../../icons/Bottombar/ChatIcon";
 import EndMeetingIcon from "../../icons/Bottombar/EndMeetingIcon";
 import ParticipantsIcon from "../../icons/Bottombar/ParticipantsIcon";
 import EndIcon from "../../icons/Bottombar/EndIcon";
+import PipOnIcon from "../../icons/Bottombar/PipOnIcon";
 import RaiseHandIcon from "../../icons/Bottombar/RaiseHandIcon";
 import { OutlinedButton } from "../../components/buttons/OutlinedButton";
 import useIsTab from "../../hooks/useIsTab";
@@ -389,12 +390,20 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     );
   };
 
+  const [isPipModeOn, setIsPipModeOn] = useState(true);
   const PipBTN = ({ setIsPipLayoutActive }) => {
-    // Track the current state of PiP layout
-    const [isPipModeOn, setIsPipModeOn] = useState(false);
+    // Track the current state of PiP layout     
   
-    const handleClick = () => {
-      
+      const handleClick = () => {
+        
+        console.log("Before setState:", isPipModeOn); // Log current state        
+        setIsPipModeOn((prevState) => {
+          const newState = !prevState;
+          // console.log("Inside setState functional update. New state:", newState);
+          return newState;
+        });
+        // console.log("After setState call (state has NOT updated yet):", isPipModeOn);
+        
         setIsPipLayoutActive((prevIsPipLayoutActive)=>{
             toast(`Pip Mode ${!prevIsPipLayoutActive ? 'On' : 'Off'}`, {
             position: "top-left",
@@ -408,59 +417,22 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
           });
           return !prevIsPipLayoutActive
         });
-    };
+      };
+
+      // ------ Salim ------------
+      useEffect(() => {
+        console.log("isPipModeOn has been updated:", isPipModeOn);
+      }, [isPipModeOn]); // This runs whenever isPipModeOn changes
+      // -----------------------
   
     return (
-      <OutlineIconTextButton
+      <OutlinedButton
+        Icon={(props) => <PipOnIcon {...props} isPipModeOn={isPipModeOn} />}      
         onClick={handleClick}
-        buttonText={
-          <img
-            src="https://picsum.photos/20/20"
-            alt="End Meeting Icon"
-            style={{ width: '20px', height: '20px', marginRight: '8px' }}
-          />
-        }
-        tooltip="dsdfsdfs"
-      />
+        tooltip="Toggle PIP"
+      />      
     );
-  };
-
-  // const PipBTN = ({setIsPipLayoutActive}) => {
-  //   // const { PipLayout , localParticipant } = useMeeting();
-
-  //   return (
-  //     <OutlineIconTextButton
-  //       onClick={() => {
-  //         toast(
-  //           `Pip Mode On`,
-  //           {
-  //             position: "top-left",
-  //             autoClose: 4000,
-  //             hideProgressBar: true,
-  //             closeButton: false,
-  //             pauseOnHover: true,
-  //             draggable: true,
-  //             progress: undefined,
-  //             theme: "light",
-  //           }
-  //         );
-  //         setIsPipLayoutActive(true)
-  //         // return PipLayout();
-  //       }}
-  //       buttonText={<img
-  //         src="https://picsum.photos/20/20"
-  //         alt="End Meeting Icon"
-  //         style={{ width: '20px', height: '20px', marginRight: '8px' }}
-  //       />}
-  //       tooltip={<img
-  //         src="https://your-image-url.com/icon.png"
-  //         alt="End Meeting Icon"
-  //         style={{ width: '20px', height: '20px', marginRight: '8px' }}
-  //       />}
-  //     />
-  //   );
-   
-  // };
+  }; 
 
   const EndBTN = () => {
     const { end, localParticipant } = useMeeting();
