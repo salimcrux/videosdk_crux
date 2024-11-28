@@ -17,6 +17,7 @@ const App = () => {
   const [webcamOn, setWebcamOn] = useState(false);
   const [selectedMic, setSelectedMic] = useState({ id: null });
   const [selectedWebcam, setSelectedWebcam] = useState({ id: null });
+  const [RedirectUrl, setRedirectUrl] = useState(""); // Salim
 
   const [isMeetingStarted, setMeetingStarted] = useState(false);
   const [isMeetingLeft, setIsMeetingLeft] = useState(false);
@@ -86,6 +87,7 @@ const App = () => {
     setMeetingId(searchParams.get("roomid"));
     setParticipantName(searchParams.get("cname"));
     setClegId(searchParams.get("clegid"));
+    setRedirectUrl(searchParams.get("redirect_url"));
   }, []);
   // ---------------------------------------------------------------//
 
@@ -127,10 +129,7 @@ const App = () => {
             joinWithoutUserInteraction={true}
           >
             <MeetingContainer
-              onMeetingLeave={() => {
-                //setToken(""); // Salim
-                //setMeetingId(""); // Salim
-                //setParticipantName("");  // Salim
+              onMeetingLeave={() => {                
                 setWebcamOn(false);
                 setMicOn(false);
                 setMeetingStarted(false);
@@ -140,7 +139,8 @@ const App = () => {
           </MeetingProvider>
         </MeetingAppProvider>
       ) : isMeetingLeft ? (
-        <LeaveScreen setIsMeetingLeft={setIsMeetingLeft} />
+        // <LeaveScreen setIsMeetingLeft={setIsMeetingLeft} />
+        <LeaveScreen setIsMeetingLeft={setIsMeetingLeft} isMeetingLeft={isMeetingLeft} RedirectUrl={RedirectUrl} />
       ) : (
         <Suspense fallback={<WaitingToJoinScreen />}>
         <JoiningScreen

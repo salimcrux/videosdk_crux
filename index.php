@@ -4,6 +4,8 @@
 
 	$mode = (($_REQUEST)?$_REQUEST['mode']:"" );
 	$clegid = (($_REQUEST)?$_REQUEST['clegid']:"" );
+	// $redirect_url = "https://www.iciciprulife.com/";
+	// $redirect_url = "";
 
 	$curl = curl_init("https://rcvautonew.ipru.co/api/videosdk/get-token/");
 	
@@ -19,7 +21,7 @@
 	curl_close($curl);
 
 	//$vidUrl = "http://localhost:3001/videosdk/cruxcalls/build/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title";
-	$vidUrl = "http://localhost:3001/webphone/video/build/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title";
+	$vidUrl = "http://localhost:3001/webphone/video/build/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
 	//$vidUrl = "http://localhost:3000/videosdkbuild/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=CruxUser22&clegid=1qaz2wsx";
 	//$vidUrl = "http://localhost/videosdk/receiver.html";
 
