@@ -117,37 +117,26 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
       <audio ref={micRef} autoPlay muted={isLocal} />
 
       {webcamOn ? (
-        <video
-          autoPlay
-          playsInline
-          muted
-          ref={webcamRef}
-          className="w-full h-full"
+        <ReactPlayer
+          //
+          playsinline // very very imp prop
+          playIcon={<></>}
+          //
+          pip={false}
+          light={false}
+          controls={false}
+          muted={true}
+          playing={true}
+          //
+          url={webcamMediaStream}
+          //
+          height={"100%"}
+          width={"100%"}
+          onError={(err) => {
+            console.log(err, "participant video error");
+          }}
         />
       ) : (
-        // <ReactPlayer
-        //   ref={playerRef}
-        //   //
-        //   playsinline // very very imp prop
-        //   playIcon={<></>}
-        //   //
-        //   pip={false}
-        //   light={false}
-        //   controls={false}
-        //   muted={true}
-        //   playing={true}
-        //   //
-        //   url={webcamMediaStream}
-        //   //
-        //   height={"100%"}
-        //   width={"100%"}
-        //   onError={(err) => {
-        //     console.log(err, "participant video error");
-        //   }}
-        //   onProgress={() => {
-        //     checkAndUpdatePortrait();
-        //   }}
-        // />
         <div className="h-full w-full flex items-center justify-center">
           <div
             className={`z-10 flex items-center justify-center rounded-full bg-gray-800 2xl:h-[92px] h-[52px] 2xl:w-[92px] w-[52px]`}
@@ -158,39 +147,50 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           </div>
         </div>
       )}
-      {webcamOn && showResolution && (
-        <div className="absolute top-3 right-14">
-          <div>
-            {[
-              { value: "sd", label: "SD", res: "h480p_w640p" },
-              { value: "hd", label: "HD", res: "h720p_w1280p" },
-            ].map(({ value, label, res }) =>
-              label === "SD" || label === "HD" ? (
-                <button
-                  className={`inline-flex items-center justify-center px-3 py-1 border ${
-                    participantResolution?.res === value
-                      ? "bg-purple-350 border-purple-350"
-                      : "border-gray-100"
-                  }  text-sm font-medium rounded-sm text-white bg-gray-750`}
-                  onClick={async () => {
-                    publish(
-                      {
-                        resolution: value,
-                        resolutionValue: res,
-                      },
-                      {
-                        persist: true,
-                      }
-                    );
-                  }}
-                >
-                  {label}
-                </button>
-              ) : null
-            )}
-          </div>
-        </div>
-      )}
+     {webcamOn && showResolution && (
+  <div className="absolute top-1 right-11">
+    <div> 
+      <button
+        className={`
+          absolute top-0 right-0 
+          flex items-center justify-center 
+          text-xs font-medium 
+          rounded-sm 
+          text-white 
+          bg-gray-750 
+          border 
+          w-7 h-5 
+          min-w-[28px] 
+          min-h-[20px] 
+          max-w-[28px] 
+          max-h-[20px] 
+          ${participantResolution?.res === "sd"
+            ? "bg-purple-350 border-purple-350"
+            : "border-gray-100"
+          }`}
+        onClick={async (e) => {
+          const newResolution = participantResolution?.res === "sd" ? "hd" : "sd";
+          const newResolutionValue = newResolution === "sd" 
+            ? "h480p_w640p" 
+            : "h720p_w1280p";
+          
+          publish(
+            {
+              resolution: newResolution,
+              resolutionValue: newResolutionValue,
+            },
+            {
+              persist: true,
+            }
+          );
+          e.stopPropagation()
+        }}
+      >
+        {participantResolution?.res === "sd" ? "SD" : "HD"}
+      </button>
+    </div>
+  </div> 
+)}
       {showImageCapture && !isLocal && (
         <div
           className="absolute top-2 left-2 rounded-md flex items-center justify-center p-2 cursor-pointer"

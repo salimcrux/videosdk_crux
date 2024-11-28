@@ -331,34 +331,44 @@ export const CornerDisplayName = ({
           <div
             style={{
               position: "absolute",
-              top: isMobile ? 4 : isTab ? 8 : 12,
-              right: isMobile ? 4 : isTab ? 8 : 12,
+              top: isMobile ? 4 : isTab ? 4 : 4,
+              right: isMobile ? 4 : isTab ? 4 : 4,
             }}
           >
             <Popover className="relative ">
               {({ close }) => (
                 <>
-                  <Popover.Button
-                    className="absolute right-0 top-0 rounded-md flex items-center justify-center p-1.5 cursor-pointer"
-                    style={{
-                      backgroundColor:
-                        score > 7
-                          ? "#3BA55D"
-                          : score > 4
-                          ? "#faa713"
-                          : "#FF5D5D",
-                    }}
-                  >
+                 <Popover.Button
+  className="
+    absolute top-0 right-0
+    flex items-center justify-center 
+    cursor-pointer 
+    w-7 h-5 
+    min-w-[30px] 
+    min-h-[20px] 
+    max-w-[30px] 
+    max-h-[20px] 
+    p-0"
+  style={{
+    backgroundColor:
+      score > 7
+        ? "#3BA55D"
+        : score > 4
+        ? "#faa713"
+        : "#FF5D5D",
+  }}
+>
+  
                     <div>
                       <NetworkIcon
                         color1={"#ffffff"}
                         color2={"#ffffff"}
                         color3={"#ffffff"}
                         color4={"#ffffff"}
-                        style={{
-                          height: analyzerSize * 0.6,
-                          width: analyzerSize * 0.6,
-                        }}
+                        // style={{
+                        //   height: analyzerSize * 0.5,
+                        //   width: analyzerSize * 0.5,
+                        // }}
                       />
                     </div>
                   </Popover.Button>
