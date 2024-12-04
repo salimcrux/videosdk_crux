@@ -145,7 +145,7 @@
 						send_to_vidsdk({
 							type: 'virtualBG',
 							data: {
-								vbgUrl: 'videosdk_crux/imgs/IPRU_AGENT_BG_1.jpg'
+								vbgUrl: 'http://localhost:3000/videosdk_crux/imgs/IPRU_AGENT_BG_1.jpeg'
 							}
 						});
 					}					

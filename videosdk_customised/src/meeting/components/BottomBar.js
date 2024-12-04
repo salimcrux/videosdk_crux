@@ -396,7 +396,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   
       const handleClick = () => {
         
-        console.log("Before setState:", isPipModeOn); // Log current state        
+        // console.log("Before setState:", isPipModeOn); // Log current state        
         setIsPipModeOn((prevState) => {
           const newState = !prevState;
           // console.log("Inside setState functional update. New state:", newState);
@@ -421,7 +421,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
 
       // ------ Salim ------------
       useEffect(() => {
-        console.log("isPipModeOn has been updated:", isPipModeOn);
+        // console.log("isPipModeOn has been updated:", isPipModeOn);
       }, [isPipModeOn]); // This runs whenever isPipModeOn changes
       // -----------------------
   
@@ -472,35 +472,71 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   };
 
   // Salim -------------------------------------------------------
-  const EndMeetingButton = () => {
+  const EndMeetingButton = ({ endMeeting }) => {
     const { end, localParticipant } = useMeeting();
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
+  
+    const handleEndMeeting = () => {
+      setIsPopupOpen(true);
+    };
+  
+    const confirmEndMeeting = () => {
+      end();
+      setIsPopupOpen(false);
+      toast(
+          `${localParticipant?.displayName?.substring(0, 15)} ended the meeting.`,
+          {
+            position: "top-left",
+            autoClose: 4000,
+            hideProgressBar: true,
+            closeButton: false,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "light",
+          }
+        );
+        window.parent.postMessage({type:"notify", info:"End the meeting."}, '*');
+    };
+  
+    const cancelEndMeeting = () => {
+      setIsPopupOpen(false);
+      window.parent.postMessage({type:"notify", info:"User canceled ending the meeting."}, '*');
+    };
   
     return (
-      <OutlinedButton
-        // Icon={EndMeetingIcon}
-        Icon={EndIcon}
-        bgColor="bg-red-150"
-        onClick={() => {
-          toast(
-            `${trimSnackBarText(
-              nameTructed(localParticipant.displayName, 15)
-            )} end the meeting.`,
-            {
-              position: "top-left",
-              autoClose: 4000,
-              hideProgressBar: true,
-              closeButton: false,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: "light",
-            }            
-          );
-          window.parent.postMessage({type:"notify", info:"End the meeting."}, '*');
-          end();
-        }}
-        tooltip="End Meeting"
-      />
+      <>
+        <OutlinedButton
+          Icon={EndIcon}
+          bgColor="bg-red-150"
+          onClick={handleEndMeeting}
+          tooltip="End Meeting"
+        />
+  
+        {isPopupOpen && (
+          <div className="fixed inset-0 flex items-center justify-center bg-gray-700 bg-opacity-50 z-50">
+            <div className="bg-white p-6 rounded shadow-lg">
+              <h2 className="text-lg font-semibold mb-4">
+                Are you sure you want to end the meeting?
+              </h2>
+              <div className="flex justify-end space-x-4">
+                <button
+                  className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+                  onClick={cancelEndMeeting}
+                >
+                  Cancel
+                </button>
+                <button
+                  className="px-4 py-2 bg-gray-400 text-white rounded hover:bg-red-150"
+                  onClick={confirmEndMeeting}
+                >
+                  Confirm
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </>
     );
   };
   // Salim --------------------------------------------------------

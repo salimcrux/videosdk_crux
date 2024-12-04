@@ -113,8 +113,8 @@ export function MeetingContainer({ onMeetingLeave }) {
       toast(
         `${
           status === Constants.recordingEvents.RECORDING_STARTED
-            ? "Meeting recording is started"
-            : "Meeting recording is stopped."
+            // ? "Meeting recording is started"
+            // : "Meeting recording is stopped."
         }`,
         {
           position: "top-left",

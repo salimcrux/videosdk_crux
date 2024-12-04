@@ -25,7 +25,8 @@ const useMediaStream = () => {
         try {
           const processedStream = await videoProcessor.start(track, {
             type: "image",
-            imageUrl: (vbgUrl)?vbgUrl:"https://cdn.videosdk.live/virtual-background/wall-with-pot.jpeg",
+            // imageUrl: (vbgUrl)?vbgUrl:"https://cdn.videosdk.live/virtual-background/wall-with-pot.jpeg",
+            imageUrl: vbgUrl,
           });
           return processedStream;
         } catch (error) {

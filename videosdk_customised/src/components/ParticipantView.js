@@ -190,7 +190,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
     </div>
   </div> 
 )}
-      {showImageCapture && !isLocal && (
+      {showImageCapture && !isLocal && webcamStream &&(
         <div
           className="absolute top-2 left-2 rounded-md flex items-center justify-center p-2 cursor-pointer"
           style={{
