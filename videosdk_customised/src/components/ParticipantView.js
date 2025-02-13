@@ -88,6 +88,13 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
     }
   }, [webcamStream, webcamOn]);
 
+  // const { getVideoTrack } = useMediaStream();
+  // const {
+  //   useVirtualBackground,
+  //   setUseVirtualBackground,
+  //   allowedVirtualBackground,
+  // } = useMeetingAppContext();
+
   useEffect(() => {
     if (webcamRef.current && webcamMediaStream) {
       webcamRef.current.srcObject = webcamMediaStream;
@@ -183,6 +190,25 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
               persist: true,
             }
           );
+
+          // let track;
+          // if (allowedVirtualBackground) {
+          //   console.log("yahiiiii hai");
+          //   track = await getVideoTrack({
+          //     useVirtualBackground: useVirtualBackground,
+          //   });
+          // } else {
+          //   console.log("22222222222222");
+          //   track = await createCameraVideoTrack({
+          //     // cameraId: selectedWebcamDevice.id,
+          //     optimizationMode: "motion",
+          //     encoderConfig: "h180p_w320p",
+          //     facingMode: "environment",
+          //     multiStream: false,
+          //   });
+          // }
+
+
         }}
       >
         {participantResolution?.res === "sd" ? "SD" : "HD"}

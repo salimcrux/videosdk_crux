@@ -6,6 +6,9 @@ import "cropperjs/dist/cropper.css";
 const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
   const canvasRef = useRef();
 
+  const cropperRef = useRef(null);
+  const [tooltip, setTooltip] = useState({ show: false, x: 0, y: 0 });
+
   const [drawComplete, setDrawComplete] = useState(false);
   const [imageSrc, setImageSrc] = useState(null);
 
@@ -63,10 +66,85 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
       setDrawComplete(false);
     }
   }, [open]);
-
+  
   const [cropData, setCropData] = useState("#");
   const [cropper, setCropper] = useState();
   const [cropButtonClicked, setCropButtonClicked] = useState(false);
+
+  // ************ Added by Salim ****************
+  //const [showTooltip, setShowTooltip] = useState(false);
+  const handleDoubleClick = (event) => {
+    if (!cropper) return;
+    const cropBoxData = cropper.getCropBoxData(); // Get crop box position & size
+    const containerData = cropper.getContainerData(); // Get container (image) size
+    // Get the bounding rectangle of the Cropper container
+    const cropperContainer = cropperRef.current.getBoundingClientRect();
+
+    // Get click position relative to the Cropper container
+    const clickX = event.clientX - cropperContainer.left;
+    const clickY = event.clientY - cropperContainer.top;
+
+    //console.log(clickX+'-'+clickY);
+    if (
+      clickX >= cropBoxData.left &&
+      clickX <= cropBoxData.left + cropBoxData.width &&
+      clickY >= cropBoxData.top &&
+      clickY <= cropBoxData.top + cropBoxData.height
+    ) {
+      // console.log("DbleClicked");
+      setCropButtonClicked(true);
+      getCropData();
+      handleColorChange();
+    }
+  };
+
+  const handleMouseOver = (event) => {
+    //setShowTooltip(true);
+    if (cropper) {      
+      const data = cropper.getCropBoxData();
+      
+      setTooltip({
+        show: true,
+        //x: data.left + data.width/2 + data.width, // Center the tooltip horizontally
+        // x: data.left + data.width/2 + data.width,
+        // y: data.top, // Position above the selected area
+        x: 490,
+        y: 62, // Position above the selected area
+      });
+      //console.log("top: "+data.top);
+      //console.log(data.left + data.width/2 + data.width);
+    }
+  };
+  const handleMouseOut = () => {
+    const data = cropper.getCropBoxData();
+    setTooltip({
+      show: false,    
+      //x: data.left + data.width/2 + data.width, // Center the tooltip horizontally
+      x: data.left + data.width/2 + data.width,
+      y: data.top, // Position above the selected area  
+      // x: 480,
+      // y: 62, 
+    });
+  };
+  const handleCropMove = (event) => {    
+    //const cropper = cropperRef.current?.cropper;
+    if (cropper) {      
+      const data = cropper.getCropBoxData();
+      
+      setTooltip({
+        show: true,
+        //x: data.left + data.width/2 + data.width, // Center the tooltip horizontally
+        // x: data.left + data.width/2 + data.width,
+        // y: data.top, // Position above the selected area
+        x: 480,
+        y: 62, // Position above the selected area
+      });
+      console.log("top: "+data.top);
+      console.log(data.left + data.width/2 + data.width);
+    }
+  };
+
+  // *************************************************** //
 
   const getCropData = () => {
     if (typeof cropper !== "undefined") {
@@ -84,8 +162,8 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
       image: base64Data
     };
     try {
-        // fetch('http://localhost:3000/videosdk_crux-main/api/save_image/', {
-        fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
+        fetch('http://localhost:3000/videosdk_crux/api/save_image/', {
+        //fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -135,13 +213,19 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                 leaveTo="opacity-0 scale-95"
               >
                 {/* <Dialog.Panel className="w-9/12 h-5/6 transform relative overflow-hidden rounded bg-gray-750 p-4 text-left align-middle flex flex-col items-center shadow-xl transition-all"> */}
-                <Dialog.Panel
-  className="w-full sm:w-11/12 md:w-9/12 lg:w-8/12 xl:w-6/12 h-full sm:h-5/6 md:h-4/5 lg:h-3/4 xl:h-2/3 transform relative overflow-hidden rounded-xl sm:rounded-xl md:rounded-xl bg-gray-750 p-4 text-left align-middle flex flex-col items-center shadow-xl transition-all opacity-100 scale-100">
-
-
+                <Dialog.Panel className="w-full sm:w-11/12 md:w-9/12 lg:w-8/12 xl:w-6/12 h-full sm:h-5/6 md:h-4/5 lg:h-3/4 xl:h-2/3 transform relative overflow-hidden rounded-xl sm:rounded-xl md:rounded-xl bg-gray-750 p-4 text-left align-middle flex flex-col items-center shadow-xl transition-all opacity-100 scale-100">
+                {!cropButtonClicked && (
                   <Dialog.Title className="text-base font-medium  text-white w-full ">
                     Preview
                   </Dialog.Title>
+                )}
+                {cropButtonClicked && (
+                  <Dialog.Title className="text-base font-medium  text-white w-full ">
+                    After Crop Image
+                  </Dialog.Title>
+                )}
+
+                  {!cropButtonClicked &&  (                  
                   <div className="flex mt-2">
                     <canvas
                       ref={canvasRef}
@@ -150,30 +234,64 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                       style={{display : "none"}}
                     />
 
-                    <Cropper
-                      className="ml-4"
-                      // style={{ height: 400, width: "100%" }}
-                      zoomTo={0.5}
-                      initialAspectRatio={1}
-                      preview=".img-preview"
-                      src={imageSrc}
-                      viewMode={1}
-                      minCropBoxHeight={10}
-                      minCropBoxWidth={10}
-                      background={false}
-                      responsive={true}
-                      autoCropArea={1}
-                      checkOrientation={false} // https://github.com/fengyuanchen/cropperjs/issues/671
-                      onInitialized={(instance) => {
-                        setCropper(instance);
-                      }}
-                      guides={true}
-                      crossorigin="anonymous"
-                    />
-                  </div>
+                    <div ref={cropperRef} onDoubleClick={handleDoubleClick} 
+                      //onMouseMove ={handleCropMove}
+                      style={{ display: "inline-block" }}
+                      onMouseOver={handleMouseOver}
+                      onMouseOut={handleMouseOut}
+                      >
+                      <Cropper                      
+                        className="crp ml-4"
+                        // style={{ height: 400, width: "100%" }}
+                        zoomTo={0.5}
+                        initialAspectRatio={1}
+                        preview=".img-preview"
+                        src={imageSrc}
+                        viewMode={1}
+                        minCropBoxHeight={10}
+                        minCropBoxWidth={10}
+                        background={false}
+                        responsive={true}
+                        autoCropArea={1}
+                        checkOrientation={false} // https://github.com/fengyuanchen/cropperjs/issues/671
+                        onInitialized={(instance) => {
+                          setCropper(instance);
+                        }}
+                        guides={true}
+                        crossorigin="anonymous"
+                        //onDoubleClick={handleDoubleClick}
+                        //onCropMove ={handleCropMove}
+                        //onMouseOver={handleMouseOver}
+                        //onMouseOut={handleMouseOut}
+                      />
 
+                      {/* Tooltip - Display on selected crop area */} 
+                      {tooltip.show && (                        
+                        <div
+                          style={{
+                            position: "absolute",
+                            left: `${tooltip.x}px`,
+                            top: `${tooltip.y}px`,
+                            // top: '0px',
+                            // left: '0px',
+                            backgroundColor: "black",
+                            color: "white",
+                            padding: "5px 10px",
+                            borderRadius: "5px",
+                            fontSize: "12px",
+                            transform: "translateX(-150%)", // Center horizontally
+                          }}
+                        >
+                          Double click to finalize
+                        </div>
+                      )}                     
+                    </div>
+                    
+                  </div>
+                  )}
+                  {!cropButtonClicked && (
                   <div className="flex items-end justify-end w-full mt-3">
-                    <button
+                    {/* <button
                       className="bg-white text-black px-3 py-2 rounded"
                       style={{ float: "right" }}
                       onClick={() => {
@@ -183,67 +301,87 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                       }}
                     >
                       Crop Image
-                    </button>
+                    </button> */}
                   </div>
-                  {/* {cropData && cropButtonClicked && (
-                    <div className="flex flex-col w-full">
+                  )}
+                  
+
+                  
+                  
+
+                      {/* {cropData && cropButtonClicked && (
+                      <div className="flex flex-col w-full">
                       <span className="text-white font-semibold">
                         After Crop Image
                       </span>
                       <img
-  className="object-scale-down mt-3"
-  style={{ height: '500px', width: '700px' }}
-  src={cropData}
-  alt="cropped"
-/>
+                        className="object-scale-down mt-3"
+                        style={{ height: '500px', width: '700px' }}
+                        src={cropData}
+                        alt="cropped"
+                      />
+                      </div>
+                      )} */}
+                      {cropData && cropButtonClicked && (
+                        // <div className="flex flex-col w-full items-center mt-3"></div>
+                        <div className="flex flex-col w-full items-center mt-0">
+                          {/* <span className="text-white font-semibold">
+                            After Crop Image
+                          </span> */}
+                          <img
+                            // className="object-contain mt-3"
+                            className="object-contain mt-0"
+                            style={{ maxHeight: '200px', maxWidth: '700px', width: '100%' }}
+                            src={cropData}
+                            alt="cropped"
+                          />
+                        </div>
+                      )}
+
+
+                      {!drawComplete && (
+                        <p className="absolute text-white  h-full w-full text-center">
+                          Loading Preview...
+                        </p>
+                      )}
+                      <div className="mt-6 flex w-full  justify-end gap-5">
+                      <div className="flex space-x-2">
+                      {cropData && cropButtonClicked && (
+                        <button
+                          type="button"
+                          className="rounded border border-white bg-transparent px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
+                          onClick={() => {
+                            handleButtonDisabled();
+                            setCropButtonClicked(false);
+                          }}
+                        >
+                          Reset
+                        </button>
+                      )}
+                        <button
+                          type="button"
+                          className="rounded border border-white bg-transparent px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
+                          onClick={() => {
+                            handleButtonDisabled();
+                            setOpen(false);
+                          }}
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          disabled={!buttonEnabled}
+                          className={`rounded border border-white ${buttonColor} px-4 py-2 text-sm font-medium text-white hover:bg-gray-700`}
+                          onClick={() => {
+                            saveBase64AsFile(cropData);
+                            setOpen(false);
+                          }}
+                        >
+                          Upload
+                        </button>
+                      </div>
+
                     </div>
-                  )} */}
-                  {cropData && cropButtonClicked && (
-  <div className="flex flex-col w-full items-center mt-3">
-    <span className="text-white font-semibold">
-      After Crop Image
-    </span>
-    <img
-      className="object-contain mt-3"
-      style={{ maxHeight: '200px', maxWidth: '700px', width: '100%' }}
-      src={cropData}
-      alt="cropped"
-    />
-  </div>
-)}
-
-
-                  {!drawComplete && (
-                    <p className="absolute text-white  h-full w-full text-center">
-                      Loading Preview...
-                    </p>
-                  )}
-                  <div className="mt-6 flex w-full  justify-end gap-5">
-                  <div className="flex space-x-2">
-  <button
-    type="button"
-    className="rounded border border-white bg-transparent px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
-    onClick={() => {
-      handleButtonDisabled();
-      setOpen(false);
-    }}
-  >
-    Cancel
-  </button>
-  <button
-    type="button"
-    disabled={!buttonEnabled}
-    className={`rounded border border-white ${buttonColor} px-4 py-2 text-sm font-medium text-white hover:bg-gray-700`}
-    onClick={() => {
-      saveBase64AsFile(cropData);
-      setOpen(false);
-    }}
-  >
-    Upload
-  </button>
-</div>
-
-                  </div>
                 </Dialog.Panel>
               </Transition.Child>
             </div>

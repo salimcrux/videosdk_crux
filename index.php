@@ -4,8 +4,8 @@
 
 	$mode = (($_REQUEST)?$_REQUEST['mode']:"" );
 	$clegid = (($_REQUEST)?$_REQUEST['clegid']:"" );
-	// $redirect_url = "https://www.iciciprulife.com/";
-	// $redirect_url = "";
+	$redirect_url = "https://www.iciciprulife.com/";
+	//$redirect_url = "";
 
 	$curl = curl_init("https://rcvautonew.ipru.co/api/videosdk/get-token/");
 	
@@ -146,6 +146,7 @@
 							type: 'virtualBG',
 							data: {
 								vbgUrl: 'http://localhost:3000/videosdk_crux/imgs/IPRU_AGENT_BG_1.jpeg'
+								// vbgUrl: 'https://cif.cruxvoice.in/webphone/images/IPRU_AGENT_BG_1.jpg'
 							}
 						});
 					}					
@@ -173,7 +174,12 @@
 				let elem = document.getElementById("fr").src=vidUrl;	
 				let other = window.open(elem, '_blank');	
 				other.focus();
-			}			
+			}	
+			
+			window.suttle_notify_mini = function() {
+				console.log("suttle_notify_mini function called from iframe!");
+				alert("Function executed successfully!");
+			};
 		</script>
 	</head>
 	<body>

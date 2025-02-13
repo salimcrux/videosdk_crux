@@ -32,6 +32,7 @@ export const MeetingAppProvider = ({
   const [stealthParticipantArr, setStealthParticipantArr] = useState([]);
   const [meetingMode, setMeetingMode] = useState(null);
 
+  
   const [isLandscape, setIsLandscape] = useState(null);
  
   const videoProcessor = new VirtualBackgroundProcessor();

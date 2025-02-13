@@ -1,6 +1,22 @@
 import { createCameraVideoTrack } from "@videosdk.live/react-sdk";
 import { useMeetingAppContext } from "../context/MeetingAppContext";
 
+// const [vbgUrl1, setVbgUrl1] = useState(null);
+
+// useEffect(() => {      
+//   const childResponse = (event) => {        
+//     if(event?.data) {
+//         if(event.data.type === "virtualBG") {
+//           setVbgUrl1(event.data.data.vbgUrl1);              
+//         }                           
+//     }        
+//   };      
+//   window.addEventListener('message', childResponse);     
+//   return () => { 
+//     window.removeEventListener('message', childResponse);
+//   }
+// }, []);
+
 const useMediaStream = () => {
   const {
     selectedWebcamDevice,
@@ -21,13 +37,21 @@ const useMediaStream = () => {
       if (useVirtualBackground) {        
         if (!videoProcessor.ready) {
           await videoProcessor.init();
-        }        
+        }
+        console.log('VImage: '+vbgUrl); 
+        // console.log('VImage1: '+vbgUrl1); 
         try {
           const processedStream = await videoProcessor.start(track, {
             type: "image",
             // imageUrl: (vbgUrl)?vbgUrl:"https://cdn.videosdk.live/virtual-background/wall-with-pot.jpeg",
-            imageUrl: vbgUrl,
+            imageUrl: vbgUrl
           });
+
+          // const processedStream = await videoProcessor.start(track, {
+          //   type: "image",
+          //   // imageUrl: (vbgUrl)?vbgUrl:"http://localhost:3000/videosdk_crux/imgs/IPRU_AGENT_BG_1.jpeg",
+          //   imageUrl: (vbgUrl)?vbgUrl:"https://cif.cruxvoice.in/webphone/images/IPRU_AGENT_BG_1.jpg",
+          // });
           return processedStream;
         } catch (error) {
           console.log(error);

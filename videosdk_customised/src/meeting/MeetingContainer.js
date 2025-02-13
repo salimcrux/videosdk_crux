@@ -133,6 +133,25 @@ export function MeetingContainer({ onMeetingLeave }) {
   function onParticipantJoined(participant) {
     // Change quality to low, med or high based on resolution
     participant && participant.setQuality("high");
+    if (participantMode !== participantModes.STEALTH && participant.metaData.mode !== participantModes.STEALTH) {
+      toast(
+        `${trimSnackBarText(nameTructed(participant.displayName, 15))} ${
+          participantLeftReason === meetingLeftReasons.TAB_BROWSER_CLOSED
+            ? "left because of tab closed."
+            : "joined the meeting."
+        }`,
+        {
+          position: "top-left",
+          autoClose: 4000,
+          hideProgressBar: true,
+          closeButton: false,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "light",
+        }
+      );
+    }
   }
 
   function onMeetingStateChanged(data) {
