@@ -3,19 +3,38 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { Cropper } from "react-cropper";
 import "cropperjs/dist/cropper.css";
 
-const ImageCapturePreviewDialog = ({ image, open, setOpen, metaData }) => {
+const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
   const canvasRef = useRef();
+
+  const cropperRef = useRef(null);
+  const [tooltip, setTooltip] = useState({ show: false, x: 0, y: 0 });
 
   const [drawComplete, setDrawComplete] = useState(false);
   const [imageSrc, setImageSrc] = useState(null);
 
 // ***** added by Salim **************************//  
-let url = new URL(window.location.href);
-let searchParams = new URLSearchParams(url.search);
-//const clegId = metaData.clegId;
-const clegId = searchParams.get("clegid");
-const title = searchParams.get("title");
-const roomid = searchParams.get("roomid");
+  const [buttonColor, setButtonColor] = useState("bg-transparent");
+  const [buttonEnabled, setButtonEnabled] = useState(false);
+  const handleColorChange = () => { 
+    setButtonColor("bg-green-800"); // Change this to your desired color
+    setButtonEnabled(true);        // Enable the "Upload" button
+    console.log(buttonColor);
+  };
+  const handleButtonDisabled = () => { 
+    setButtonColor("bg-transparent"); 
+    setButtonEnabled(false);
+  };
+
+  useEffect(() => {
+    //console.log("buttonColor updated:", buttonColor);
+  }, [buttonColor, buttonEnabled]);
+
+  let url = new URL(window.location.href);
+  let searchParams = new URLSearchParams(url.search);
+  //const clegId = metaData.clegId;
+  const clegId = searchParams.get("clegid");
+  const title = searchParams.get("title");
+  const roomid = searchParams.get("roomid");
 // ***********************************************//
 
   useEffect(() => {
@@ -32,9 +51,9 @@ const roomid = searchParams.get("roomid");
         canvas.getContext("2d").clearRect(0, 0, x / 2, y / 2);
         canvas.getContext("2d").drawImage(image, 0, 0);
 
-        var base64ImageData = canvas.toDataURL("image/png");
+        var url = canvas.toDataURL("image/png");
 
-        setImageSrc(base64ImageData);
+        setImageSrc(url);
         //console.log("Base64 Image Data:", base64ImageData);
 
         setDrawComplete(true);
@@ -47,10 +66,86 @@ const roomid = searchParams.get("roomid");
       setDrawComplete(false);
     }
   }, [open]);
-
+  
   const [cropData, setCropData] = useState("#");
   const [cropper, setCropper] = useState();
   const [cropButtonClicked, setCropButtonClicked] = useState(false);
+
+  // ************ Added by Salim ****************
+  //const [showTooltip, setShowTooltip] = useState(false);
+  const handleDoubleClick = (event) => {
+    if (!cropper) return;
+    const cropBoxData = cropper.getCropBoxData(); // Get crop box position & size
+    const containerData = cropper.getContainerData(); // Get container (image) size
+    // Get the bounding rectangle of the Cropper container
+    const cropperContainer = cropperRef.current.getBoundingClientRect();
+
+    // Get click position relative to the Cropper container
+    const clickX = event.clientX - cropperContainer.left;
+    const clickY = event.clientY - cropperContainer.top;
+
+    //console.log(clickX+'-'+clickY);
+    if (
+      clickX >= cropBoxData.left &&
+      clickX <= cropBoxData.left + cropBoxData.width &&
+      clickY >= cropBoxData.top &&
+      clickY <= cropBoxData.top + cropBoxData.height
+    ) {
+      // console.log("DbleClicked");
+      setCropButtonClicked(true);
+      getCropData();
+      handleColorChange();
+    }
+  };
+
+  const handleMouseMove = (event) => {
+    if (!cropperRef.current || !cropper) return;
+
+    const cropBoxData = cropper.getCropBoxData(); // Get crop box position & size
+    //const containerData = cropper.getContainerData(); // Get container (image) size
+    // Get the bounding rectangle of the Cropper container
+    const cropperContainer = cropperRef.current.getBoundingClientRect();
+
+    const originalEvent = event.detail?.originalEvent || event.nativeEvent;
+    if (!originalEvent) return;
+
+    // Get click position relative to the Cropper container
+    const clickX = originalEvent.clientX - cropperContainer.left;
+    const clickY = originalEvent.clientY - cropperContainer.top;
+  
+    // console.log("originalEvent.ClientX: "+event.clientX);
+    // console.log("originalEvent.ClientY: "+event.clientY);
+    // console.log("cropperContainer.left: "+cropperContainer.left);
+    // console.log("cropperContainer.top: "+cropperContainer.top);
+    // console.log("clickX: "+clickX);
+    // console.log("clickY: "+clickY);
+    // console.log("cropBoxData.left: " +cropBoxData.left);
+    // console.log("cropBoxData.width: " +cropBoxData.width);
+
+    // console.log("clickX: "+clickX);
+    // console.log(+cropBoxData.left + +cropBoxData.width); 
+
+    if (
+      clickX >= +cropBoxData.left+10 &&
+      clickX <= +cropBoxData.left+10 + +cropBoxData.width && 
+      clickY >= +cropBoxData.top+5 &&
+      clickY <= +cropBoxData.top-5 + +cropBoxData.height
+    ) {
+      // console.log("Mouse Over");
+      setTooltip({
+        show: true,
+        // x: clickX + 250, // Slightly right of cursor
+        // y: clickY - 10, // Slightly above cursor
+        x: 20,
+        y: 17,
+      });
+    } else {
+      // console.log("Mouse Out");
+      setTooltip({ show: false, x: 0, y: 0 });
+    }
+  };  
+
+  // *************************************************** //
 
   const getCropData = () => {
     if (typeof cropper !== "undefined") {
@@ -67,24 +162,26 @@ const roomid = searchParams.get("roomid");
       image: base64Data
     };
     try {
-        //const response = fetch('http://localhost:3000/base64upload/save_image.php', {
-         const response = fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/index.php', {        
+        //fetch('http://localhost:3000/videosdk_crux/api/save_image/', {
+        fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json' 
         },
-        body: JSON.stringify(data),
-      });                    
-      // const result = await response.json();
-      // if (result.status === 'success') {
-      //   setUploadedImage(result.filename); // Store the uploaded image info
-      //   alert('Image uploaded successfully!');
-      // } else {
-      //   alert('Error uploading image.');
-      // }
-      alert('Image uploaded successfully!');
+        body: JSON.stringify(data)        
+      }).then((resp) => {        
+        return resp.json();
+      }).then((json) => {
+        console.log(json);
+        if (json.status == 'success') {
+          window.parent.suttle_notify_mini("Image uploaded successfully","upload","green");
+        } else {
+          window.parent.suttle_notify_mini("Image upload failed","upload","red");
+        }
+      });
     } catch (error) {
-      //console.error('Error:', error);
+      console.error('Error:', error);
     }
   }
 
@@ -115,10 +212,20 @@ const roomid = searchParams.get("roomid");
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="w-9/12 h-5/6 transform relative overflow-hidden rounded bg-gray-750 p-4 text-left align-middle flex flex-col items-center shadow-xl transition-all">
+                {/* <Dialog.Panel className="w-9/12 h-5/6 transform relative overflow-hidden rounded bg-gray-750 p-4 text-left align-middle flex flex-col items-center shadow-xl transition-all"> */}
+                <Dialog.Panel className="w-full sm:w-11/12 md:w-9/12 lg:w-8/12 xl:w-6/12 h-full sm:h-5/6 md:h-4/5 lg:h-3/4 xl:h-2/3 transform relative overflow-hidden rounded-xl sm:rounded-xl md:rounded-xl bg-gray-750 p-4 text-left align-middle flex flex-col items-center shadow-xl transition-all opacity-100 scale-100">
+                {!cropButtonClicked && (
                   <Dialog.Title className="text-base font-medium  text-white w-full ">
                     Preview
                   </Dialog.Title>
+                )}
+                {cropButtonClicked && (
+                  <Dialog.Title className="text-base font-medium  text-white w-full ">
+                    After Crop Image
+                  </Dialog.Title>
+                )}
+
+                  {!cropButtonClicked &&  (                  
                   <div className="flex mt-2">
                     <canvas
                       ref={canvasRef}
@@ -127,81 +234,154 @@ const roomid = searchParams.get("roomid");
                       style={{display : "none"}}
                     />
 
-                    <Cropper
-                      className="ml-4"
-                      // style={{ height: 400, width: "100%" }}
-                      zoomTo={0.5}
-                      initialAspectRatio={1}
-                      preview=".img-preview"
-                      src={imageSrc}
-                      viewMode={1}
-                      minCropBoxHeight={10}
-                      minCropBoxWidth={10}
-                      background={false}
-                      responsive={true}
-                      autoCropArea={1}
-                      checkOrientation={false} // https://github.com/fengyuanchen/cropperjs/issues/671
-                      onInitialized={(instance) => {
-                        setCropper(instance);
-                      }}
-                      guides={true}
-                      crossorigin="anonymous"
-                    />
-                  </div>
+                    <div ref={cropperRef} onDoubleClick={handleDoubleClick} 
+                      //onMouseMove ={handleCropMove}
+                      style={{ display: "inline-block" }}
+                      onMouseMove={handleMouseMove}
+                      //onMouseOut={handleMouseOut}
+                      >
+                      <Cropper                      
+                        className="ml-4"
+                        // style={{ height: 400, width: "100%" }}
+                        zoomTo={0.5}
+                        initialAspectRatio={1}
+                        preview=".img-preview"
+                        src={imageSrc}
+                        viewMode={1}
+                        minCropBoxHeight={10}
+                        minCropBoxWidth={10}
+                        background={false}
+                        responsive={true}
+                        autoCropArea={1}
+                        checkOrientation={false} // https://github.com/fengyuanchen/cropperjs/issues/671
+                        onInitialized={(instance) => {
+                          setCropper(instance);
+                        }}
+                        guides={true}
+                        crossorigin="anonymous"
+                        //onDoubleClick={handleDoubleClick}
+                        //onCropMove ={handleCropMove}
+                        //onMouseOver={handleMouseOver}
+                        //onMouseOut={handleMouseOut}
+                      />
 
+                      {/* Tooltip - Display on selected crop area */} 
+                      {tooltip.show && (                        
+                        <div id='tooltip'
+                          style={{
+                            position: "absolute",
+                            left: `${tooltip.x}vw`,
+                            top: `${tooltip.y}px`,
+                            // top: '0px',
+                            // left: '0px',
+                            backgroundColor: "black",
+                            color: "white",
+                            padding: "5px 10px",
+                            borderRadius: "5px",
+                            fontSize: "12px",
+                            //transform: "translateX(-150%)", // Center horizontally
+                          }}
+                        >
+                          Double click to finalize
+                        </div>
+                      )}                     
+                    </div>
+                    
+                  </div>
+                  )}
+                  {!cropButtonClicked && (
                   <div className="flex items-end justify-end w-full mt-3">
-                    <button
+                    {/* <button
                       className="bg-white text-black px-3 py-2 rounded"
                       style={{ float: "right" }}
                       onClick={() => {
                         setCropButtonClicked(true);
                         getCropData();
+                        handleColorChange();
                       }}
                     >
                       Crop Image
-                    </button>
+                    </button> */}
                   </div>
-                  {cropData && cropButtonClicked && (
-                    <div className="flex flex-col w-full">
+                  )}
+                  
+
+                  
+                  
+
+                      {/* {cropData && cropButtonClicked && (
+                      <div className="flex flex-col w-full">
                       <span className="text-white font-semibold">
                         After Crop Image
                       </span>
                       <img
-                        className="object-contain h-1/4 w-1/2 mt-3"
+                        className="object-scale-down mt-3"
+                        style={{ height: '500px', width: '700px' }}
                         src={cropData}
                         alt="cropped"
                       />
-                    </div>
-                  )}
+                      </div>
+                      )} */}
+                      {cropData && cropButtonClicked && (
+                        // <div className="flex flex-col w-full items-center mt-3"></div>
+                        <div className="flex flex-col w-full items-center mt-0">
+                          {/* <span className="text-white font-semibold">
+                            After Crop Image
+                          </span> */}
+                          <img
+                            // className="object-contain mt-3"
+                            className="object-contain mt-0"
+                            style={{ maxHeight: '200px', maxWidth: '700px', width: '100%' }}
+                            src={cropData}
+                            alt="cropped"
+                          />
+                        </div>
+                      )}
 
-                  {!drawComplete && (
-                    <p className="absolute text-white  h-full w-full text-center">
-                      Loading Preview...
-                    </p>
-                  )}
-                  <div className="mt-6 flex w-full  justify-end gap-5">
-                    <button
-                      type="button"
-                      className="rounded border border-white bg-transparent px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
-                      onClick={() => {
-                        setOpen(false);
-                      }}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="button"
-                      className="rounded border border-white bg-transparent px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
-                      onClick={() => {
-                        // Here the logic for uploading the captured image needs to be added (on click of Upload)
-                        //saveBase64AsFile(imageSrc, "/pics/imageData.txt");
-                        saveBase64AsFile(imageSrc);
-                        setOpen(false);
-                      }}
-                    >
-                      Upload
-                    </button>
-                  </div>
+
+                      {!drawComplete && (
+                        <p className="absolute text-white  h-full w-full text-center">
+                          Loading Preview...
+                        </p>
+                      )}
+                      <div className="mt-6 flex w-full  justify-end gap-5">
+                      <div className="flex space-x-2">
+                      {cropData && cropButtonClicked && (
+                        <button
+                          type="button"
+                          className="rounded border border-white bg-transparent px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
+                          onClick={() => {
+                            handleButtonDisabled();
+                            setCropButtonClicked(false);
+                          }}
+                        >
+                          Reset
+                        </button>
+                      )}
+                        <button
+                          type="button"
+                          className="rounded border border-white bg-transparent px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
+                          onClick={() => {
+                            handleButtonDisabled();
+                            setOpen(false);
+                          }}
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          disabled={!buttonEnabled}
+                          className={`rounded border border-white ${buttonColor} px-4 py-2 text-sm font-medium text-white hover:bg-gray-700`}
+                          onClick={() => {
+                            saveBase64AsFile(cropData);
+                            setOpen(false);
+                          }}
+                        >
+                          Upload
+                        </button>
+                      </div>
+
+                    </div>
                 </Dialog.Panel>
               </Transition.Child>
             </div>

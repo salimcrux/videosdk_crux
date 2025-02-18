@@ -98,51 +98,52 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
     }
   };
 
-  const handleMouseOver = (event) => {
-    //setShowTooltip(true);
-    if (cropper) {      
-      const data = cropper.getCropBoxData();
-      
+  const handleMouseMove = (event) => {
+    if (!cropperRef.current || !cropper) return;
+
+    const cropBoxData = cropper.getCropBoxData(); // Get crop box position & size
+    //const containerData = cropper.getContainerData(); // Get container (image) size
+    // Get the bounding rectangle of the Cropper container
+    const cropperContainer = cropperRef.current.getBoundingClientRect();
+
+    const originalEvent = event.detail?.originalEvent || event.nativeEvent;
+    if (!originalEvent) return;
+
+    // Get click position relative to the Cropper container
+    const clickX = originalEvent.clientX - cropperContainer.left;
+    const clickY = originalEvent.clientY - cropperContainer.top;
+  
+    // console.log("originalEvent.ClientX: "+event.clientX);
+    // console.log("originalEvent.ClientY: "+event.clientY);
+    // console.log("cropperContainer.left: "+cropperContainer.left);
+    // console.log("cropperContainer.top: "+cropperContainer.top);
+    // console.log("clickX: "+clickX);
+    // console.log("clickY: "+clickY);
+    // console.log("cropBoxData.left: " +cropBoxData.left);
+    // console.log("cropBoxData.width: " +cropBoxData.width);
+
+    // console.log("clickX: "+clickX);
+    // console.log(+cropBoxData.left + +cropBoxData.width); 
+
+    if (
+      clickX >= +cropBoxData.left+10 &&
+      clickX <= +cropBoxData.left+10 + +cropBoxData.width && 
+      clickY >= +cropBoxData.top+5 &&
+      clickY <= +cropBoxData.top-5 + +cropBoxData.height
+    ) {
+      // console.log("Mouse Over");
       setTooltip({
         show: true,
-        //x: data.left + data.width/2 + data.width, // Center the tooltip horizontally
-        // x: data.left + data.width/2 + data.width,
-        // y: data.top, // Position above the selected area
-        x: 490,
-        y: 62, // Position above the selected area
+        // x: clickX + 250, // Slightly right of cursor
+        // y: clickY - 10, // Slightly above cursor
+        x: 20,
+        y: 17,
       });
-      //console.log("top: "+data.top);
-      //console.log(data.left + data.width/2 + data.width);
+    } else {
+      // console.log("Mouse Out");
+      setTooltip({ show: false, x: 0, y: 0 });
     }
-  };
-  const handleMouseOut = () => {
-    const data = cropper.getCropBoxData();
-    setTooltip({
-      show: false,    
-      //x: data.left + data.width/2 + data.width, // Center the tooltip horizontally
-      x: data.left + data.width/2 + data.width,
-      y: data.top, // Position above the selected area  
-      // x: 480,
-      // y: 62, 
-    });
-  };
-  const handleCropMove = (event) => {    
-    //const cropper = cropperRef.current?.cropper;
-    if (cropper) {      
-      const data = cropper.getCropBoxData();
-      
-      setTooltip({
-        show: true,
-        //x: data.left + data.width/2 + data.width, // Center the tooltip horizontally
-        // x: data.left + data.width/2 + data.width,
-        // y: data.top, // Position above the selected area
-        x: 480,
-        y: 62, // Position above the selected area
-      });
-      console.log("top: "+data.top);
-      console.log(data.left + data.width/2 + data.width);
-    }
-  };
+  };  
 
   // *************************************************** //
 
@@ -150,7 +151,6 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
     if (typeof cropper !== "undefined") {
       setCropData(cropper.getCroppedCanvas().toDataURL());
     }
-
   };
 
   const saveBase64AsFile = (base64Data) => {
@@ -162,8 +162,8 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
       image: base64Data
     };
     try {
-        fetch('http://localhost:3000/videosdk_crux/api/save_image/', {
-        //fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
+        //fetch('http://localhost:3000/videosdk_crux/api/save_image/', {
+        fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -237,11 +237,11 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                     <div ref={cropperRef} onDoubleClick={handleDoubleClick} 
                       //onMouseMove ={handleCropMove}
                       style={{ display: "inline-block" }}
-                      onMouseOver={handleMouseOver}
-                      onMouseOut={handleMouseOut}
+                      onMouseMove={handleMouseMove}
+                      //onMouseOut={handleMouseOut}
                       >
                       <Cropper                      
-                        className="crp ml-4"
+                        className="ml-4"
                         // style={{ height: 400, width: "100%" }}
                         zoomTo={0.5}
                         initialAspectRatio={1}
@@ -267,10 +267,10 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
 
                       {/* Tooltip - Display on selected crop area */} 
                       {tooltip.show && (                        
-                        <div
+                        <div id='tooltip'
                           style={{
                             position: "absolute",
-                            left: `${tooltip.x}px`,
+                            left: `${tooltip.x}vw`,
                             top: `${tooltip.y}px`,
                             // top: '0px',
                             // left: '0px',
@@ -279,7 +279,7 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
                             padding: "5px 10px",
                             borderRadius: "5px",
                             fontSize: "12px",
-                            transform: "translateX(-150%)", // Center horizontally
+                            //transform: "translateX(-150%)", // Center horizontally
                           }}
                         >
                           Double click to finalize

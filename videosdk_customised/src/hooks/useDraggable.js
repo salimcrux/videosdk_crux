@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 function useDragging() {
   const [isDragging, setIsDragging] = useState(false);
   const [wasDragged, setWasDragged] = useState(false);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [pos, setPos] = useState({ x: 1100, y: 260 });
   const ref = useRef(null);
   const [relPos, setRelPos] = useState({
     relX: 0,
