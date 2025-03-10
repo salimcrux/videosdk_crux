@@ -50,7 +50,7 @@ export function MeetingContainer({ onMeetingLeave }) {
     setWhisperModeParticipantId,  
     participantId,  // Salim
   } = useMeetingAppContext();  
-  // console.log('participantIdcontext11:', participantId);
+  //console.log('participantIdcontext11:', participantId);
   const [meetingErrorVisible, setMeetingErrorVisible] = useState(false);
   const [meetingError, setMeetingError] = useState(false);
   const [localParticipantAllowedJoin, setLocalParticipantAllowedJoin] =
@@ -110,30 +110,31 @@ export function MeetingContainer({ onMeetingLeave }) {
       status === Constants.recordingEvents.RECORDING_STARTED ||
       status === Constants.recordingEvents.RECORDING_STOPPED
     ) {
-      toast(
-        `${
-          status === Constants.recordingEvents.RECORDING_STARTED
-            // ? "Meeting recording is started"
-            // : "Meeting recording is stopped."
-        }`,
-        {
-          position: "top-left",
-          autoClose: 4000,
-          hideProgressBar: true,
-          closeButton: false,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "light",
-        }
-      );
+      // toast(
+      //   `${
+      //     status === Constants.recordingEvents.RECORDING_STARTED
+      //       // ? "Meeting recording is started"
+      //       // : "Meeting recording is stopped."
+      //   }`,
+      //   {
+      //     position: "top-left",
+      //     autoClose: 4000,
+      //     hideProgressBar: true,
+      //     closeButton: false,
+      //     pauseOnHover: true,
+      //     draggable: true,
+      //     progress: undefined,
+      //     theme: "light",
+      //   }
+      // );
     }
   };
 
   function onParticipantJoined(participant) {
+    // console.log(participant);
     // Change quality to low, med or high based on resolution
     participant && participant.setQuality("high");
-    if (participantMode !== participantModes.STEALTH && participant.metaData.mode !== participantModes.STEALTH) {
+    // if (participantMode !== participantModes.STEALTH && participant.metaData.mode !== participantModes.STEALTH) {
       toast(
         `${trimSnackBarText(nameTructed(participant.displayName, 15))} ${
           participantLeftReason === meetingLeftReasons.TAB_BROWSER_CLOSED
@@ -151,7 +152,7 @@ export function MeetingContainer({ onMeetingLeave }) {
           theme: "light",
         }
       );
-    }
+    // }
   }
 
   function onMeetingStateChanged(data) {
@@ -300,7 +301,7 @@ export function MeetingContainer({ onMeetingLeave }) {
     if (whisperModeParticipantIdRef.current?.senderId === participant.id) {
       setWhisperModeParticipantId(null);
     }
-    if (participantMode !== participantModes.STEALTH && participant.metaData.mode !== participantModes.STEALTH) {
+    // if (participantMode !== participantModes.STEALTH && participant.metaData.mode !== participantModes.STEALTH) {
       toast(
         `${trimSnackBarText(nameTructed(participant.displayName, 15))} ${
           participantLeftReason === meetingLeftReasons.TAB_BROWSER_CLOSED
@@ -318,7 +319,7 @@ export function MeetingContainer({ onMeetingLeave }) {
           theme: "light",
         }
       );
-    }
+    // }
   }
 
   const mMeeting = useMeeting({
@@ -330,6 +331,9 @@ export function MeetingContainer({ onMeetingLeave }) {
     onError: _handleOnError,
     onRecordingStateChanged: _handleOnRecordingStateChanged,
   });
+
+  // console.log("participants",mMeeting.participants)
+  // console.log("local participant",mMeeting.localParticipant)
 
   const isPresenting = mMeeting.presenterId ? true : false;  
   

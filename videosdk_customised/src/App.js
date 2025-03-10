@@ -111,6 +111,7 @@ const App = () => {
           <MeetingProvider
             config={{
               meetingId,
+              participantId: clegId,
               micEnabled:
                 participantMode === participantModes.STEALTH ? false : micOn,
               webcamEnabled:

@@ -750,7 +750,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   } else if (participantMode === participantModes.CLIENT) {
     windowsize = 400;
   }
-  console.log(participantModes.CLIENT);
+  //console.log(participantModes.CLIENT);
   
   const isNewMobile = useIsMobile(windowsize);
 

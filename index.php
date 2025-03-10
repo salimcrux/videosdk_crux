@@ -20,8 +20,8 @@
 	$token = str_replace('"', '', curl_exec($curl) );	
 	curl_close($curl);
 
-	//$vidUrl = "http://localhost:3001/videosdk/cruxcalls/build/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title";
-	$vidUrl = "http://localhost:3001/webphone/video/build/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
+	// $vidUrl = "http://localhost:3001/videosdk/cruxcalls/build/?mode=".$mode."&token=".$token."&roomid=za7m-bci5-weq9&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
+	$vidUrl = "http://localhost:3001/webphone/video/build/?mode=".$mode."&token=".$token."&roomid=uyru-ctzz-81nb&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
 	//$vidUrl = "http://localhost:3000/videosdkbuild/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=CruxUser22&clegid=1qaz2wsx";
 	//$vidUrl = "http://localhost/videosdk/receiver.html";
 
@@ -140,12 +140,15 @@
 						send_to_vidsdk({
 							type: 'promographic',
 							info: '<h1>This is a Test Message</h2>',
-							url: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4'
+							//url: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4'
+							url: 'http://localhost:3000/videosdk_crux/imgs/Infographics.mp4'
+							// url: '/imgs/Infographics.mp4'
 						});
 						send_to_vidsdk({
 							type: 'virtualBG',
 							data: {
-								vbgUrl: 'http://localhost:3000/videosdk_crux/imgs/IPRU_AGENT_BG_1.jpeg'
+								// vbgUrl: 'http://localhost:3000/videosdk_crux/imgs/IPRU_AGENT_BG_1.jpeg'
+								vbgUrl: '/imgs/IPRU_AGENT_BG_1.jpeg'
 								// vbgUrl: 'https://cif.cruxvoice.in/webphone/images/IPRU_AGENT_BG_1.jpg'
 							}
 						});

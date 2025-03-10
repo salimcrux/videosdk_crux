@@ -131,13 +131,15 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
       clickY >= +cropBoxData.top+5 &&
       clickY <= +cropBoxData.top-5 + +cropBoxData.height
     ) {
-      // console.log("Mouse Over");
+      const isMobile = window.innerWidth <= 768;
       setTooltip({
         show: true,
         // x: clickX + 250, // Slightly right of cursor
         // y: clickY - 10, // Slightly above cursor
-        x: 40,
-        y: 3,
+        // x: 40,
+        // y: 3,
+        x: isMobile ? 35 : 40,
+        y: isMobile ? 3 : 3
       });
     } else {
       // console.log("Mouse Out");
