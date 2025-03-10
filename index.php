@@ -147,8 +147,8 @@
 						send_to_vidsdk({
 							type: 'virtualBG',
 							data: {
-								// vbgUrl: 'http://localhost:3000/videosdk_crux/imgs/IPRU_AGENT_BG_1.jpeg'
-								vbgUrl: '/imgs/IPRU_AGENT_BG_1.jpeg'
+								vbgUrl: 'http://localhost:3000/videosdk_crux/imgs/IPRU_AGENT_BG_1.jpeg'
+								// vbgUrl: '/imgs/IPRU_AGENT_BG_1.jpeg'
 								// vbgUrl: 'https://cif.cruxvoice.in/webphone/images/IPRU_AGENT_BG_1.jpg'
 							}
 						});
