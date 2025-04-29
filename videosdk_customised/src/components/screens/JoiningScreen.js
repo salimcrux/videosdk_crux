@@ -13,10 +13,13 @@ import MicOnIcon from "../../icons/Bottombar/MicOnIcon";
 import { toast } from "react-toastify";
 import { participantModes } from "../../utils/common";
 import { useMeeting } from "@videosdk.live/react-sdk";  // Salim
+// import { useMeetingAppContext } from "../../context/MeetingAppContext";
 
 export function JoiningScreen({
   participantName,
   meetingId, // Salim
+  participantId,
+  clegId,
   setParticipantName,
   setMeetingId,
   setToken,
@@ -40,6 +43,8 @@ export function JoiningScreen({
   });
 
   const [videoTrack, setVideoTrack] = useState(null);
+
+  // const [testUrl, settestUrl] = useMeetingAppContext();
 
   const [dlgMuted, setDlgMuted] = useState(false);
   const [dlgDevices, setDlgDevices] = useState(false);
@@ -300,6 +305,7 @@ export function JoiningScreen({
     // });
     window.parent.postMessage({type:"notify", info:"Join screen loaded"}, '*'); // Salim
   }, []);
+  // const [testUrl, settestUrl] = useMeetingAppContext('testqaz');
 
   const ButtonWithTooltip = ({ onClick, onState, OnIcon, OffIcon, mic }) => {
     const [tooltipShow, setTooltipShow] = useState(false);
@@ -502,7 +508,8 @@ export function JoiningScreen({
                     videoTrack={videoTrack}
                     setVideoTrack={setVideoTrack}
                     onClickStartMeeting={onClickStartMeeting}
-                    onClickJoin={async (id) => {
+                    onClickJoin={async (id) => { 
+                      // window.parent.postMessage({type:"notify", info:"Join Meeting Button Clicked !"}, 'http://localhost:3000'); // added by Salim
                       const token = await getToken();
                       const valid = await validateMeeting({
                         roomId: id,
@@ -517,7 +524,9 @@ export function JoiningScreen({
                           setVideoTrack(null);
                         }
                         onClickStartMeeting();
-                        window.parent.postMessage({type:"notify", info:"Join Meeting Button Clicked !"}, '*'); // added by Salim
+                        console.log(clegId);  
+                        window.parent.join_button_click(clegId);                    
+                        // window.parent.postMessage({type:"notify", clegId: clegId}, '*'); // added by Salim
                       } else alert("Invalid Meeting Id");
                     }}
                     // ***** Commented by salim ************

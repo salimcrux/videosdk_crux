@@ -19,6 +19,8 @@ const App = () => {
   const [selectedWebcam, setSelectedWebcam] = useState({ id: null });
   const [RedirectUrl, setRedirectUrl] = useState(""); // Salim
 
+  const [BgUrl, setBgUrl] = useState(""); // Salim
+
   const [isMeetingStarted, setMeetingStarted] = useState(false);
   const [isMeetingLeft, setIsMeetingLeft] = useState(false);
   const [raisedHandsParticipants, setRaisedHandsParticipants] = useState([]);
@@ -88,6 +90,7 @@ const App = () => {
     setParticipantName(searchParams.get("cname"));
     setClegId(searchParams.get("clegid"));
     setRedirectUrl(searchParams.get("redirect_url"));
+    setBgUrl(searchParams.get("bgurl"));
   }, []);
   // ---------------------------------------------------------------//
 
@@ -96,6 +99,7 @@ const App = () => {
       {isMeetingStarted || (participantMode == "AGENT" && clegId && meetingId && token && !isMeetingLeft) ? (
         <MeetingAppProvider
           clegId={clegId} // Salim
+          BgUrl={BgUrl} // Salim
           selectedMic={selectedMic}
           selectedWebcam={selectedWebcam}
           initialMicOn={
@@ -111,7 +115,7 @@ const App = () => {
           <MeetingProvider
             config={{
               meetingId,
-              participantId: clegId,
+              participantId: clegId, 
               micEnabled:
                 participantMode === participantModes.STEALTH ? false : micOn,
               webcamEnabled:
@@ -147,6 +151,8 @@ const App = () => {
         <JoiningScreen
           participantName={participantName}
           meetingId={meetingId} // Salim
+          clegId={clegId} // Salim
+          participantId={clegId} /// Salim
           setParticipantName={setParticipantName}
           setMeetingId={setMeetingId}
           setToken={setToken}

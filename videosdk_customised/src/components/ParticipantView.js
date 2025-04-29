@@ -223,6 +223,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
             backgroundColor: "#00000066",
           }}
           onClick={() => {
+            window.parent.image_capture_icon_click(participantId);
+            // window.parent.postMessage({ type: "showCamNotification", clegId: participantId }, "http://localhost:3000");
             const track = new MediaStream();
             track.addTrack(webcamStream.track);
             let imageCapture = new ImageCapture(track.getVideoTracks()[0]);

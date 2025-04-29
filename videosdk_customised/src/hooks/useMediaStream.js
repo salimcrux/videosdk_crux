@@ -1,5 +1,7 @@
 import { createCameraVideoTrack } from "@videosdk.live/react-sdk";
 import { useMeetingAppContext } from "../context/MeetingAppContext";
+// import { useEffect } from "react";
+// import getConfig from "../config";
 
 // const [vbgUrl1, setVbgUrl1] = useState(null);
 
@@ -24,9 +26,15 @@ const useMediaStream = () => {
     videoProcessor,
     allowedVirtualBackground,
     vbgUrl,
-    setVbgUrl,
+    //setVbgUrl,
+    BgUrl,
   } = useMeetingAppContext();
-  
+
+  // console.log(window.APP_CONFIG);
+  // console.log("BgUrl: "+BgUrl);
+  // console.log("BgUrlNew: "+getConfig().apiBaseUrl);
+  // console.log("vbgUrl: "+vbgUrl);
+
   const getVideoTrack = async ({ webcamId, useVirtualBackground }) => {
 
     const track = await createCameraVideoTrack({
@@ -38,20 +46,19 @@ const useMediaStream = () => {
         if (!videoProcessor.ready) {
           await videoProcessor.init();
         }
-        console.log('VImage: '+vbgUrl); 
+        // console.log('VImage: '+vbgUrl); 
         // console.log('VImage1: '+vbgUrl1); 
         try {
           const processedStream = await videoProcessor.start(track, {
-            type: "image",
-            // imageUrl: (vbgUrl)?vbgUrl:"https://cdn.videosdk.live/virtual-background/wall-with-pot.jpeg",
-            imageUrl: vbgUrl
-          });
+            type: "image",  
+            //If sent from querystring.          
+            // imageUrl:BgUrl,
+            //If sent from build/index.php
+            imageUrl:vbgUrl,
 
-          // const processedStream = await videoProcessor.start(track, {
-          //   type: "image",
-          //   // imageUrl: (vbgUrl)?vbgUrl:"http://localhost:3000/videosdk_crux/imgs/IPRU_AGENT_BG_1.jpeg",
-          //   imageUrl: (vbgUrl)?vbgUrl:"https://cif.cruxvoice.in/webphone/images/IPRU_AGENT_BG_1.jpg",
-          // });
+            // imageUrl:getConfig().apiBaseUrl,                                    
+            // imageUrl: (vbgUrl)?vbgUrl:"http://localhost:3000/videosdk_crux/imgs/IPRU_AGENT_BG_1.jpeg",
+          });
           return processedStream;
         } catch (error) {
           console.log(error);

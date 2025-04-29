@@ -2,8 +2,12 @@ import { Dialog, Transition } from "@headlessui/react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Cropper } from "react-cropper";
 import "cropperjs/dist/cropper.css";
+import { useMeetingAppContext } from "../context/MeetingAppContext"; // Salim
 
 const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
+
+  const { saveImgUrl, setSaveImgUrl } = useMeetingAppContext();
+
   const canvasRef = useRef();
 
   const cropperRef = useRef(null);
@@ -47,9 +51,10 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
 
         let ratio = 16 / 9;
         let x = (canvas.width - image.width * ratio) / 2;
-        let y = (canvas.height - image.height * ratio) / 2;
+        let y = (canvas.height - image.height * ratio) / 2;        
         canvas.getContext("2d").clearRect(0, 0, x / 2, y / 2);
         canvas.getContext("2d").drawImage(image, 0, 0);
+        canvas.getContext("2d", { willReadFrequently: true });
 
         var url = canvas.toDataURL("image/png");
 
@@ -158,14 +163,17 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
   const saveBase64AsFile = (base64Data) => {
     const data = {
       clegid: clegId,
+      // clegid: participantId,      
       title: title,   
       roomid: roomid,   
       //image: base64Data.split(',')[1], // Get the base64 encoded part of the image
       image: base64Data
     };
     try {
-        //fetch('http://localhost:3000/videosdk_crux/api/save_image/', {
-        fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
+      console.log("SaveImgUrl: "+ saveImgUrl);
+      fetch(saveImgUrl, {
+        // fetch('http://localhost:3000/videosdk_crux/api/save_image/', {
+        // fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -178,6 +186,7 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
         console.log(json);
         if (json.status == 'success') {
           window.parent.suttle_notify_mini("Image uploaded successfully","upload","green");
+          // window.parent.postMessage({ type: "showNotification", message: "Saved!" }, "http://localhost:3000");
         } else {
           window.parent.suttle_notify_mini("Image upload failed","upload","red");
         }

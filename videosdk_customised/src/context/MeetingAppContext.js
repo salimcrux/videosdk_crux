@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { VirtualBackgroundProcessor } from "@videosdk.live/videosdk-media-processor-web";
 import { participantModes } from "../utils/common";
+import getConfig from "../config";
 
 export const MeetingAppContext = createContext();
 
@@ -11,10 +12,11 @@ export const MeetingAppProvider = ({
   selectedMic,
   selectedWebcam,
   initialMicOn,
-  initialWebcamOn,
+  initialWebcamOn, 
   topbarEnabled,
   participantMode,
   clegId, // Salim
+  BgUrl, //Salim
 }) => {
   const [participantId, setparticipantId] = useState(clegId); // Salim
   
@@ -42,27 +44,37 @@ export const MeetingAppProvider = ({
 
     // *********** Salim ********************************//
     const [vbgUrl, setVbgUrl] = useState(null);
+    const [saveImgUrl, setSaveImgUrl] = useState(null); // Salim
     const [promoText, setPromoText] = useState("");
     const [promoUrl, setPromoUrl] = useState("");
-          
-    useEffect(() => {      
-      const childResponse = (event) => {        
-        if(event?.data) {
-            if(event.data.type === "virtualBG") {
-              setVbgUrl(event.data.data.vbgUrl);              
-            }  
-            if(event.data.type === "promographic") {              
-              setPromoText(event.data.info);
-              setPromoUrl(event.data.url);
-              event.source.postMessage({type:"changedpromo", info:"Changed Infographics"}, event.origin);
-            }                 
-        }        
-      };      
-      window.addEventListener('message', childResponse);     
-      return () => { 
-        window.removeEventListener('message', childResponse);
-      }
-    }, []);
+    const [testUrl, settestUrl] = useState("");
+    
+    useEffect(() => { 
+      // Set the Url defined in build/index.php
+      setVbgUrl(getConfig().vbgUrl);
+      setSaveImgUrl(getConfig().saveImgUrl); // Salim
+      setPromoUrl(getConfig().promoUrl); // Salim
+      setPromoText(getConfig().promoText); // Salim
+    }, []);    
+
+    // useEffect(() => {      
+    //   const childResponse = (event) => {        
+    //     if(event?.data) {
+    //         if(event.data.type === "virtualBG") {
+    //           setVbgUrl(event.data.data.vbgUrl);              
+    //         }  
+    //         if(event.data.type === "promographic") {              
+    //           setPromoText(event.data.info);
+    //           setPromoUrl(event.data.url);
+    //           event.source.postMessage({type:"changedpromo", info:"Changed Infographics"}, event.origin);
+    //         }                 
+    //     }        
+    //   };      
+    //   window.addEventListener('message', childResponse);     
+    //   return () => { 
+    //     window.removeEventListener('message', childResponse);
+    //   }
+    // }, []);
     // ***********************************************************//
 
   return (
@@ -95,6 +107,8 @@ export const MeetingAppProvider = ({
         promoText,  // Salim
         promoUrl,  // Salim
         participantId, // Salim
+        BgUrl, // Salim
+        saveImgUrl, // Salim
 
         // setters
         setSideBarMode,
@@ -109,6 +123,8 @@ export const MeetingAppProvider = ({
         setStealthModeClicked,
         setWhisperModeParticipantId,
         setVbgUrl,  // Salim
+        setPromoUrl, // Salim
+        setPromoText, // Salim
 
         videoProcessor,
       }}

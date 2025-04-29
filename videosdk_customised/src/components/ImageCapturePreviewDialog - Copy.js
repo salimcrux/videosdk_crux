@@ -48,6 +48,7 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
         let ratio = 16 / 9;
         let x = (canvas.width - image.width * ratio) / 2;
         let y = (canvas.height - image.height * ratio) / 2;
+        canvas.getContext("2d", { willReadFrequently: true });
         canvas.getContext("2d").clearRect(0, 0, x / 2, y / 2);
         canvas.getContext("2d").drawImage(image, 0, 0);
 

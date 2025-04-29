@@ -1,7 +1,8 @@
 <?php
 	//$token1 = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTY3ODcwNzcxMiwiZXhwIjoxNjc4NzE4NTEyfQ.4xWedLkv6MB3WvJ5d6Dtv0P7Ksid28JVghY092VqruY';
 	//$vidUrl = 'http://localhost:3001/videosdk/?mode=CLIENT&token='.$token;
-
+	$bgurl = 'IPRU_AGENT_BG_1.jpeg';
+	
 	$mode = (($_REQUEST)?$_REQUEST['mode']:"" );
 	$clegid = (($_REQUEST)?$_REQUEST['clegid']:"" );
 	$redirect_url = "https://www.iciciprulife.com/";
@@ -20,8 +21,10 @@
 	$token = str_replace('"', '', curl_exec($curl) );	
 	curl_close($curl);
 
+	// uyru-ctzz-81nb
+
 	// $vidUrl = "http://localhost:3001/videosdk/cruxcalls/build/?mode=".$mode."&token=".$token."&roomid=za7m-bci5-weq9&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
-	$vidUrl = "http://localhost:3001/webphone/video/build/?mode=".$mode."&token=".$token."&roomid=uyru-ctzz-81nb&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
+	$vidUrl = "http://localhost:3001/webphone/video/build/?mode=".$mode."&token=".$token."&roomid=uyru-ctzz-81nb&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url."&bgurl=".$bgurl;
 	//$vidUrl = "http://localhost:3000/videosdkbuild/?mode=".$mode."&token=".$token."&roomid=1kke-rpy9-er38&cname=CruxUser22&clegid=1qaz2wsx";
 	//$vidUrl = "http://localhost/videosdk/receiver.html";
 
@@ -148,12 +151,27 @@
 							type: 'virtualBG',
 							data: {
 								vbgUrl: 'http://localhost:3000/videosdk_crux/imgs/IPRU_AGENT_BG_1.jpeg'
-								// vbgUrl: '/imgs/IPRU_AGENT_BG_1.jpeg'
 								// vbgUrl: 'https://cif.cruxvoice.in/webphone/images/IPRU_AGENT_BG_1.jpg'
+								// vbgUrl: '/imgs/IPRU_AGENT_BG_1.jpeg'								
 							}
 						});
-					}					
-					console.log(event.data.info);
+					}		
+					
+					// If we use window.parent.postMessage in react app.
+					if (event.data.type === "showNotification") {
+						suttle_notify_mini("Notification", event.data.message, "success");
+					}
+
+					// If Camera icon is clicked in src/Participantview.js Line 225.
+					if (event.data.type === "showCamNotification") {
+						image_capture_icon_click(event.data.clegId);
+					}
+
+					// If Camera icon is clicked in src/Participantview.js Line 225.
+					if (event.data.type === "notify") {
+						join_button_click("Notification", event.data.clegId, "success");
+					}
+					// console.log(event.data.info);
 					//document.getElementById('rep').innerHTML = event.data.info;									
 				//}
 			});
@@ -182,6 +200,16 @@
 			window.suttle_notify_mini = function() {
 				console.log("suttle_notify_mini function called from iframe!");
 				alert("Function executed successfully!");
+			};
+
+			window.image_capture_icon_click = function(clegId) {
+				console.log(clegId + " camera_notify_mini function called from iframe!");
+				// alert(clegid + " camera_notify_mini Function executed successfully!");
+			};
+
+			window.join_button_click = function(type, clegId, status) {
+				console.log(clegId + " join_button_click function called from iframe!");
+				// alert(msg+" join_button_click Function executed successfully!");
 			};
 		</script>
 	</head>

@@ -18,7 +18,8 @@
                 <link rel="apple-touch-icon" href="/webphone/video/build/logo192.png"/>
                 <link rel="manifest" href="/webphone/video/build/manifest.json"/>
                 <title>IPRU Video Call</title>
-                <script defer="defer" src="/webphone/video/build/static/js/main.8c5f9c8a.js"></script>
+                <script>window.APP_CONFIG={vbgUrl:"../imgs/IPRU_AGENT_BG_1.jpeg",featureFlag:false,saveImgUrl:"https://cif.cruxvoice.in/webphone/video/api/save_image/"}</script>
+                <script defer="defer" src="/webphone/video/build/static/js/main.1caac6c7.js"></script>
                 <link href="/webphone/video/build/static/css/main.2188b0a5.css" rel="stylesheet">
         </head>
         <body>

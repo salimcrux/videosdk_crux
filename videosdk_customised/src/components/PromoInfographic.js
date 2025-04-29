@@ -58,7 +58,7 @@ import ReactPlayer from "react-player";
 // }
 import React from 'react';
 
-export function PromoInfographic({ title, url }) {
+export function PromoInfographic({ title, url }) { 
   return (
     <div className="relative w-full h-full overflow-hidden rounded-lg bg-gray-750">
       {/* Wrapper div for maintaining aspect ratio and cover fit */}
@@ -71,7 +71,8 @@ export function PromoInfographic({ title, url }) {
           controls={false}
           muted={true}
           playing={true}
-          url={url || "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"}
+          // url={url || "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"}
+          url={url}          
           width="100%"
           height="100%"
           style={{
