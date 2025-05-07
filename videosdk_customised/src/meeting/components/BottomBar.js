@@ -596,7 +596,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
                 });
               }
             }
-            mMeeting.toggleWebcam(track);
+            mMeeting.toggleWebcam(track);            
           }}
           bgColor={localWebcamOn ? "bg-gray-750" : "bg-white"}
           borderColor={localWebcamOn && "#ffffff33"}

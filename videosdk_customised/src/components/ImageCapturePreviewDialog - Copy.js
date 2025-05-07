@@ -163,8 +163,8 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
       image: base64Data
     };
     try {
-        //fetch('http://localhost:3000/videosdk_crux/api/save_image/', {
-        fetch('https://cif.cruxvoice.in/webphone/video/api/save_image/', {        
+      // fetch('http://localhost:3000/videosdk_crux/api/save_image/', {
+      fetch(saveImgUrl, {        
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

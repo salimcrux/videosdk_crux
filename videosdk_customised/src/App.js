@@ -93,7 +93,7 @@ const App = () => {
     setBgUrl(searchParams.get("bgurl"));
   }, []);
   // ---------------------------------------------------------------//
-
+  const [mode, setMode] = useState("SEND_AND_RECV"); // default fallback mode
   return (
     <>
       {isMeetingStarted || (participantMode == "AGENT" && clegId && meetingId && token && !isMeetingLeft) ? (

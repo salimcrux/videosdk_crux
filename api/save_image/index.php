@@ -14,7 +14,7 @@
         session_start();
 
         // $upload_dir = __DIR__ . '/pics';
-        $upload_dir = 'D:\xampp\htdocs\videosdk_crux/pics';
+        $upload_dir = 'D:\xampp\htdocs\videosdk_crux_new\pics';
         //$upload_dir = '/var/www/web/cif.cruxvoice.in/webphone/video/pics';
 
         // Get the posted data
