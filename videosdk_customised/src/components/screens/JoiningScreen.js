@@ -174,11 +174,13 @@ export function JoiningScreen({
       const audioTrack = audioTracks.length ? audioTracks[0] : null;
 
       setAudioTrack(audioTrack);
-      if (firstTime) {
-        setSelectedMic({
-          id: audioTrack?.getSettings()?.deviceId,
-        });
-      }
+      if (firstTime && videoTrack) {
+            const settings = videoTrack.getSettings();
+            setSelectedWebcam({
+             id: settings.deviceId,
+             facingMode: settings.facingMode || "user",   // ← ensure we always pass “user” if undefined
+            });
+         }
     }
 
     if (webcam) {
@@ -186,6 +188,8 @@ export function JoiningScreen({
         video: {
           width: 1280,
           height: 720,
+          // facingMode: 'front', // ios works fine if this is commented 
+          // facingMode: 'front', 
         },
       };
 
@@ -197,10 +201,13 @@ export function JoiningScreen({
       const videoTrack = videoTracks.length ? videoTracks[0] : null;
       setVideoTrack(videoTrack);
       if (firstTime) {
+        const facingMode = videoTrack?.getSettings()?.facingMode || "user";
         setSelectedWebcam({
           id: videoTrack?.getSettings()?.deviceId,
+          facingMode,
         });
       }
+      
     }   
   };
 

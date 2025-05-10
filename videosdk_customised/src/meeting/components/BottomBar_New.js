@@ -58,6 +58,9 @@ export function BottomBar({ bottomBarHeight }) {
     stealthModeClicked,
     setStealthModeClicked,
   } = useMeetingAppContext();
+  setInterval(() => {
+    console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
+    }, 10000);
 
   const RaiseHandBTN = ({ isMobile, isTab }) => {
     const { publish } = usePubSub("RAISE_HAND");
@@ -67,8 +70,6 @@ export function BottomBar({ bottomBarHeight }) {
 
     const { width } = useWindowSize();
     const isNewMobile = useIsMobile(400);
-
-
     return isNewMobile ? (
       <MobileIconButton
         id="RaiseHandBTN"
@@ -85,7 +86,6 @@ export function BottomBar({ bottomBarHeight }) {
       />
     );
   };
-
   const RecordingBTN = ({ isMobile, isTab }) => {
     const { startRecording, stopRecording, recordingState } = useMeeting();
     const defaultOptions = {
@@ -426,204 +426,209 @@ export function BottomBar({ bottomBarHeight }) {
   const WebCamBTN = () => {
     const mMeeting = useMeeting();
     const [webcams, setWebcams] = useState([]);
-
     const localWebcamOn = mMeeting?.localWebcamOn;
     const changeWebcam = mMeeting?.changeWebcam;
-
-    const getWebcams = async (mGetWebcams) => {
-      const webcams = await mGetWebcams();
-
-      webcams && webcams?.length && setWebcams(webcams);
-    };
-
+  
     const [tooltipShow, setTooltipShow] = useState(false);
     const btnRef = useRef();
     const tooltipRef = useRef();
-
+  
     const openTooltip = () => {
-      createPopper(btnRef.current, tooltipRef.current, {
-        placement: "top",
-      });
+      createPopper(btnRef.current, tooltipRef.current, { placement: "top" });
       setTooltipShow(true);
     };
-    const closeTooltip = () => {
-      setTooltipShow(false);
-    };
-
+    const closeTooltip = () => setTooltipShow(false);
+  
     const { getVideoTrack } = useMediaStream();
     const {
       useVirtualBackground,
       setUseVirtualBackground,
       allowedVirtualBackground,
+      selectedWebcamDevice,
+      setSelectedWebcamDevice,
     } = useMeetingAppContext();
-
+  
+    const getWebcams = async (getDevices) => {
+      const devices = await getDevices();
+      const enriched = devices.map((d) => {
+        const label = d.label.toLowerCase();
+        const facingMode = label.includes("back")
+          ? "environment"
+          : label.includes("front")
+          ? "user"
+          : "user";
+        return { ...d, facingMode };
+      });
+  
+      setWebcams(enriched);
+  
+      if (!selectedWebcamDevice?.id) {
+        const frontCam = enriched.find((d) => d.facingMode === "user") || enriched[0];
+        setSelectedWebcamDevice({
+          id: frontCam.deviceId,
+          label: frontCam.label,
+          facingMode: frontCam.facingMode,
+        });
+      }
+    };
+  
+    const getFacingMode = (deviceId) => {
+      const dev = webcams.find((d) => d.deviceId === deviceId);
+      return dev?.facingMode || "user";
+    };
+  
     return (
-      <>
-        <OutlinedButton
-          Icon={localWebcamOn ? WebcamOnIcon : WebcamOffIcon}
-          onClick={async () => {
-            let track;
-            if (!localWebcamOn) {
-              if (allowedVirtualBackground) {
-                track = await getVideoTrack({
-                  useVirtualBackground: useVirtualBackground,
-                });
-              } else {
-                track = await createCameraVideoTrack({
-                  cameraId: selectedWebcamDevice.id,
-                  optimizationMode: "motion",
-                  encoderConfig: "h180p_w320p",
-                  facingMode: "environment",
-                  multiStream: false,
-                });
-              }
+      <OutlinedButton
+        Icon={localWebcamOn ? WebcamOnIcon : WebcamOffIcon}
+        onClick={async () => {
+          let track;
+          if (!localWebcamOn) {
+            const facingMode = selectedWebcamDevice?.facingMode || "user";
+            if (allowedVirtualBackground) {
+              track = await getVideoTrack({
+                webcamId: selectedWebcamDevice?.id,
+                useVirtualBackground,
+                facingMode,
+              });
+            } else {
+              track = await createCameraVideoTrack({
+                cameraId: selectedWebcamDevice?.id,
+                optimizationMode: "motion",
+                encoderConfig: "h180p_w320p",
+                facingMode,
+                multiStream: false,
+              });
             }
-            mMeeting.toggleWebcam(track);
-          }}
-          bgColor={localWebcamOn ? "bg-gray-750" : "bg-white"}
-          borderColor={localWebcamOn && "#ffffff33"}
-          isFocused={localWebcamOn}
-          focusIconColor={localWebcamOn && "white"}
-          tooltip={"Toggle Webcam"}
-          renderRightComponent={() => {
-            return (
-              <>
-                <Popover className="relative">
-                  {({ close }) => (
-                    <>
-                      <Popover.Button className="flex items-center justify-center mt-1 mr-1">
-                        <div
-                          ref={btnRef}
-                          onMouseEnter={openTooltip}
-                          onMouseLeave={closeTooltip}
-                        >
+          }
+          mMeeting.toggleWebcam(track);
+        }}
+        tooltip="Toggle Webcam"
+        renderRightComponent={() => (
+          <>
+            <Popover className="relative">
+              {({ close }) => (
+                <>
+                  <Popover.Button className="flex items-center justify-center mt-1 mr-1">
+                    <div
+                      ref={btnRef}
+                      onMouseEnter={openTooltip}
+                      onMouseLeave={closeTooltip}
+                    >
+                      <button
+                        onClick={() => {
+                          getWebcams(mMeeting?.getWebcams);
+                        }}
+                      >
+                        <ChevronDownIcon
+                          className="h-4 w-4"
+                          style={{
+                            color: localWebcamOn ? "white" : "black",
+                          }}
+                        />
+                      </button>
+                    </div>
+                  </Popover.Button>
+                  <Transition
+                    as={Fragment}
+                    enter="transition ease-out duration-200"
+                    enterFrom="opacity-0 translate-y-1"
+                    enterTo="opacity-100 translate-y-0"
+                    leave="transition ease-in duration-150"
+                    leaveFrom="opacity-100 translate-y-0"
+                    leaveTo="opacity-0 translate-y-1"
+                  >
+                    <Popover.Panel className="absolute left-1/2 bottom-full z-10 mt-3 w-72 -translate-x-1/2 transform px-4 sm:px-0 pb-4">
+                      <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 bg-gray-750 py-1">
+                        {webcams.map(({ deviceId, label, facingMode }, index) => (
+                          <div
+                            key={deviceId}
+                            className={`px-3 py-1 my-1 pl-6 text-white text-left ${
+                              deviceId === selectedWebcamDevice?.id && "bg-gray-150"
+                            }`}
+                          >
+                            <button
+                              className="flex flex-1 w-full"
+                              onClick={async () => {
+                                setSelectedWebcamDevice({
+                                  id: deviceId,
+                                  label,
+                                  facingMode,
+                                });
+  
+                                if (allowedVirtualBackground) {
+                                  const track = await getVideoTrack({
+                                    webcamId: deviceId,
+                                    useVirtualBackground,
+                                    facingMode,
+                                  });
+                                  changeWebcam(track);
+                                } else {
+                                  const track = await createCameraVideoTrack({
+                                    cameraId: deviceId,
+                                    optimizationMode: "motion",
+                                    encoderConfig: "h180p_w320p",
+                                    facingMode,
+                                    multiStream: false,
+                                  });
+                                  changeWebcam(track);
+                                }
+  
+                                close();
+                              }}
+                            >
+                              {label
+                                ? `${label} (${facingMode === "user" ? "Front" : "Back"})`
+                                : `Webcam ${index + 1}`}
+                            </button>
+                          </div>
+                        ))}
+                        {allowedVirtualBackground && (
                           <button
-                            onClick={(e) => {
-                              getWebcams(mMeeting?.getWebcams);
+                            className="flex items-center p-3"
+                            onClick={async () => {
+                              const track = await getVideoTrack({
+                                webcamId: selectedWebcamDevice?.id,
+                                useVirtualBackground: !useVirtualBackground,
+                                facingMode: selectedWebcamDevice?.facingMode || "user",
+                              });
+                              setUseVirtualBackground(!useVirtualBackground);
+                              changeWebcam(track);
+                              close();
                             }}
                           >
-                            <ChevronDownIcon
-                              className="h-4 w-4"
-                              style={{
-                                color: localWebcamOn ? "white" : "black",
-                              }}
-                            />
+                            {useVirtualBackground ? (
+                              <CheckCircleIcon className="h-5 w-5 text-green-150" />
+                            ) : (
+                              <div className="w-5 h-5 rounded-full border border-gray-500" />
+                            )}
+                            <p className="ml-3 text-sm text-gray-900">Virtual Background</p>
                           </button>
-                        </div>
-                      </Popover.Button>
-                      <Transition
-                        as={Fragment}
-                        enter="transition ease-out duration-200"
-                        enterFrom="opacity-0 translate-y-1"
-                        enterTo="opacity-100 translate-y-0"
-                        leave="transition ease-in duration-150"
-                        leaveFrom="opacity-100 translate-y-0"
-                        leaveTo="opacity-0 translate-y-1"
-                      >
-                        <Popover.Panel className="absolute left-1/2 bottom-full z-10 mt-3 w-72 -translate-x-1/2 transform px-4 sm:px-0 pb-4">
-                          <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black ring-opacity-5">
-                            <div className={" bg-gray-750 py-1"}>
-                              <div>
-                                <div className="flex items-center p-3 pb-0">
-                                  <p className="ml-3 text-sm text-gray-900">
-                                    {"WEBCAM"}
-                                  </p>
-                                </div>
-                                <div className="flex flex-col">
-                                  {webcams.map(({ deviceId, label }, index) => (
-                                    <div
-                                      className={`px-3 py-1 my-1 pl-6 text-white text-left ${
-                                        deviceId === selectedWebcamDevice.id &&
-                                        "bg-gray-150"
-                                      }`}
-                                    >
-                                      <button
-                                        className={`flex flex-1 w-full ${
-                                          deviceId ===
-                                            selectedWebcamDevice.id &&
-                                          "bg-gray-150"
-                                        }`}
-                                        key={`output_webcams_${deviceId}`}
-                                        onClick={async () => {
-                                          setSelectedWebcamDevice({
-                                            id: deviceId,
-                                            label,
-                                          });
-                                          if (allowedVirtualBackground) {
-                                            const track = await getVideoTrack();
-                                            changeWebcam(track);
-                                          } else {
-                                            let customTrack =
-                                              await createCameraVideoTrack({
-                                                cameraId: deviceId,
-                                                optimizationMode: "motion",
-                                                // encoderConfig: "h720p_w1280p",
-                                                facingMode: "environment",
-                                                multiStream: false,
-                                              });
-                                            changeWebcam(customTrack);
-                                          }
-
-                                          close();
-                                        }}
-                                      >
-                                        {label || `Webcam ${index + 1}`}
-                                      </button>
-                                    </div>
-                                  ))}
-                                </div>
-                                {allowedVirtualBackground && (
-                                  <button
-                                    className="flex items-center p-3"
-                                    onClick={async () => {
-                                      const track = await getVideoTrack({
-                                        useVirtualBackground:
-                                          !useVirtualBackground,
-                                      });
-                                      setUseVirtualBackground(
-                                        !useVirtualBackground
-                                      );
-                                      changeWebcam(track);
-                                      close();
-                                    }}
-                                  >
-                                    {useVirtualBackground ? (
-                                      <CheckCircleIcon className="h-5 w-5 text-green-150" />
-                                    ) : (
-                                      <div className="w-5 h-5 rounded-full border-[1px] border-gray-500 " />
-                                    )}
-
-                                    <p className="ml-3 text-sm text-gray-900">
-                                      {"Virtual Background"}
-                                    </p>
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        </Popover.Panel>
-                      </Transition>
-                    </>
-                  )}
-                </Popover>
-                <div
-                  style={{ zIndex: 999 }}
-                  className={`${
-                    tooltipShow ? "" : "hidden"
-                  } overflow-hidden flex flex-col items-center justify-center pb-4`}
-                  ref={tooltipRef}
-                >
-                  <div className={"rounded-md p-1.5 bg-black "}>
-                    <p className="text-base text-white ">{"Change webcam"}</p>
-                  </div>
-                </div>
-              </>
-            );
-          }}
-        />
-      </>
+                        )}
+                      </div>
+                    </Popover.Panel>
+                  </Transition>
+                </>
+              )}
+            </Popover>
+            <div
+              style={{ zIndex: 999 }}
+              className={`${
+                tooltipShow ? "" : "hidden"
+              } overflow-hidden flex flex-col items-center justify-center pb-4`}
+              ref={tooltipRef}
+            >
+              <div className="rounded-md p-1.5 bg-black">
+                <p className="text-base text-white">Change webcam</p>
+              </div>
+            </div>
+          </>
+        )}
+      />
     );
   };
+
+
+
 
   let windowsize = 0;
 

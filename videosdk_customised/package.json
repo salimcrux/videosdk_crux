@@ -2,7 +2,7 @@
   "name": "crux-videosdk-integration",
   "version": "0.1.0",
   "private": true,
-  "homepage": "/webphone/video/build_new/",
+  "homepage": "/webphone/video/build/",
   "dependencies": {
     "@coreui/icons": "^3.0.1",
     "@coreui/icons-react": "^2.3.0",

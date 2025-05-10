@@ -124,7 +124,6 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
       />
     );
   };
-
   const RecordingBTN = ({ isMobile, isTab }) => {
     const { startRecording, stopRecording, recordingState } = useMeeting();
     const defaultOptions = {

@@ -4,7 +4,6 @@ import { participantModes } from "../utils/common";
 import getConfig from "../config";
 
 export const MeetingAppContext = createContext();
-
 export const useMeetingAppContext = () => useContext(MeetingAppContext);
 
 export const MeetingAppProvider = ({
@@ -12,17 +11,20 @@ export const MeetingAppProvider = ({
   selectedMic,
   selectedWebcam,
   initialMicOn,
-  initialWebcamOn, 
+  initialWebcamOn,
   topbarEnabled,
   participantMode,
-  clegId, // Salim
-  BgUrl, //Salim
+  clegId,
+  BgUrl,
 }) => {
-  const [participantId, setparticipantId] = useState(clegId); // Salim
-  
+  const [participantId, setparticipantId] = useState(clegId);
   const [sideBarMode, setSideBarMode] = useState(null);
-  const [selectedWebcamDevice, setSelectedWebcamDevice] =
-    useState(selectedWebcam);
+
+  const [selectedWebcamDevice, setSelectedWebcamDevice] = useState({
+    ...selectedWebcam,
+    facingMode: "user", // ✅ Default to front cam
+  });
+
   const [selectedMicDevice, setSelectedMicDevice] = useState(selectedMic);
   const [raisedHandsParticipants, setRaisedHandsParticipants] = useState([]);
   const [useVirtualBackground, setUseVirtualBackground] = useState(
@@ -33,60 +35,32 @@ export const MeetingAppProvider = ({
   const [whisperModeParticipantId, setWhisperModeParticipantId] = useState(null);
   const [stealthParticipantArr, setStealthParticipantArr] = useState([]);
   const [meetingMode, setMeetingMode] = useState(null);
-
-  
   const [isLandscape, setIsLandscape] = useState(null);
- 
+
   const videoProcessor = new VirtualBackgroundProcessor();
+  const isAgent = !!participantMode && participantMode !== participantModes.CLIENT;
 
-  const isAgent =
-    !!participantMode && participantMode !== participantModes.CLIENT;
+  const [vbgUrl, setVbgUrl] = useState(null);
+  const [saveImgUrl, setSaveImgUrl] = useState(null);
+  const [promoText, setPromoText] = useState("");
+  const [promoUrl, setPromoUrl] = useState("");
+  const [testUrl, settestUrl] = useState("");
 
-    // *********** Salim ********************************//
-    const [vbgUrl, setVbgUrl] = useState(null);
-    const [saveImgUrl, setSaveImgUrl] = useState(null); // Salim
-    const [promoText, setPromoText] = useState("");
-    const [promoUrl, setPromoUrl] = useState("");
-    const [testUrl, settestUrl] = useState("");
-    
-    useEffect(() => { 
-      // Set the Url defined in build/index.php
-      setVbgUrl(getConfig().vbgUrl);
-      setSaveImgUrl(getConfig().saveImgUrl); // Salim
-      setPromoUrl(getConfig().promoUrl); // Salim
-      setPromoText(getConfig().promoText); // Salim
-    }, []);    
-
-    // useEffect(() => {      
-    //   const childResponse = (event) => {        
-    //     if(event?.data) {
-    //         if(event.data.type === "virtualBG") {
-    //           setVbgUrl(event.data.data.vbgUrl);              
-    //         }  
-    //         if(event.data.type === "promographic") {              
-    //           setPromoText(event.data.info);
-    //           setPromoUrl(event.data.url);
-    //           event.source.postMessage({type:"changedpromo", info:"Changed Infographics"}, event.origin);
-    //         }                 
-    //     }        
-    //   };      
-    //   window.addEventListener('message', childResponse);     
-    //   return () => { 
-    //     window.removeEventListener('message', childResponse);
-    //   }
-    // }, []);
-    // ***********************************************************//
+  useEffect(() => {
+    setVbgUrl(getConfig().vbgUrl);
+    setSaveImgUrl(getConfig().saveImgUrl);
+    setPromoUrl(getConfig().promoUrl);
+    setPromoText(getConfig().promoText);
+  }, []);
 
   return (
     <MeetingAppContext.Provider
       value={{
-        // default options
         initialMicOn,
         initialWebcamOn,
         participantMode,
 
         allowedVirtualBackground: isAgent,
-
         maintainVideoAspectRatio: isAgent,
         maintainLandscapeVideoAspectRatio: true,
         canRemoveOtherParticipant: isAgent,
@@ -103,12 +77,12 @@ export const MeetingAppProvider = ({
         stealthParticipantArr,
         stealthModeClicked,
         whisperModeParticipantId,
-        vbgUrl, // Salim
-        promoText,  // Salim
-        promoUrl,  // Salim
-        participantId, // Salim
-        BgUrl, // Salim
-        saveImgUrl, // Salim
+        vbgUrl,
+        promoText,
+        promoUrl,
+        participantId,
+        BgUrl,
+        saveImgUrl,
 
         // setters
         setSideBarMode,
@@ -122,9 +96,9 @@ export const MeetingAppProvider = ({
         setStealthParticipantArr,
         setStealthModeClicked,
         setWhisperModeParticipantId,
-        setVbgUrl,  // Salim
-        setPromoUrl, // Salim
-        setPromoText, // Salim
+        setVbgUrl,
+        setPromoUrl,
+        setPromoText,
 
         videoProcessor,
       }}
