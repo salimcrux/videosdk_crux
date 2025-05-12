@@ -26,8 +26,8 @@
                 promoUrl:"/webphone/video/imgs/Infographics.mp4",
                 promoText:"Promo Text here ...."}
                 </script>
-                <script defer="defer" src="/webphone/video/build_new/static/js/main.de055ccf.js"></script>
-                <link href="/webphone/video/build_new/static/css/main.2188b0a5.css" rel="stylesheet">
+                 <script defer="defer" src="/webphone/video/build_new/static/js/main.9d4eb6f1.js"></script>
+                 <link href="/webphone/video/build_new/static/css/main.2188b0a5.css" rel="stylesheet">
         </head>
         <body>
                 <noscript>You need to enable JavaScript to run this app.</noscript>
