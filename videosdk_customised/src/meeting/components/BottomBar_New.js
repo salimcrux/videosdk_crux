@@ -25,6 +25,7 @@ import ChatIcon from "../../icons/Bottombar/ChatIcon";
 import EndMeetingIcon from "../../icons/Bottombar/EndMeetingIcon";
 import ParticipantsIcon from "../../icons/Bottombar/ParticipantsIcon";
 import EndIcon from "../../icons/Bottombar/EndIcon";
+import PipOnIcon from "../../icons/Bottombar/PipOnIcon"; // Pranav
 import RaiseHandIcon from "../../icons/Bottombar/RaiseHandIcon";
 import { OutlinedButton } from "../../components/buttons/OutlinedButton";
 import useIsTab from "../../hooks/useIsTab";
@@ -45,8 +46,9 @@ import FullScreenIcon from "../../icons/Bottombar/FullScreenIcon";
 import { toast } from "react-toastify";
 import { nameTructed, trimSnackBarText } from "../../utils/helper";
 import OutlineIconTextButton from "../../components/buttons/OutlineIconTextButton";
+import PipLayout from "../../components/PipLayout"; // Pranav
 
-export function BottomBar({ bottomBarHeight }) {
+export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   const {
     sideBarMode,
     setSideBarMode,
@@ -351,6 +353,94 @@ export function BottomBar({ bottomBarHeight }) {
     );
   };
 
+  // Salim --------------
+  const [isPipModeOn, setIsPipModeOn] = useState(true);
+
+  const PipBTN = ({ setIsPipLayoutActive }) => {
+
+    // Track the current state of PiP layout     
+
+  
+
+      const handleClick = () => {
+
+        
+
+        // console.log("Before setState:", isPipModeOn); // Log current state        
+
+        setIsPipModeOn((prevState) => {
+
+          const newState = !prevState;
+
+          // console.log("Inside setState functional update. New state:", newState);
+
+          return newState;
+
+        });
+
+        // console.log("After setState call (state has NOT updated yet):", isPipModeOn);
+
+        
+
+        setIsPipLayoutActive((prevIsPipLayoutActive)=>{
+
+            toast(`Pip Mode ${!prevIsPipLayoutActive ? 'On' : 'Off'}`, {
+
+            position: "top-left",
+
+            autoClose: 2000,
+
+            hideProgressBar: true,
+
+            closeButton: false,
+
+            pauseOnHover: true, 
+
+            draggable: true,
+
+            progress: undefined,
+
+            theme: "light",
+
+          });
+
+          return !prevIsPipLayoutActive
+
+        });
+
+      };
+
+
+
+      // ------ Salim ------------
+
+      useEffect(() => {
+
+        // console.log("isPipModeOn has been updated:", isPipModeOn);
+
+      }, [isPipModeOn]); // This runs whenever isPipModeOn changes
+
+      // -----------------------
+
+  
+
+    return (
+
+      <OutlinedButton
+
+        Icon={(props) => <PipOnIcon {...props} isPipModeOn={isPipModeOn} />}      
+
+        onClick={handleClick}
+
+        tooltip="Toggle PIP"
+
+      />      
+
+    );
+
+  }; 
+  // Salim --------------
+
   const EndBTN = () => {
     const { end, localParticipant } = useMeeting();
 
@@ -378,7 +468,8 @@ export function BottomBar({ bottomBarHeight }) {
         buttonText={<img
           src="https://picsum.photos/20/20"
           alt="End Meeting Icon"
-          style={{ width: '20px', height: '20px', marginRight: '4px',marginLeft: '4px',marginTop: '2px',marginBottom: '2px' }}
+          // style={{ width: '20px', height: '20px', marginRight: '4px',marginLeft: '4px',marginTop: '2px',marginBottom: '2px' }}
+          style={{ width: '20px', height: '20px', marginRight: '8px' }} // Salim
         />}
         tooltip={<img
           src="https://your-image-url.com/icon.png"
@@ -390,35 +481,101 @@ export function BottomBar({ bottomBarHeight }) {
   };
 
   // Salim -------------------------------------------------------
-  const EndMeetingButton = () => {
+  // const EndMeetingButton = () => {
+  const EndMeetingButton = ({ endMeeting }) => {  // Salim
     const { end, localParticipant } = useMeeting();
+
+    // Salim --------------
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
+    const handleEndMeeting = () => {
+      setIsPopupOpen(true);
+    };  
+
+    const confirmEndMeeting = () => {
+      end();
+      setIsPopupOpen(false);
+      toast(
+          `${localParticipant?.displayName?.substring(0, 15)} ended the meeting.`,
+          {
+            position: "top-left",
+            autoClose: 4000,
+            hideProgressBar: true,
+            closeButton: false,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "light",
+          }
+        );
+        window.parent.postMessage({type:"notify", info:"End the meeting."}, '*');
+    }; 
+
+    const cancelEndMeeting = () => {
+      setIsPopupOpen(false);
+      window.parent.postMessage({type:"notify", info:"User canceled ending the meeting."}, '*');
+    };
+    // Salim -------------
   
     return (
+      // <OutlinedButton
+      //   Icon={EndMeetingIcon}
+      //   // Icon={EndIcon}
+      //   bgColor="bg-red-150"
+      //   onClick={() => {
+      //     toast(
+      //       `${trimSnackBarText(
+      //         nameTructed(localParticipant.displayName, 15)
+      //       )} end the meeting.`,
+      //       {
+      //         position: "top-left",
+      //         autoClose: 4000,
+      //         hideProgressBar: true,
+      //         closeButton: false,
+      //         pauseOnHover: true,
+      //         draggable: true,
+      //         progress: undefined,
+      //         theme: "light",
+      //       }            
+      //     );
+      //     window.parent.postMessage({type:"notify", info:"End the meeting."}, '*');
+      //     end();
+      //   }}
+      //   tooltip="End Meeting"
+      // />
+      <>
+
       <OutlinedButton
-        Icon={EndMeetingIcon}
-        // Icon={EndIcon}
+        Icon={EndIcon}
         bgColor="bg-red-150"
-        onClick={() => {
-          toast(
-            `${trimSnackBarText(
-              nameTructed(localParticipant.displayName, 15)
-            )} end the meeting.`,
-            {
-              position: "top-left",
-              autoClose: 4000,
-              hideProgressBar: true,
-              closeButton: false,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: "light",
-            }            
-          );
-          window.parent.postMessage({type:"notify", info:"End the meeting."}, '*');
-          end();
-        }}
+        onClick={handleEndMeeting}
         tooltip="End Meeting"
       />
+      {isPopupOpen && (
+        <div className="fixed inset-0 flex items-center justify-center bg-gray-700 bg-opacity-50 z-50">
+          <div className="bg-white p-6 rounded shadow-lg">
+            <h2 className="text-lg font-semibold mb-4">
+              Are you sure you want to end the meeting?
+            </h2>
+
+            <div className="flex justify-end space-x-4">
+              <button
+                className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+                onClick={cancelEndMeeting}
+              >
+                Cancel
+              </button>
+
+              <button
+                className="px-4 py-2 bg-gray-400 text-white rounded hover:bg-red-150"
+                onClick={confirmEndMeeting}
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
     );
   };
   // Salim --------------------------------------------------------
@@ -428,6 +585,13 @@ export function BottomBar({ bottomBarHeight }) {
     const [webcams, setWebcams] = useState([]);
     const localWebcamOn = mMeeting?.localWebcamOn;
     const changeWebcam = mMeeting?.changeWebcam;
+
+    // Salim -------
+    // const getWebcams = async (mGetWebcams) => {
+    //   const webcams = await mGetWebcams();
+    //   webcams && webcams?.length && setWebcams(webcams);
+    // };
+    // Salim ------
   
     const [tooltipShow, setTooltipShow] = useState(false);
     const btnRef = useRef();
@@ -502,6 +666,10 @@ export function BottomBar({ bottomBarHeight }) {
           }
           mMeeting.toggleWebcam(track);
         }}
+        bgColor={localWebcamOn ? "bg-gray-750" : "bg-white"} // Salim
+        borderColor={localWebcamOn && "#ffffff33"} // Salim
+        isFocused={localWebcamOn} // Salim
+        focusIconColor={localWebcamOn && "white"} // Salim
         tooltip="Toggle Webcam"
         renderRightComponent={() => (
           <>
@@ -538,50 +706,70 @@ export function BottomBar({ bottomBarHeight }) {
                     leaveTo="opacity-0 translate-y-1"
                   >
                     <Popover.Panel className="absolute left-1/2 bottom-full z-10 mt-3 w-72 -translate-x-1/2 transform px-4 sm:px-0 pb-4">
-                      <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 bg-gray-750 py-1">
-                        {webcams.map(({ deviceId, label, facingMode }, index) => (
-                          <div
-                            key={deviceId}
-                            className={`px-3 py-1 my-1 pl-6 text-white text-left ${
-                              deviceId === selectedWebcamDevice?.id && "bg-gray-150"
-                            }`}
-                          >
-                            <button
-                              className="flex flex-1 w-full"
-                              onClick={async () => {
-                                setSelectedWebcamDevice({
-                                  id: deviceId,
-                                  label,
-                                  facingMode,
-                                });
-  
-                                if (allowedVirtualBackground) {
-                                  const track = await getVideoTrack({
-                                    webcamId: deviceId,
-                                    useVirtualBackground,
-                                    facingMode,
-                                  });
-                                  changeWebcam(track);
-                                } else {
-                                  const track = await createCameraVideoTrack({
-                                    cameraId: deviceId,
-                                    optimizationMode: "motion",
-                                    encoderConfig: "h180p_w320p",
-                                    facingMode,
-                                    multiStream: false,
-                                  });
-                                  changeWebcam(track);
-                                }
-  
-                                close();
-                              }}
-                            >
-                              {label
-                                ? `${label} (${facingMode === "user" ? "Front" : "Back"})`
-                                : `Webcam ${index + 1}`}
-                            </button>
+                      {/* <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 bg-gray-750 py-1"> */}
+                      <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black ring-opacity-5">
+                      <div className={" bg-gray-750 py-1"}>
+                        <div>
+                          <div className="flex items-center p-3 pb-0">
+                            <p className="ml-3 text-sm text-gray-900">
+                              {"WEBCAM"}
+                            </p>
                           </div>
-                        ))}
+                          <div className="flex flex-col">
+
+
+                            {webcams.map(({ deviceId, label, facingMode }, index) => (
+                              <div
+                                key={deviceId}
+                                className={`px-3 py-1 my-1 pl-6 text-white text-left ${
+                                  deviceId === selectedWebcamDevice?.id && "bg-gray-150"
+                                }`}
+                              >
+                                <button
+                                  // Salim -----------
+                                  className={`flex flex-1 w-full ${
+                                    deviceId ===
+                                      selectedWebcamDevice.id &&
+                                    "bg-gray-150"
+                                  }`}
+                                  key={`output_webcams_${deviceId}`}
+                                  // Salim -------------
+                                  onClick={async () => {
+                                    setSelectedWebcamDevice({
+                                      id: deviceId,
+                                      label,
+                                      facingMode,
+                                    });
+      
+                                    if (allowedVirtualBackground) {
+                                      const track = await getVideoTrack({
+                                        webcamId: deviceId,
+                                        useVirtualBackground,
+                                        facingMode,
+                                      });
+                                      changeWebcam(track);
+                                    } else {
+                                      const track = await createCameraVideoTrack({
+                                        cameraId: deviceId,
+                                        optimizationMode: "motion",
+                                        encoderConfig: "h180p_w320p",
+                                        facingMode,
+                                        multiStream: false,
+                                      });
+                                      changeWebcam(track);
+                                    }
+      
+                                    close();
+                                  }}
+                                >
+                                  {label
+                                    ? `${label} (${facingMode === "user" ? "Front" : "Back"})`
+                                    : `Webcam ${index + 1}`}
+                                </button>
+                              </div>
+                            ))}
+
+                        </div>
                         {allowedVirtualBackground && (
                           <button
                             className="flex items-center p-3"
@@ -599,11 +787,13 @@ export function BottomBar({ bottomBarHeight }) {
                             {useVirtualBackground ? (
                               <CheckCircleIcon className="h-5 w-5 text-green-150" />
                             ) : (
-                              <div className="w-5 h-5 rounded-full border border-gray-500" />
+                              <div className="w-5 h-5 rounded-full border-[1px] border-gray-500" />
                             )}
                             <p className="ml-3 text-sm text-gray-900">Virtual Background</p>
                           </button>
                         )}
+                      </div>
+                      </div>
                       </div>
                     </Popover.Panel>
                   </Transition>
@@ -1096,7 +1286,7 @@ export function BottomBar({ bottomBarHeight }) {
     </div>
   ) : (
     // <div className="md:flex lg:px-2 xl:px-6 pb-2 px-2 hidden">
-    <div className="md:flex lg:px-2 xl:px-6 pb-2 px-2 lg:ml-30 ml-1 mt-4 xl:mt-0">
+    <div className="md:flex lg:px-2 xl:px-6 pb-2 px-2 lg:ml-25 ml-1 mt-4 xl:mt-0">
       {/* <MeetingIdCopyBTN /> */}
 
       <div className="flex flex-1 items-center justify-center" ref={tollTipEl}>
@@ -1112,6 +1302,9 @@ export function BottomBar({ bottomBarHeight }) {
               //  isMobile={isMobile} isTab={isTab} 
                />
             )}
+
+            {/* Salim --- */}
+            <PipBTN setIsPipLayoutActive={setIsPipLayoutActive}/>
 
             <MicBTN />
             <WebCamBTN />
