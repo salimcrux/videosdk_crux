@@ -233,7 +233,7 @@ export function MeetingContainer({ onMeetingLeave }) {
               cameraId: selectedWebcamDevice.id,
               optimizationMode: "motion",
               encoderConfig: "h1080p_w1920p",
-              facingMode: "environment",
+              facingMode: "user",
               multiStream: false,
             });
           }
