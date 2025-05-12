@@ -14,8 +14,6 @@ import {
 } from "@heroicons/react/24/outline";
 import { CheckCircleIcon } from "@heroicons/react/24/solid";
 import recordingBlink from "../../static/animations/recording-blink.json";
-// import { PipBTN } from "../components/Pip/";
-
 import useIsRecording from "../../hooks/useIsRecording";
 import RecordingIcon from "../../icons/Bottombar/RecordingIcon";
 import MicOnIcon from "../../icons/Bottombar/MicOnIcon";
@@ -27,7 +25,7 @@ import ChatIcon from "../../icons/Bottombar/ChatIcon";
 import EndMeetingIcon from "../../icons/Bottombar/EndMeetingIcon";
 import ParticipantsIcon from "../../icons/Bottombar/ParticipantsIcon";
 import EndIcon from "../../icons/Bottombar/EndIcon";
-import PipOnIcon from "../../icons/Bottombar/PipOnIcon";
+import PipOnIcon from "../../icons/Bottombar/PipOnIcon"; // Pranav
 import RaiseHandIcon from "../../icons/Bottombar/RaiseHandIcon";
 import { OutlinedButton } from "../../components/buttons/OutlinedButton";
 import useIsTab from "../../hooks/useIsTab";
@@ -48,8 +46,7 @@ import FullScreenIcon from "../../icons/Bottombar/FullScreenIcon";
 import { toast } from "react-toastify";
 import { nameTructed, trimSnackBarText } from "../../utils/helper";
 import OutlineIconTextButton from "../../components/buttons/OutlineIconTextButton";
-import PipLayout from "../../components/PipLayout";
-
+import PipLayout from "../../components/PipLayout"; // Pranav
 
 export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   const {
@@ -63,40 +60,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     stealthModeClicked,
     setStealthModeClicked,
   } = useMeetingAppContext();
-
-
-  // const PipBTN = () => {
-  //   //   const { PipLayout, localParticipant } = useMeeting();
-    
-  //     const handleLeaveClick = () => {
-  //       toast(
-  //         `Pip Mode On.`,
-  //         {
-  //           position: 'top-left',
-  //           autoClose: 4000,
-  //           hideProgressBar: true,
-  //           closeButton: false,
-  //           pauseOnHover: true,
-  //           draggable: true,
-  //           progress: undefined,
-  //           theme: 'light',
-  //         }
-  //       );
-  //       window.parent.postMessage('Pip Mode Off');
-  //       // leave();
-  //       PipLayout()
-  //     };
-    
-  //     return (
-  //       <button
-  //         onClick={handleLeaveClick}
-  //         className="fixed bottom-4 right-4 p-2 rounded-full bg-red-500 text-white hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
-  //         title="Picture In Picture"
-  //       >
-  //         <PictureInPicture className="h-6 w-6" />
-  //       </button>
-  //     );
-  //   };
+  setInterval(() => {
+    console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
+    }, 10000);
 
   const RaiseHandBTN = ({ isMobile, isTab }) => {
     const { publish } = usePubSub("RAISE_HAND");
@@ -106,8 +72,6 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
 
     const { width } = useWindowSize();
     const isNewMobile = useIsMobile(400);
-
-
     return isNewMobile ? (
       <MobileIconButton
         id="RaiseHandBTN"
@@ -124,7 +88,6 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
       />
     );
   };
-
   const RecordingBTN = ({ isMobile, isTab }) => {
     const { startRecording, stopRecording, recordingState } = useMeeting();
     const defaultOptions = {
@@ -390,55 +353,100 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     );
   };
 
+  // Salim --------------
   const [isPipModeOn, setIsPipModeOn] = useState(true);
+
   const PipBTN = ({ setIsPipLayoutActive }) => {
+
     // Track the current state of PiP layout     
+
   
+
       const handleClick = () => {
+
         
+
         // console.log("Before setState:", isPipModeOn); // Log current state        
+
         setIsPipModeOn((prevState) => {
+
           const newState = !prevState;
+
           // console.log("Inside setState functional update. New state:", newState);
+
           return newState;
+
         });
+
         // console.log("After setState call (state has NOT updated yet):", isPipModeOn);
+
         
+
         setIsPipLayoutActive((prevIsPipLayoutActive)=>{
+
             toast(`Pip Mode ${!prevIsPipLayoutActive ? 'On' : 'Off'}`, {
+
             position: "top-left",
+
             autoClose: 2000,
+
             hideProgressBar: true,
+
             closeButton: false,
+
             pauseOnHover: true, 
+
             draggable: true,
+
             progress: undefined,
+
             theme: "light",
+
           });
+
           return !prevIsPipLayoutActive
+
         });
+
       };
 
+
+
       // ------ Salim ------------
+
       useEffect(() => {
+
         // console.log("isPipModeOn has been updated:", isPipModeOn);
+
       }, [isPipModeOn]); // This runs whenever isPipModeOn changes
+
       // -----------------------
+
   
+
     return (
+
       <OutlinedButton
+
         Icon={(props) => <PipOnIcon {...props} isPipModeOn={isPipModeOn} />}      
+
         onClick={handleClick}
+
         tooltip="Toggle PIP"
+
       />      
+
     );
+
   }; 
+  // Salim --------------
 
   const EndBTN = () => {
     const { end, localParticipant } = useMeeting();
 
     return (
       <OutlineIconTextButton
+      Icon={EndIcon}
         onClick={() => {
           toast(
             `${trimSnackBarText(
@@ -460,7 +468,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
         buttonText={<img
           src="https://picsum.photos/20/20"
           alt="End Meeting Icon"
-          style={{ width: '20px', height: '20px', marginRight: '8px' }}
+          // style={{ width: '20px', height: '20px', marginRight: '4px',marginLeft: '4px',marginTop: '2px',marginBottom: '2px' }}
+          style={{ width: '20px', height: '20px', marginRight: '8px' }} // Salim
         />}
         tooltip={<img
           src="https://your-image-url.com/icon.png"
@@ -472,14 +481,16 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   };
 
   // Salim -------------------------------------------------------
-  const EndMeetingButton = ({ endMeeting }) => {
+  // const EndMeetingButton = () => {
+  const EndMeetingButton = ({ endMeeting }) => {  // Salim
     const { end, localParticipant } = useMeeting();
+
+    // Salim --------------
     const [isPopupOpen, setIsPopupOpen] = useState(false);
-  
     const handleEndMeeting = () => {
       setIsPopupOpen(true);
-    };
-  
+    };  
+
     const confirmEndMeeting = () => {
       end();
       setIsPopupOpen(false);
@@ -497,46 +508,74 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
           }
         );
         window.parent.postMessage({type:"notify", info:"End the meeting."}, '*');
-    };
-  
+    }; 
+
     const cancelEndMeeting = () => {
       setIsPopupOpen(false);
       window.parent.postMessage({type:"notify", info:"User canceled ending the meeting."}, '*');
     };
+    // Salim -------------
   
     return (
+      // <OutlinedButton
+      //   Icon={EndMeetingIcon}
+      //   // Icon={EndIcon}
+      //   bgColor="bg-red-150"
+      //   onClick={() => {
+      //     toast(
+      //       `${trimSnackBarText(
+      //         nameTructed(localParticipant.displayName, 15)
+      //       )} end the meeting.`,
+      //       {
+      //         position: "top-left",
+      //         autoClose: 4000,
+      //         hideProgressBar: true,
+      //         closeButton: false,
+      //         pauseOnHover: true,
+      //         draggable: true,
+      //         progress: undefined,
+      //         theme: "light",
+      //       }            
+      //     );
+      //     window.parent.postMessage({type:"notify", info:"End the meeting."}, '*');
+      //     end();
+      //   }}
+      //   tooltip="End Meeting"
+      // />
       <>
-        <OutlinedButton
-          Icon={EndIcon}
-          bgColor="bg-red-150"
-          onClick={handleEndMeeting}
-          tooltip="End Meeting"
-        />
-  
-        {isPopupOpen && (
-          <div className="fixed inset-0 flex items-center justify-center bg-gray-700 bg-opacity-50 z-50">
-            <div className="bg-white p-6 rounded shadow-lg">
-              <h2 className="text-lg font-semibold mb-4">
-                Are you sure you want to end the meeting?
-              </h2>
-              <div className="flex justify-end space-x-4">
-                <button
-                  className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
-                  onClick={cancelEndMeeting}
-                >
-                  Cancel
-                </button>
-                <button
-                  className="px-4 py-2 bg-gray-400 text-white rounded hover:bg-red-150"
-                  onClick={confirmEndMeeting}
-                >
-                  Confirm
-                </button>
-              </div>
+
+      <OutlinedButton
+        Icon={EndIcon}
+        bgColor="bg-red-150"
+        onClick={handleEndMeeting}
+        tooltip="End Meeting"
+      />
+      {isPopupOpen && (
+        <div className="fixed inset-0 flex items-center justify-center bg-gray-700 bg-opacity-50 z-50">
+          <div className="bg-white p-6 rounded shadow-lg">
+            <h2 className="text-lg font-semibold mb-4">
+              Are you sure you want to end the meeting?
+            </h2>
+
+            <div className="flex justify-end space-x-4">
+              <button
+                className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+                onClick={cancelEndMeeting}
+              >
+                Cancel
+              </button>
+
+              <button
+                className="px-4 py-2 bg-gray-400 text-white rounded hover:bg-red-150"
+                onClick={confirmEndMeeting}
+              >
+                Confirm
+              </button>
             </div>
           </div>
-        )}
-      </>
+        </div>
+      )}
+    </>
     );
   };
   // Salim --------------------------------------------------------
@@ -544,204 +583,242 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   const WebCamBTN = () => {
     const mMeeting = useMeeting();
     const [webcams, setWebcams] = useState([]);
-
     const localWebcamOn = mMeeting?.localWebcamOn;
     const changeWebcam = mMeeting?.changeWebcam;
 
-    const getWebcams = async (mGetWebcams) => {
-      const webcams = await mGetWebcams();
-
-      webcams && webcams?.length && setWebcams(webcams);
-    };
-
+    // Salim -------
+    // const getWebcams = async (mGetWebcams) => {
+    //   const webcams = await mGetWebcams();
+    //   webcams && webcams?.length && setWebcams(webcams);
+    // };
+    // Salim ------
+  
     const [tooltipShow, setTooltipShow] = useState(false);
     const btnRef = useRef();
     const tooltipRef = useRef();
-
+  
     const openTooltip = () => {
-      createPopper(btnRef.current, tooltipRef.current, {
-        placement: "top",
-      });
+      createPopper(btnRef.current, tooltipRef.current, { placement: "top" });
       setTooltipShow(true);
     };
-    const closeTooltip = () => {
-      setTooltipShow(false);
-    };
-
+    const closeTooltip = () => setTooltipShow(false);
+  
     const { getVideoTrack } = useMediaStream();
     const {
       useVirtualBackground,
       setUseVirtualBackground,
       allowedVirtualBackground,
+      selectedWebcamDevice,
+      setSelectedWebcamDevice,
     } = useMeetingAppContext();
-
+  
+    const getWebcams = async (getDevices) => {
+      const devices = await getDevices();
+      const enriched = devices.map((d) => {
+        const label = d.label.toLowerCase();
+        const facingMode = label.includes("back")
+          ? "environment"
+          : label.includes("front")
+          ? "user"
+          : "user";
+        return { ...d, facingMode };
+      });
+  
+      setWebcams(enriched);
+  
+      if (!selectedWebcamDevice?.id) {
+        const frontCam = enriched.find((d) => d.facingMode === "user") || enriched[0];
+        setSelectedWebcamDevice({
+          id: frontCam.deviceId,
+          label: frontCam.label,
+          facingMode: frontCam.facingMode,
+        });
+      }
+    };
+  
+    const getFacingMode = (deviceId) => {
+      const dev = webcams.find((d) => d.deviceId === deviceId);
+      return dev?.facingMode || "user";
+    };
+  
     return (
-      <>
-        <OutlinedButton
-          Icon={localWebcamOn ? WebcamOnIcon : WebcamOffIcon}
-          onClick={async () => {
-            let track;
-            if (!localWebcamOn) {
-              if (allowedVirtualBackground) {
-                track = await getVideoTrack({
-                  useVirtualBackground: useVirtualBackground,
-                });
-              } else {
-                track = await createCameraVideoTrack({
-                  cameraId: selectedWebcamDevice.id,
-                  optimizationMode: "motion",
-                  encoderConfig: "h180p_w320p",
-                  facingMode: "environment",
-                  multiStream: false,
-                });
-              }
+      <OutlinedButton
+        Icon={localWebcamOn ? WebcamOnIcon : WebcamOffIcon}
+        onClick={async () => {
+          let track;
+          if (!localWebcamOn) {
+            const facingMode = selectedWebcamDevice?.facingMode || "user";
+            if (allowedVirtualBackground) {
+              track = await getVideoTrack({
+                webcamId: selectedWebcamDevice?.id,
+                useVirtualBackground,
+                facingMode,
+              });
+            } else {
+              track = await createCameraVideoTrack({
+                cameraId: selectedWebcamDevice?.id,
+                optimizationMode: "motion",
+                encoderConfig: "h180p_w320p",
+                facingMode,
+                multiStream: false,
+              });
             }
-            mMeeting.toggleWebcam(track);            
-          }}
-          bgColor={localWebcamOn ? "bg-gray-750" : "bg-white"}
-          borderColor={localWebcamOn && "#ffffff33"}
-          isFocused={localWebcamOn}
-          focusIconColor={localWebcamOn && "white"}
-          tooltip={"Toggle Webcam"}
-          renderRightComponent={() => {
-            return (
-              <>
-                <Popover className="relative">
-                  {({ close }) => (
-                    <>
-                      <Popover.Button className="flex items-center justify-center mt-1 mr-1">
-                        <div
-                          ref={btnRef}
-                          onMouseEnter={openTooltip}
-                          onMouseLeave={closeTooltip}
-                        >
+          }
+          mMeeting.toggleWebcam(track);
+        }}
+        bgColor={localWebcamOn ? "bg-gray-750" : "bg-white"} // Salim
+        borderColor={localWebcamOn && "#ffffff33"} // Salim
+        isFocused={localWebcamOn} // Salim
+        focusIconColor={localWebcamOn && "white"} // Salim
+        tooltip="Toggle Webcam"
+        renderRightComponent={() => (
+          <>
+            <Popover className="relative">
+              {({ close }) => (
+                <>
+                  <Popover.Button className="flex items-center justify-center mt-1 mr-1">
+                    <div
+                      ref={btnRef}
+                      onMouseEnter={openTooltip}
+                      onMouseLeave={closeTooltip}
+                    >
+                      <button
+                        onClick={() => {
+                          getWebcams(mMeeting?.getWebcams);
+                        }}
+                      >
+                        <ChevronDownIcon
+                          className="h-4 w-4"
+                          style={{
+                            color: localWebcamOn ? "white" : "black",
+                          }}
+                        />
+                      </button>
+                    </div>
+                  </Popover.Button>
+                  <Transition
+                    as={Fragment}
+                    enter="transition ease-out duration-200"
+                    enterFrom="opacity-0 translate-y-1"
+                    enterTo="opacity-100 translate-y-0"
+                    leave="transition ease-in duration-150"
+                    leaveFrom="opacity-100 translate-y-0"
+                    leaveTo="opacity-0 translate-y-1"
+                  >
+                    <Popover.Panel className="absolute left-1/2 bottom-full z-10 mt-3 w-72 -translate-x-1/2 transform px-4 sm:px-0 pb-4">
+                      {/* <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 bg-gray-750 py-1"> */}
+                      <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black ring-opacity-5">
+                      <div className={" bg-gray-750 py-1"}>
+                        <div>
+                          <div className="flex items-center p-3 pb-0">
+                            <p className="ml-3 text-sm text-gray-900">
+                              {"WEBCAM"}
+                            </p>
+                          </div>
+                          <div className="flex flex-col">
+
+
+                            {webcams.map(({ deviceId, label, facingMode }, index) => (
+                              <div
+                                key={deviceId}
+                                className={`px-3 py-1 my-1 pl-6 text-white text-left ${
+                                  deviceId === selectedWebcamDevice?.id && "bg-gray-150"
+                                }`}
+                              >
+                                <button
+                                  // Salim -----------
+                                  className={`flex flex-1 w-full ${
+                                    deviceId ===
+                                      selectedWebcamDevice.id &&
+                                    "bg-gray-150"
+                                  }`}
+                                  key={`output_webcams_${deviceId}`}
+                                  // Salim -------------
+                                  onClick={async () => {
+                                    setSelectedWebcamDevice({
+                                      id: deviceId,
+                                      label,
+                                      facingMode,
+                                    });
+      
+                                    if (allowedVirtualBackground) {
+                                      const track = await getVideoTrack({
+                                        webcamId: deviceId,
+                                        useVirtualBackground,
+                                        facingMode,
+                                      });
+                                      changeWebcam(track);
+                                    } else {
+                                      const track = await createCameraVideoTrack({
+                                        cameraId: deviceId,
+                                        optimizationMode: "motion",
+                                        encoderConfig: "h180p_w320p",
+                                        facingMode,
+                                        multiStream: false,
+                                      });
+                                      changeWebcam(track);
+                                    }
+      
+                                    close();
+                                  }}
+                                >
+                                  {label
+                                    ? `${label} (${facingMode === "user" ? "Front" : "Back"})`
+                                    : `Webcam ${index + 1}`}
+                                </button>
+                              </div>
+                            ))}
+
+                        </div>
+                        {allowedVirtualBackground && (
                           <button
-                            onClick={(e) => {
-                              getWebcams(mMeeting?.getWebcams);
+                            className="flex items-center p-3"
+                            onClick={async () => {
+                              const track = await getVideoTrack({
+                                webcamId: selectedWebcamDevice?.id,
+                                useVirtualBackground: !useVirtualBackground,
+                                facingMode: selectedWebcamDevice?.facingMode || "user",
+                              });
+                              setUseVirtualBackground(!useVirtualBackground);
+                              changeWebcam(track);
+                              close();
                             }}
                           >
-                            <ChevronDownIcon
-                              className="h-4 w-4"
-                              style={{
-                                color: localWebcamOn ? "white" : "black",
-                              }}
-                            />
+                            {useVirtualBackground ? (
+                              <CheckCircleIcon className="h-5 w-5 text-green-150" />
+                            ) : (
+                              <div className="w-5 h-5 rounded-full border-[1px] border-gray-500" />
+                            )}
+                            <p className="ml-3 text-sm text-gray-900">Virtual Background</p>
                           </button>
-                        </div>
-                      </Popover.Button>
-                      <Transition
-                        as={Fragment}
-                        enter="transition ease-out duration-200"
-                        enterFrom="opacity-0 translate-y-1"
-                        enterTo="opacity-100 translate-y-0"
-                        leave="transition ease-in duration-150"
-                        leaveFrom="opacity-100 translate-y-0"
-                        leaveTo="opacity-0 translate-y-1"
-                      >
-                        <Popover.Panel className="absolute left-1/2 bottom-full z-10 mt-3 w-72 -translate-x-1/2 transform px-4 sm:px-0 pb-4">
-                          <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black ring-opacity-5">
-                            <div className={" bg-gray-750 py-1"}>
-                              <div>
-                                <div className="flex items-center p-3 pb-0">
-                                  <p className="ml-3 text-sm text-gray-900">
-                                    {"WEBCAM"}
-                                  </p>
-                                </div>
-                                <div className="flex flex-col">
-                                  {webcams.map(({ deviceId, label }, index) => (
-                                    <div
-                                      className={`px-3 py-1 my-1 pl-6 text-white text-left ${
-                                        deviceId === selectedWebcamDevice.id &&
-                                        "bg-gray-150"
-                                      }`}
-                                    >
-                                      <button
-                                        className={`flex flex-1 w-full ${
-                                          deviceId ===
-                                            selectedWebcamDevice.id &&
-                                          "bg-gray-150"
-                                        }`}
-                                        key={`output_webcams_${deviceId}`}
-                                        onClick={async () => {
-                                          setSelectedWebcamDevice({
-                                            id: deviceId,
-                                            label,
-                                          });
-                                          if (allowedVirtualBackground) {
-                                            const track = await getVideoTrack();
-                                            changeWebcam(track);
-                                          } else {
-                                            let customTrack =
-                                              await createCameraVideoTrack({
-                                                cameraId: deviceId,
-                                                optimizationMode: "motion",
-                                                // encoderConfig: "h720p_w1280p",
-                                                facingMode: "environment",
-                                                multiStream: false,
-                                              });
-                                            changeWebcam(customTrack);
-                                          }
-
-                                          close();
-                                        }}
-                                      >
-                                        {label || `Webcam ${index + 1}`}
-                                      </button>
-                                    </div>
-                                  ))}
-                                </div>
-                                {allowedVirtualBackground && (
-                                  <button
-                                    className="flex items-center p-3"
-                                    onClick={async () => {
-                                      const track = await getVideoTrack({
-                                        useVirtualBackground:
-                                          !useVirtualBackground,
-                                      });
-                                      setUseVirtualBackground(
-                                        !useVirtualBackground
-                                      );
-                                      changeWebcam(track);
-                                      close();
-                                    }}
-                                  >
-                                    {useVirtualBackground ? (
-                                      <CheckCircleIcon className="h-5 w-5 text-green-150" />
-                                    ) : (
-                                      <div className="w-5 h-5 rounded-full border-[1px] border-gray-500 " />
-                                    )}
-
-                                    <p className="ml-3 text-sm text-gray-900">
-                                      {"Virtual Background"}
-                                    </p>
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        </Popover.Panel>
-                      </Transition>
-                    </>
-                  )}
-                </Popover>
-                <div
-                  style={{ zIndex: 999 }}
-                  className={`${
-                    tooltipShow ? "" : "hidden"
-                  } overflow-hidden flex flex-col items-center justify-center pb-4`}
-                  ref={tooltipRef}
-                >
-                  <div className={"rounded-md p-1.5 bg-black "}>
-                    <p className="text-base text-white ">{"Change webcam"}</p>
-                  </div>
-                </div>
-              </>
-            );
-          }}
-        />
-      </>
+                        )}
+                      </div>
+                      </div>
+                      </div>
+                    </Popover.Panel>
+                  </Transition>
+                </>
+              )}
+            </Popover>
+            <div
+              style={{ zIndex: 999 }}
+              className={`${
+                tooltipShow ? "" : "hidden"
+              } overflow-hidden flex flex-col items-center justify-center pb-4`}
+              ref={tooltipRef}
+            >
+              <div className="rounded-md p-1.5 bg-black">
+                <p className="text-base text-white">Change webcam</p>
+              </div>
+            </div>
+          </>
+        )}
+      />
     );
   };
+
+
+
 
   let windowsize = 0;
 
@@ -750,7 +827,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   } else if (participantMode === participantModes.CLIENT) {
     windowsize = 400;
   }
-  //console.log(participantModes.CLIENT);
+  console.log(participantModes.CLIENT);
   
   const isNewMobile = useIsMobile(windowsize);
 
@@ -1195,7 +1272,6 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
                               <EndMeetingButton/>
                             ) : null
                             }
-                               
                           </div>
                         );
                       })}
@@ -1226,7 +1302,10 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
               //  isMobile={isMobile} isTab={isTab} 
                />
             )}
+
+            {/* Salim --- */}
             <PipBTN setIsPipLayoutActive={setIsPipLayoutActive}/>
+
             <MicBTN />
             <WebCamBTN />
             <ScreenShareBTN
