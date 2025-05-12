@@ -22,7 +22,7 @@ export const MeetingAppProvider = ({
 
   const [selectedWebcamDevice, setSelectedWebcamDevice] = useState({
     ...selectedWebcam,
-    facingMode: "user", // ✅ Default to front cam
+    facingMode: "front", // ✅ Default to front cam
   });
 
   const [selectedMicDevice, setSelectedMicDevice] = useState(selectedMic);
