@@ -32,7 +32,7 @@
 	$vidUrl = "http://localhost:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
 	// $vidUrl = "http://192.168.1.7:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
 	
-	
+	//echo $vidUrl;die;
 ?>
 <html>
 	<head>
