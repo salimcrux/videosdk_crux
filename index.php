@@ -18,7 +18,8 @@
 	]);
 
 	$token = str_replace('"', '', curl_exec($curl) );
-	$token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiIzMjJkM2Y4OS0xM2Q0LTQ4YzEtYTAyZi0zOGFkOGZiZjAxZGYiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sImlhdCI6MTc0NjQ1Mjc3NiwiZXhwIjoxNzQ3MDU3NTc2fQ.dpL7MT7J75HaPg3JxctZA0QEbgMYVSuhIuPLb1UbCHg";	
+	// $token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiIzMjJkM2Y4OS0xM2Q0LTQ4YzEtYTAyZi0zOGFkOGZiZjAxZGYiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sImlhdCI6MTc0NjQ1Mjc3NiwiZXhwIjoxNzQ3MDU3NTc2fQ.dpL7MT7J75HaPg3JxctZA0QEbgMYVSuhIuPLb1UbCHg";
+	$token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiIzMjJkM2Y4OS0xM2Q0LTQ4YzEtYTAyZi0zOGFkOGZiZjAxZGYiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sImlhdCI6MTc0NzA1OTUwMywiZXhwIjoxNzQ5NjUxNTAzfQ.BlDd32bMi9sPe80tUIwNwe3O_KbRhT7uW_ozljQSeHA";	
 	curl_close($curl);
 
 	// uyru-ctzz-81n
