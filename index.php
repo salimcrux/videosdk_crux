@@ -18,7 +18,9 @@
 	]);
 
 	$token = str_replace('"', '', curl_exec($curl) );
-	$token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiIzMjJkM2Y4OS0xM2Q0LTQ4YzEtYTAyZi0zOGFkOGZiZjAxZGYiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sImlhdCI6MTc0NjQ1Mjc3NiwiZXhwIjoxNzQ3MDU3NTc2fQ.dpL7MT7J75HaPg3JxctZA0QEbgMYVSuhIuPLb1UbCHg";	
+	// $token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiIzMjJkM2Y4OS0xM2Q0LTQ4YzEtYTAyZi0zOGFkOGZiZjAxZGYiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sImlhdCI6MTc0NjQ1Mjc3NiwiZXhwIjoxNzQ3MDU3NTc2fQ.dpL7MT7J75HaPg3JxctZA0QEbgMYVSuhIuPLb1UbCHg";	
+	$token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiIzMjJkM2Y4OS0xM2Q0LTQ4YzEtYTAyZi0zOGFkOGZiZjAxZGYiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sImlhdCI6MTc0NzA1OTUwMywiZXhwIjoxNzQ5NjUxNTAzfQ.BlDd32bMi9sPe80tUIwNwe3O_KbRhT7uW_ozljQSeHA";
+        curl_close($curl);
 	curl_close($curl);
 
 	// uyru-ctzz-81n
@@ -28,7 +30,7 @@
 	// $vidUrl = "http://localhost:3001/webphone/video/build/?mode=".$mode."&token=".$token."&roomid=uyru-ctzz-81nb&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url."&bgurl=".$bgurl;
 	//$vidUrl = "http://localhost:3001/inbound/build/?mode=".$mode."&token=".$token."&roomid=uyru-ctzz-81nb&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
 	$vidUrl = "http://localhost:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
-	// $vidUrl = "http://192.168.1.14:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
+	// $vidUrl = "http://192.168.1.7:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
 	
 	
 ?>
