@@ -59,6 +59,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     participantMode,
     stealthModeClicked,
     setStealthModeClicked,
+    clientRaiseHandBtn,
+    clientScreenShareBtn,
+    clientParticipantsBtn,
   } = useMeetingAppContext();
   setInterval(() => {
     console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
@@ -1297,7 +1300,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
           <>
-            {participantMode === participantModes.CLIENT && (
+            {participantMode === participantModes.CLIENT && (clientRaiseHandBtn) && (
               <RaiseHandBTN
               //  isMobile={isMobile} isTab={isTab} 
                />
@@ -1308,9 +1311,19 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
 
             <MicBTN />
             <WebCamBTN />
-            <ScreenShareBTN
+            {/* <ScreenShareBTN
             //  isMobile={isMobile} isTab={isTab} 
-             />
+             /> */}
+            {participantMode === participantModes.CLIENT && (clientScreenShareBtn) && (
+              <ScreenShareBTN
+              //  isMobile={isMobile} isTab={isTab} 
+              />
+            )}
+            {participantMode === participantModes.AGENT && (
+              <ScreenShareBTN
+              //  isMobile={isMobile} isTab={isTab} 
+              />
+            )}
              
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
@@ -1318,9 +1331,19 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
           // isMobile={isMobile} isTab={isTab} 
           />
         )}
-        <ParticipantsBTN 
+        {/* <ParticipantsBTN 
         // isMobile={isMobile} isTab={isTab} 
-        />
+        /> */}
+        {participantMode === participantModes.CLIENT && (clientParticipantsBtn) && (
+              <ParticipantsBTN 
+              // isMobile={isMobile} isTab={isTab} 
+              />
+          )}
+          {participantMode === participantModes.AGENT && (
+              <ParticipantsBTN 
+              // isMobile={isMobile} isTab={isTab} 
+              />
+          )}
      
 
             {participantMode === participantModes.AGENT && (

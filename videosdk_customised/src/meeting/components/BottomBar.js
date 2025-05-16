@@ -62,6 +62,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     participantMode,
     stealthModeClicked,
     setStealthModeClicked,
+    clientRaiseHandBtn,
+    clientScreenShareBtn,
+    clientParticipantsBtn,
   } = useMeetingAppContext();
 
 
@@ -1220,7 +1223,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
           <>
-            {participantMode === participantModes.CLIENT && (
+            {participantMode === participantModes.CLIENT && (clientRaiseHandBtn) && (
               <RaiseHandBTN
               //  isMobile={isMobile} isTab={isTab} 
                />

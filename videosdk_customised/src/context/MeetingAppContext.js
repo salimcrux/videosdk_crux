@@ -44,6 +44,9 @@ export const MeetingAppProvider = ({
   const [saveImgUrl, setSaveImgUrl] = useState(null);
   const [promoText, setPromoText] = useState("");
   const [promoUrl, setPromoUrl] = useState("");
+  const [clientRaiseHandBtn, setClientRaiseHandBtn] = useState("");
+  const [clientScreenShareBtn, setClientScreenShareBtn] = useState("");
+  const [clientParticipantsBtn, setClientParticipantsBtn] = useState("");
   const [testUrl, settestUrl] = useState("");
 
   useEffect(() => {
@@ -51,6 +54,9 @@ export const MeetingAppProvider = ({
     setSaveImgUrl(getConfig().saveImgUrl);
     setPromoUrl(getConfig().promoUrl);
     setPromoText(getConfig().promoText);
+    setClientRaiseHandBtn(getConfig().clientRaiseHandBtn);
+    setClientScreenShareBtn(getConfig().clientScreenShareBtn);
+    setClientParticipantsBtn(getConfig().clientParticipantsBtn);
   }, []);
 
   return (
@@ -83,6 +89,9 @@ export const MeetingAppProvider = ({
         participantId,
         BgUrl,
         saveImgUrl,
+        clientRaiseHandBtn,
+        clientScreenShareBtn,
+        clientParticipantsBtn,
 
         // setters
         setSideBarMode,

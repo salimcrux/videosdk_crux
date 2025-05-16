@@ -5,7 +5,10 @@ const getConfig = () => {
         // saveImgUrl: "http://localhost:3000/videosdk_crux/api/save_image/",
         saveImgUrl: "/webphone/video/build/api/save_image/",
         promoUrl: "Infographics.mp4",
-        promoText: "Promo Text ...."
+        promoText: "Promo Text ....",
+        clientRaiseHandBtn: false,
+        clientScreenShareBtn: false,
+        clientParticipantsBtn: false,
     };
   };
   
