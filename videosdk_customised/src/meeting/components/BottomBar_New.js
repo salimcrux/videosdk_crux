@@ -63,9 +63,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     clientScreenShareBtn,
     clientParticipantsBtn,
   } = useMeetingAppContext();
-  setInterval(() => {
-    console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
-    }, 10000);
+  // setInterval(() => {
+  //   console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
+  //   }, 10000);
 
   const RaiseHandBTN = ({ isMobile, isTab }) => {
     const { publish } = usePubSub("RAISE_HAND");
@@ -830,7 +830,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   } else if (participantMode === participantModes.CLIENT) {
     windowsize = 400;
   }
-  console.log(participantModes.CLIENT);
+  // console.log(participantModes.CLIENT);
   
   const isNewMobile = useIsMobile(windowsize);
 

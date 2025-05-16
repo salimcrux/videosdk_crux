@@ -28,8 +28,8 @@
 	// $vidUrl = "http://localhost:3001/videosdk/cruxcalls/build/?mode=".$mode."&token=".$token."&roomid=za7m-bci5-weq9&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
 	// $vidUrl = "http://localhost:3001/webphone/video/build/?mode=".$mode."&token=".$token."&roomid=uyru-ctzz-81nb&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url."&bgurl=".$bgurl;
 	//$vidUrl = "http://localhost:3001/inbound/build/?mode=".$mode."&token=".$token."&roomid=uyru-ctzz-81nb&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
-	$vidUrl = "http://localhost:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
-	// $vidUrl = "http://192.168.1.14:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
+	// $vidUrl = "http://localhost:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
+	$vidUrl = "http://192.168.173.250:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
 	
 	
 ?>
