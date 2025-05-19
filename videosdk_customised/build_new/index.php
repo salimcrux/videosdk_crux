@@ -30,8 +30,8 @@
                         clientParticipantsBtn:false,        
                 }
                 </script>
-               <script defer="defer" src="/webphone/video/build_new/static/js/main.7a3df42e.js"></script>
-               <link href="/webphone/video/build_new/static/css/main.450f84ab.css" rel="stylesheet">
+                <script defer="defer" src="/webphone/video/build_new/static/js/main.218d3fe3.js"></script>
+                <link href="/webphone/video/build_new/static/css/main.450f84ab.css" rel="stylesheet">
         </head>
         <body>
                 <noscript>You need to enable JavaScript to run this app.</noscript>

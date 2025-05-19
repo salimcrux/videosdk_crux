@@ -186,9 +186,11 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
             {
               resolution: newResolution,
               resolutionValue: newResolutionValue,
+              facingMode: "user",
             },
             {
               persist: true,
+              facingMode: "user",
             }
           );
 
