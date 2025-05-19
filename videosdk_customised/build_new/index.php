@@ -30,7 +30,7 @@
                         clientParticipantsBtn:false,        
                 }
                 </script>
-                <script defer="defer" src="/webphone/video/build_new/static/js/main.5cc4b6db.js"></script>
+                </script><script defer="defer" src="/webphone/video/build_new/static/js/main.201d1599.js"></script>
                 <link href="/webphone/video/build_new/static/css/main.2188b0a5.css" rel="stylesheet">
         </head>
         <body>

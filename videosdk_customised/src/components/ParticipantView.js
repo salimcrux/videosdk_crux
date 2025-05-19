@@ -1,5 +1,5 @@
 import { CameraIcon } from "@heroicons/react/24/solid";
-import { useParticipant, usePubSub } from "@videosdk.live/react-sdk";
+import { useParticipant, createCameraVideoTrack, usePubSub } from "@videosdk.live/react-sdk";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import ReactPlayer from "react-player";
 import { useMeetingAppContext } from "../context/MeetingAppContext";
@@ -176,7 +176,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
             ? "bg-purple-350 border-purple-350"
             : "border-gray-100"
           }`}
-        onClick={async () => {
+        onClick={async () => {          
           const newResolution = participantResolution?.res === "sd" ? "hd" : "sd";
           const newResolutionValue = newResolution === "sd" 
             ? "h480p_w640p" 
@@ -186,11 +186,11 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
             {
               resolution: newResolution,
               resolutionValue: newResolutionValue,
-              facingMode: "user",
+              // facingMode: "user",
             },
             {
               persist: true,
-              facingMode: "user",
+              // facingMode: "user",
             }
           );
 
@@ -202,13 +202,14 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           //   });
           // } else {
           //   console.log("22222222222222");
-          //   track = await createCameraVideoTrack({
-          //     // cameraId: selectedWebcamDevice.id,
-          //     optimizationMode: "motion",
-          //     encoderConfig: "h180p_w320p",
-          //     facingMode: "environment",
-          //     multiStream: false,
-          //   });
+            let track;
+            track = await createCameraVideoTrack({
+              // cameraId: selectedWebcamDevice.id,
+              optimizationMode: "motion",
+              encoderConfig: "h180p_w320p",
+              facingMode: "user",
+              multiStream: false,
+            });
           // }
 
 
