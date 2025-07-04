@@ -161,7 +161,7 @@ export function MeetingDetailsScreen({
     //   setMeetingId(meetingId);      
     // }
     // fD();    
-    if(participantMode === participantModes.AGENT) {
+    if(participantMode === participantModes.AGENT) { 
       setIscreateMeetingClicked(true);
       setIsJoinMeetingClicked(true);      
     }
@@ -561,7 +561,7 @@ export function MeetingDetailsScreen({
               !participantName || participantName.length < 3 ? "bg-gray-650" : "bg-iprured-100"
             }  text-white px-2 py-1 2xl:py-2 xl:py-2 lg:py-2 md:py-2 sm:py-2 rounded-xl mt-0`}
             onClick={(e) => {
-              if (iscreateMeetingClicked) {
+              if (iscreateMeetingClicked) { 
                 if (videoTrack) {
                   videoTrack.stop();
                   setVideoTrack(null);

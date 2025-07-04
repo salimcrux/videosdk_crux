@@ -6,6 +6,7 @@ import { MeetingContainer } from "./meeting/MeetingContainer";
 import { MeetingAppProvider } from "./context/MeetingAppContext";
 import WaitingToJoinScreen from "./components/screens/WaitingToJoinScreen";
 import { participantModes } from "./utils/common";
+import getConfig from "./config";
 
 const App = () => {
   const [clegId, setClegId] = useState("");
@@ -26,6 +27,8 @@ const App = () => {
   const [isMeetingStarted, setMeetingStarted] = useState(false);
   const [isMeetingLeft, setIsMeetingLeft] = useState(false);
   const [raisedHandsParticipants, setRaisedHandsParticipants] = useState([]);
+  const [skipJoinScreenClient, setskipJoinScreenClient] = useState("");
+  const [skipJoinScreenAgent, setskipJoinScreenAgent] = useState("");
 
   const useRaisedHandParticipants = () => {
     const raisedHandsParticipantsRef = useRef();
@@ -69,17 +72,30 @@ const App = () => {
 
   const url = new URL(window.location.href);
   const searchParams = new URLSearchParams(url.search);
-  const participantMode = searchParams.get("mode");
+  // const participantMode  = searchParams.get("mode");
+  const participantMode = getConfig().mode;
+
+  // console.log('current modeee :'+participantMode);
 
   const isMobile = window.matchMedia("only screen and (max-width: 768px)").matches;
 
   // Load URL query parameters on mount
   useEffect(() => {
-    setToken(searchParams.get("token"));
-    setMeetingId(searchParams.get("roomid"));
-    setParticipantName(searchParams.get("cname"));
-    setClegId(searchParams.get("clegid"));
-    setRedirectUrl(searchParams.get("redirect_url"));
+    setToken(getConfig().token);
+    setMeetingId(getConfig().roomId);
+    setParticipantName(getConfig().pName);
+    setClegId(getConfig().pid);
+    setRedirectUrl(getConfig().redirectUrl);
+    setskipJoinScreenClient(getConfig().skipJoinScreenClient);
+    setskipJoinScreenAgent(getConfig().skipJoinScreenAgent);
+    // setClegId(getConfig().clegId);
+    
+    
+    // setToken(searchParams.get("token"));
+    // setMeetingId(searchParams.get("roomid"));
+    // setParticipantName(searchParams.get("cname"));
+    // setClegId(searchParams.get("clegid"));
+    // setRedirectUrl(searchParams.get("redirect_url"));
     setBgUrl(searchParams.get("bgurl"));
   }, []);
 
@@ -88,6 +104,8 @@ const App = () => {
   return (
     <>
       {isMeetingStarted ||
+      // ( ( (skipJoinScreenAgent ? "AGENT" : skipJoinScreenClient ? "CLIENT" : '') === "AGENT" ||
+      // (skipJoinScreenAgent ? "AGENT" : skipJoinScreenClient ? "CLIENT" : '') === "CLIENT") && clegId && meetingId && token && !isMeetingLeft) ? (
       (participantMode === "AGENT" && clegId && meetingId && token && !isMeetingLeft) ? (
         <MeetingAppProvider
           clegId={clegId}

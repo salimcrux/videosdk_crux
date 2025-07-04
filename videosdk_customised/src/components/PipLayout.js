@@ -53,7 +53,8 @@ function PipLayout({ participantIds }) {
               isPip={true}
               showImageCapture={participantMode == participantModes.AGENT}
               showResolution={
-                true //participantMode == participantModes.AGENT
+                //true 
+                participantMode == participantModes.AGENT
               }
             />
           )}

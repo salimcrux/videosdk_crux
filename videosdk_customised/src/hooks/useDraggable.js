@@ -36,11 +36,13 @@ function useDragging() {
     //   // y: isMobile ? window.innerHeight * 0.6 : 0
     // };
 
-    const isMobile = window.innerWidth <= 768;
+    //const isMobile = window.innerWidth <= 768;
+    const isMobile = window.innerWidth <= 700;
     const isSmallScreen = window.innerWidth <= 500;
     return {
       // x: isSmallScreen ? 326 : isMobile ? window.innerWidth * 0.6 : Math.min(1100, window.innerWidth - 334),
       // y: isSmallScreen ? 200 : isMobile ? window.innerHeight * 0.6 : 290
+      
       x: isSmallScreen ? window.innerWidth * 0.65 : isMobile ? window.innerWidth * 0.56 : Math.min(1100, window.innerWidth - 334),
       y: isSmallScreen ? window.innerHeight * 0.4 : isMobile ? window.innerHeight * 0.37 : 290
     };

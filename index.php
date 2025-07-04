@@ -1,12 +1,13 @@
 <?php
 	//$token1 = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTY3ODcwNzcxMiwiZXhwIjoxNjc4NzE4NTEyfQ.4xWedLkv6MB3WvJ5d6Dtv0P7Ksid28JVghY092VqruY';
 	//$vidUrl = 'http://localhost:3001/videosdk/?mode=CLIENT&token='.$token;
-		
+	
 	$mode = (($_REQUEST)?$_REQUEST['mode']:"" );
-	$clegid = (($_REQUEST)?$_REQUEST['clegid']:"" );
-	$redirect_url = "https://www.iciciprulife.com/";
-	//$redirect_url = "";
-
+	$pid = (($_REQUEST)?$_REQUEST['pid']:"" );
+	// $clegid = (($_REQUEST)?$_REQUEST['clegid']:"" );
+	$redirectUrl = "https://www.iciciprulife.com/";
+	//$redirectUrl = "";
+//echo $participantid; die;
 	$curl = curl_init("https://rcvautonew.ipru.co/api/videosdk/get-token/");
 	
 	curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);	
@@ -18,20 +19,18 @@
 	]);
 
 	$token = str_replace('"', '', curl_exec($curl) );
-	// $token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiIzMjJkM2Y4OS0xM2Q0LTQ4YzEtYTAyZi0zOGFkOGZiZjAxZGYiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sImlhdCI6MTc0NjQ1Mjc3NiwiZXhwIjoxNzQ3MDU3NTc2fQ.dpL7MT7J75HaPg3JxctZA0QEbgMYVSuhIuPLb1UbCHg";
-	$token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlrZXkiOiIzMjJkM2Y4OS0xM2Q0LTQ4YzEtYTAyZi0zOGFkOGZiZjAxZGYiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIl0sImlhdCI6MTc0NzA1OTUwMywiZXhwIjoxNzQ5NjUxNTAzfQ.BlDd32bMi9sPe80tUIwNwe3O_KbRhT7uW_ozljQSeHA";	
+	
+	$token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTc1MTYwOTc5MCwiZXhwIjoxNzUxNjIwNTkwfQ.IF9iRosXF3zArGPBWBylyKDrk-5iobjKbfDYgw8e410";
 	curl_close($curl);
 
-	// uyru-ctzz-81n
+	// uyru-ctzz-81nb
 	// 19oe-0whm-kj8b
+	// webphone/video/build_new/
 
-	// $vidUrl = "http://localhost:3001/videosdk/cruxcalls/build/?mode=".$mode."&token=".$token."&roomid=za7m-bci5-weq9&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
-	// $vidUrl = "http://localhost:3001/webphone/video/build/?mode=".$mode."&token=".$token."&roomid=uyru-ctzz-81nb&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url."&bgurl=".$bgurl;
-	//$vidUrl = "http://localhost:3001/inbound/build/?mode=".$mode."&token=".$token."&roomid=uyru-ctzz-81nb&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
-	$vidUrl = "http://localhost:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
+	//$vidUrl = "http://localhost:3001/?mode=".$mode."&token=".$token."&roomid=npsm-q3go-8cc7&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
+	$vidUrl = "http://localhost:3001/?mode=".$mode."&token=".$token."&roomid=uyru-ctzz-81nb&pName=".$pid."&pid=".$pid."&title=Meeting Title"."&redirectUrl=".$redirectUrl;
 	// $vidUrl = "http://192.168.173.250:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
-	
-	
+// echo $vidUrl; die;
 ?>
 <html>
 	<head>
@@ -188,6 +187,29 @@
 			// 	let other = window.open(elem, '_blank');	
 			// 	other.focus();
 			// }	
+
+			window.addEventListener("message", function(event) {
+				// Optional: check origin
+				// if (event.origin !== "http://localhost:3001") return;
+				if (event.data.type === "suttle_notify_mini") {
+					suttle_notify_mini(event.data.clegId);
+				}
+				if (event.data.type === "image_capture_icon_click") {
+					image_capture_icon_click(event.data.clegId);
+				}
+				if (event.data.type === "join_button_click") {
+					join_button_click(event.data.clegId);
+				}
+				if (event.data.type === "leave_meeting_button_click") {
+					leave_meeting_button_click(event.data.clegId);
+				}
+				if (event.data.type === "leave_meeting_button_click") {
+					leave_meeting_button_click(event.data.clegId);
+				}
+				if (event.data.type === "end_meeting_button_click") {
+					end_meeting_button_click(event.data.clegId);
+				}
+			});
 			
 			window.suttle_notify_mini = function() {
 				console.log("suttle_notify_mini function called from iframe!");
@@ -195,12 +217,22 @@
 			};
 
 			window.image_capture_icon_click = function(clegId) {
-				console.log(clegId + " camera_notify_mini function called from iframe!");
-				// alert(clegid + " camera_notify_mini Function executed successfully!");
+				console.log(clegId + " image_capture_icon_click function called from iframe!");
+				//alert(clegid + " camera_notify_mini Function executed successfully!");
 			};
 
 			window.join_button_click = function(type, clegId, status) {
 				console.log(clegId + " join_button_click function called from iframe!");
+				// alert(msg+" join_button_click Function executed successfully!");
+			};
+			// CLient
+			window.leave_meeting_button_click = function(clegId) {
+				console.log(clegId + " leave_meeting_button_click function called from iframe!");
+				// alert(msg+" join_button_click Function executed successfully!");
+			};
+			// Agent
+			window.end_meeting_button_click = function(clegId) {
+				console.log(clegId + " endmeeting_button_click function called from iframe!");
 				// alert(msg+" join_button_click Function executed successfully!");
 			};
 		</script>
@@ -213,15 +245,14 @@
 				id="videosdk-frame" 
 				src="<?php echo $vidUrl; ?>" 
 				width="100%" 
-				height="100%" 
+				height="90%" 
 				allow="camera *; microphone *; fullscreen; display-capture; encrypted-media; midi; encrypted-media " 
 				style="border: 0px;"
 				onload="init()"
 				>
 			</iframe>
 			<!-- <div id="logo"></div> -->
-			<img id="logo" src="imgs/CDPL_TM_Logo.png" alt=""> 
-			
+			<img id="logo" src="imgs/CDPL_TM_Logo.png" alt="">			
 		</div>
 		
 	</body>

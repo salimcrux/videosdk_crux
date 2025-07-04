@@ -531,9 +531,10 @@ export function JoiningScreen({
                           setVideoTrack(null);
                         }
                         onClickStartMeeting();
-                        console.log(clegId);  
-                        window.parent.join_button_click(clegId);                    
-                        // window.parent.postMessage({type:"notify", clegId: clegId}, '*'); // added by Salim
+                        //console.log("pid join:"+clegId);  
+                        window.parent.join_button_click(clegId); 
+                        // Uncomment below For Localhost                   
+                        //window.parent.postMessage({type:"join_button_click", clegId: clegId, status:'n'}, '*'); // added by Salim
                       } else alert("Invalid Meeting Id");
                     }}
                     // ***** Commented by salim ************

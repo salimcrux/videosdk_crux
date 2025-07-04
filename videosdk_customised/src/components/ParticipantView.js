@@ -1,10 +1,28 @@
 import { CameraIcon } from "@heroicons/react/24/solid";
 import { useParticipant, createCameraVideoTrack, usePubSub } from "@videosdk.live/react-sdk";
-import React, { useEffect, useMemo, useRef, useState } from "react";
 import ReactPlayer from "react-player";
-import { useMeetingAppContext } from "../context/MeetingAppContext";
 import { CornerDisplayName } from "../utils/common";
 import ImageCapturePreviewDialog from "./ImageCapturePreviewDialog";
+
+
+import React, { useEffect, useMemo, useRef, useState, Fragment } from "react";
+import { useMeetingAppContext } from "../context/MeetingAppContext";
+
+import * as ReactDOM from "react-dom";
+import useIsMobile from "../hooks/useIsMobile";
+import useIsTab from "../hooks/useIsTab";
+import { useMediaQuery } from "react-responsive";
+import useWindowSize from "../hooks/useWindowSize";
+import MicOffSmallIcon from "../icons/MicOffSmallIcon";
+import SpeakerIcon from "../icons/SpeakerIcon";
+import {
+  getQualityScore,
+  nameTructed,
+  participantModes,
+} from "../utils/common";
+import { Popover, Transition } from "@headlessui/react";
+import NetworkIcon from "../icons/NetworkIcon";
+import { XMarkIcon } from "@heroicons/react/24/outline";
 
 function ParticipantView({ participantId, showImageCapture, showResolution }) {
   const {
@@ -40,7 +58,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
     },
   });
 
-  const { maintainVideoAspectRatio, maintainLandscapeVideoAspectRatio } =
+  const { maintainVideoAspectRatio, maintainLandscapeVideoAspectRatio, participantMode } =
     useMeetingAppContext();
 
   const micRef = useRef(null);
@@ -64,7 +82,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
     }
   };
 
-  useEffect(() => {
+  useEffect(() => {    
+    //console.log("Participantmode : "+participantModes.AGENT + "--" + participantMode);
     if (micRef.current) {
       if (micOn && micStream) {
         const mediaStream = new MediaStream();
@@ -155,7 +174,11 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           </div>
         </div>
       )}
-     {webcamOn && showResolution && (
+
+{/* {console.log("Client condition:", webcamOn, isLocal, participantMode === participantModes.AGENT, showResolution)} */}
+{/* // FOR CLIENT */}
+{/* {webcamOn && isLocal && participantMode === participantModes.CLIENT &&  ( */}
+{webcamOn && isLocal && (
   <div className="absolute top-1 right-11">
     <div> 
       <button
@@ -207,28 +230,96 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
               // cameraId: selectedWebcamDevice.id,
               optimizationMode: "motion",
               encoderConfig: "h180p_w320p",
-              facingMode: "user",
+              // facingMode: "user",
+              facingMode: "environment",
               multiStream: false,
             });
           // }
-
-
         }}
-      >
+      > 
         {participantResolution?.res === "sd" ? "SD" : "HD"}
       </button>
-    </div>
+    </div>    
   </div> 
 )}
+
+{/* // FOR AGENT */}
+{webcamOn && !isLocal && participantMode === participantModes.AGENT && (  
+  <div className="absolute top-1 right-11">
+    <div> 
+      <button
+        className={`
+          absolute top-1 right-0 
+          flex items-center justify-center 
+          text-xs font-medium 
+          rounded-sm 
+          text-white 
+          bg-gray-750 
+          border 
+          w-7 h-5 
+          min-w-[28px] 
+          min-h-[20px] 
+          max-w-[28px] 
+          max-h-[20px] 
+          ${participantResolution?.res === "sd"
+            ? "bg-purple-350 border-purple-350"
+            : "border-gray-100"
+          }`}
+        onClick={async () => {          
+          const newResolution = participantResolution?.res === "sd" ? "hd" : "sd";
+          const newResolutionValue = newResolution === "sd" 
+            ? "h480p_w640p" 
+            : "h720p_w1280p";
+          
+          publish(
+            {
+              resolution: newResolution,
+              resolutionValue: newResolutionValue,
+              // facingMode: "user",
+            },
+            {
+              persist: true,
+              // facingMode: "user",
+            }
+          );
+
+          // let track;
+          // if (allowedVirtualBackground) {
+          //   console.log("yahiiiii hai");
+          //   track = await getVideoTrack({
+          //     useVirtualBackground: useVirtualBackground,
+          //   });
+          // } else {
+            //console.log("222222222222222222222222222222222222"+participantMode);
+            let track;
+            track = await createCameraVideoTrack({
+              // cameraId: selectedWebcamDevice.id,
+              optimizationMode: "motion",
+              encoderConfig: "h180p_w320p",
+              // facingMode: "user",
+              facingMode: "environment",
+              multiStream: false,
+            });
+          // }
+        }}
+      >        
+        {participantResolution?.res === "sd" ? "SD" : "HD"}
+      </button>
+    </div>    
+  </div> 
+)}
+
       {showImageCapture && !isLocal && webcamStream &&(
         <div
           className="absolute top-2 left-2 rounded-md flex items-center justify-center p-2 cursor-pointer"
           style={{
             backgroundColor: "#00000066",
           }}
-          onClick={() => {
-            // window.parent.image_capture_icon_click(participantId);
-            window.parent.postMessage({ type: "showCamNotification", clegId: participantId }, "http://localhost:3000");
+          onClick={() => {  
+            console.log("PID: "+participantId);          
+            window.parent.image_capture_icon_click(participantId);
+            // To run on localhost, uncomment the below line
+            //window.parent.postMessage({ type: "image_capture_icon_click", clegId: participantId }, "*");
             const track = new MediaStream();
             track.addTrack(webcamStream.track);
             let imageCapture = new ImageCapture(track.getVideoTracks()[0]);
@@ -250,6 +341,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           open={showImagePreview}
           setOpen={setShowImagePreview}
           metaData={metaData}
+          participantId={participantId}
         />
       )}
       <CornerDisplayName

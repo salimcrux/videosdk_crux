@@ -4,6 +4,7 @@ import { useMeetingAppContext } from "../context/MeetingAppContext";
 import { participantModes } from "../utils/common";
 import { MemoizedParticipant } from "./ParticipantView";
 import { PromoInfographic } from "./PromoInfographic"; 
+import getConfig from "../config";
 // import PromoImage from "./PromoImage";
 
 function ParticipantGrid({ participantIds, isPresenting, sideBarMode }) {
@@ -17,7 +18,8 @@ function ParticipantGrid({ participantIds, isPresenting, sideBarMode }) {
 // ***** added by Salim **************************//  
 let url = new URL(window.location.href);
 let searchParams = new URLSearchParams(url.search);
-const meetingTitle = searchParams.get("title");
+// const meetingTitle = searchParams.get("title");
+const meetingTitle = getConfig().title;
 // ***********************************************//
 
   const gtThanMD = useMediaQuery({ minWidth: 768 });
@@ -133,7 +135,8 @@ const meetingTitle = searchParams.get("title");
                               participantMode == participantModes.AGENT
                             }
                             showResolution={
-                              true //participantMode == participantModes.AGENT
+                              //true
+                              participantMode == participantModes.AGENT                             
                             }
                           />
                         )}
