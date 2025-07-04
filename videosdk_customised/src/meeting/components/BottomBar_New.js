@@ -496,9 +496,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
 
     const confirmEndMeeting = () => {      
       //console.log("PartID: "+localParticipant.id);
-      //window.parent.end_meeting_button_click(localParticipant.id);
+      window.parent.end_meeting_button_click(localParticipant.id);
       // To run on localhost uncomment below code.
-      window.parent.postMessage({type:"end_meeting_button_click", clegId: localParticipant.id}, '*'); // added by Salim
+      // window.parent.postMessage({type:"end_meeting_button_click", clegId: localParticipant.id}, '*'); // added by Salim
       end();
       setIsPopupOpen(false);
       toast(

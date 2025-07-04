@@ -20,7 +20,7 @@
 
 	$token = str_replace('"', '', curl_exec($curl) );
 	
-	$token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTc1MTYwOTc5MCwiZXhwIjoxNzUxNjIwNTkwfQ.IF9iRosXF3zArGPBWBylyKDrk-5iobjKbfDYgw8e410";
+	$token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTc1MTYyMDY3MCwiZXhwIjoxNzUxNjMxNDcwfQ.11ZBFoiT1aypELoRFvbwsufNBu-sVwIv8wAEtwUwxY8";
 	curl_close($curl);
 
 	// uyru-ctzz-81nb

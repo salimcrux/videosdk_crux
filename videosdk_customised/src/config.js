@@ -9,8 +9,8 @@ const getConfig = () => {
         clientRaiseHandBtn: false,
         clientScreenShareBtn: false,
         clientParticipantsBtn: false,
-        skipJoinScreenClient: true, 
-        skipJoinScreenAgent: false, 
+        skipJoinScreenClient: false, 
+        skipJoinScreenAgent: true,    
         mode: "CLIENT"
     };
   };

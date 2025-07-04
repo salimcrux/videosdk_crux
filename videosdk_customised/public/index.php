@@ -41,8 +41,8 @@
         clientScreenShareBtn: false,
         clientParticipantsBtn: false,
         mode: "<?php echo htmlspecialchars($mode); ?>",
-        skipJoinScreenClient: true, 
-        skipJoinScreenAgent: false, 
+        skipJoinScreenClient: false, 
+        skipJoinScreenAgent: true,  
         // participantid: "<?php //echo htmlspecialchars($participantid); ?>"
       };
     </script>

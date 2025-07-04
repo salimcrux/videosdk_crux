@@ -23,7 +23,7 @@
                 <meta name="viewport" content="width=device-width,initial-scale=1"/>
                 <meta name="theme-color" content="#000000"/>
                 <meta name="description" content="Web site created using create-react-app"/>                
-                <link rel="manifest" href="/build/manifest.json"/>
+                <link rel="manifest" href="./manifest.json"/>
                 <title>React App</title>
                 <script>
                 window.APP_CONFIG={
@@ -34,16 +34,18 @@
                         pName: "<?php echo htmlspecialchars($cname); ?>",
                         pid: "<?php echo htmlspecialchars($pid); ?>",                        
                         redirectUrl: "<?php echo $redirectUrl; ?>",
-                        vbgUrl:"/imgs/IPRU_AGENT_BG_1.jpeg",
+                        vbgUrl:"IPRU_AGENT_BG_1.jpeg",
                         captureImgSubmitApi: "/webphone/video/api/save_image/", 
-                        promoUrl:"/imgs/Infographics.mp4",  
+                        promoUrl:"Infographics.mp4",  
                         promoText:"Promo Text here ....", 
                         clientRaiseHandBtn:false,
                         clientScreenShareBtn:false,
                         clientParticipantsBtn:false,
+                        skipJoinScreenClient: false, 
+                        skipJoinScreenAgent: true,
                 }
                 </script>
-                <script defer="defer" src="./static/js/main.f810a901.js"></script>
+                <script defer="defer" src="./static/js/main.6aeea341.js"></script>
                 <link href="./static/css/main.4651ea20.css" rel="stylesheet">
         </head>
         <body>
