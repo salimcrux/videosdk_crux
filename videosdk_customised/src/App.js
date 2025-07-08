@@ -101,25 +101,23 @@ const App = () => {
 
   const [mode, setMode] = useState("SEND_AND_RECV"); // fallback mode
 
-let agentMode = "";
-let clientMode = "";
-if (skipJoinScreenAgent && skipJoinScreenClient) {
-  agentMode = "AGENT";
-  clientMode = "CLIENT";
-} else if (skipJoinScreenAgent) {
-  agentMode = "AGENT";
-  clientMode = "";
-} else if (skipJoinScreenClient) {
-  agentMode = "";
-  clientMode = "CLIENT";
-} 
+  let agentMode = "";
+  let clientMode = "";
+  if (skipJoinScreenAgent && skipJoinScreenClient) {
+    agentMode = "AGENT";
+    clientMode = "CLIENT";
+  } else if (skipJoinScreenAgent) {
+    agentMode = "AGENT";
+    clientMode = "";
+  } else if (skipJoinScreenClient) {
+    agentMode = "";
+    clientMode = "CLIENT";
+  } 
 
   return (
     <>
-      {isMeetingStarted ||
-      // ( ( (skipJoinScreenAgent ? "AGENT" : skipJoinScreenClient ? "CLIENT" : '') === "AGENT" ||
-      // (skipJoinScreenAgent ? "AGENT" : skipJoinScreenClient ? "CLIENT" : '') === "CLIENT") && clegId && meetingId && token && !isMeetingLeft) ? (
-      // ((participantMode === effectiveParticipantMode || participantMode === "AGENT") && clegId && meetingId && token && !isMeetingLeft) ? (
+      {isMeetingStarted ||      
+      // ((participantMode === "AGENT") && clegId && meetingId && token && !isMeetingLeft) ? (
       ( (participantMode === agentMode || participantMode === clientMode) && clegId && meetingId && token && !isMeetingLeft) ? (
         <MeetingAppProvider
           clegId={clegId}

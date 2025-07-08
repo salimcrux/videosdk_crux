@@ -94,7 +94,7 @@ export const MeetingAppProvider = ({
         saveImgUrl,
         clientRaiseHandBtn,
         clientScreenShareBtn,
-        clientParticipantsBtn,
+        clientParticipantsBtn,        
 
         // setters
         setSideBarMode,

@@ -19,8 +19,8 @@
 	]);
 
 	$token = str_replace('"', '', curl_exec($curl) );
-	
-	$token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTc1MTYyMDY3MCwiZXhwIjoxNzUxNjMxNDcwfQ.11ZBFoiT1aypELoRFvbwsufNBu-sVwIv8wAEtwUwxY8";
+//echo $token;die;
+//	$token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTc1MTg3MzU3NSwiZXhwIjoxNzUxODg0Mzc1fQ.Q_rEs8fs_ifcYrGiB3nPm8b1rvhyksk6NNDeqpkqjCA";
 	curl_close($curl);
 
 	// uyru-ctzz-81nb

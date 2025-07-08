@@ -1,3 +1,4 @@
+import { useMediaDevice } from "@videosdk.live/react-sdk";
 import { CheckIcon, ClipboardIcon } from "@heroicons/react/24/outline"; // Salim
 import React, { useState, useEffect, Fragment, useRef } from "react";
 import { toast } from "react-toastify";
@@ -139,8 +140,10 @@ export function MeetingDetailsScreen({
 }) {
   const [selectedMicLabel, setSelectedMicLabel] = useState(null);
   const [selectedWebcamLabel, setSelectedWebcamLabel] = useState(null);
+  const [selectedSpeakerLabel, setSelectedSpeakerLabel] = useState(null);
   const boxRef = useRef(); 
   const [selectedMic, setSelectedMic] = useState({ id: null });
+  const [selectedSpeaker, setSelectedSpeaker] = useState({ id: null });
  
   // const [meetingId, setMeetingId] = useState(""); // commented by salim
   const [meetingIdError, setMeetingIdError] = useState(false);
@@ -149,11 +152,53 @@ export function MeetingDetailsScreen({
   const [isJoinMeetingClicked, setIsJoinMeetingClicked] = useState(true);
 
   // ***** added by Salim ***************//
+
+// ********** Devices Start ***************************//
+const { requestPermission } = useMediaDevice();
+// const { checkPermissions } = useMediaDevice();
+const requestAudioVideoPermission = async () => {
+  try {
+    //These methods return a Promise that resolve to a Map<string, boolean> object.
+    const requestAudioPermission = await requestPermission("audio"); //For Requesting Audio Permission
+    const requestVideoPermission = await requestPermission("video"); //For Requesting Video Permission
+    const requestAudioVideoPermission = await requestPermission("audio_video"); //For Requesting Audio and Video Permissions
+  } catch (ex) {
+    console.log("Error in requestPermission ", ex);
+  }
+};
+// const checkMediaPermission = async () => {
+//   //These methods return a Promise that resolve to a Map<string, boolean> object.
+//   const checkAudioPermission = await checkPermissions("audio"); //For getting audio permission
+//   const checkVideoPermission = await checkPermissions("video"); //For getting video permission
+//   const checkAudioVideoPermission = await checkPermissions("audio_video"); //For getting both audio and video permissions
+//   // Output: Map object for both audio and video permission:
+//   /*
+//         Map(2)
+//         0 : {"audio" => true}
+//             key: "audio"
+//             value: true
+//         1 : {"video" => true}
+//             key: "video"
+//             value: true
+//     */
+// };
+
+// const {    
+//   } = useMediaDevice({ onDeviceChanged });
+
+//Fetch camera, mic and speaker devices again using this function.
+// function onDeviceChanged(devices) {
+//     const mics = devices;
+//     // console.log("Device Changed", devices)
+// }
+// *********** Devices Ends ******************************//
   
   let url = new URL(window.location.href);
   let searchParams = new URLSearchParams(url.search);
   const participantMode = searchParams.get("mode");
   useEffect(() => {
+    // checkPermissions();
+    requestAudioVideoPermission();
     // console.log('Using Context',isLandscape);
     // Creating meeting automatically without clicking on 'create meeting' button
     // async function fD() {
@@ -335,6 +380,7 @@ export function MeetingDetailsScreen({
                                           );
                                         }
                                       )}
+                                      
                                     </div>
                                   </div>
                                 </div>
@@ -455,8 +501,8 @@ export function MeetingDetailsScreen({
                         <>
                           <Popover.Button className="flex  w-full">
                             <button className="flex text-left justify-between text-black w-full border border-iprured-100 rounded-xl py-1 px-2 bg-white">
-                              {selectedMicLabel
-                                ? selectedMicLabel
+                              {selectedSpeakerLabel
+                                ? selectedSpeakerLabel
                                 : "Select your speaker"}
                               <ChevronDownIcon
                                 className="h-4 w-4"
@@ -495,10 +541,10 @@ export function MeetingDetailsScreen({
                                                   }
                                                   onClick={() => {
                                                     // setSetting('audio'); // Salim
-                                                    setSelectedMicLabel(
+                                                    setSelectedSpeakerLabel(
                                                       item?.label
                                                     );
-                                                    setSelectedMic(
+                                                    setSelectedSpeaker(
                                                       (s) => ({
                                                         ...s,
                                                         id: item?.deviceId,

@@ -64,7 +64,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     clientParticipantsBtn,
   } = useMeetingAppContext();
   // setInterval(() => {
-  //   console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
+    // console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
   //   }, 10000);
 
   const RaiseHandBTN = ({ isMobile, isTab }) => {

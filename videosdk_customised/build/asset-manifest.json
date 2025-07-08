@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "./static/css/main.4651ea20.css",
-    "main.js": "./static/js/main.6aeea341.js",
+    "main.css": "./static/css/main.2188b0a5.css",
+    "main.js": "./static/js/main.f6e71003.js",
     "reactPlayerYouTube.js": "./static/js/reactPlayerYouTube.360d8d55.chunk.js",
     "reactPlayerSoundCloud.js": "./static/js/reactPlayerSoundCloud.7a8b3e3b.chunk.js",
     "reactPlayerVimeo.js": "./static/js/reactPlayerVimeo.9f92a2c4.chunk.js",
@@ -17,8 +17,8 @@
     "reactPlayerFilePlayer.js": "./static/js/reactPlayerFilePlayer.f5bd4aa5.chunk.js",
     "reactPlayerPreview.js": "./static/js/reactPlayerPreview.dadb3162.chunk.js",
     "index.html": "./index.html",
-    "main.4651ea20.css.map": "./static/css/main.4651ea20.css.map",
-    "main.6aeea341.js.map": "./static/js/main.6aeea341.js.map",
+    "main.2188b0a5.css.map": "./static/css/main.2188b0a5.css.map",
+    "main.f6e71003.js.map": "./static/js/main.f6e71003.js.map",
     "reactPlayerYouTube.360d8d55.chunk.js.map": "./static/js/reactPlayerYouTube.360d8d55.chunk.js.map",
     "reactPlayerSoundCloud.7a8b3e3b.chunk.js.map": "./static/js/reactPlayerSoundCloud.7a8b3e3b.chunk.js.map",
     "reactPlayerVimeo.9f92a2c4.chunk.js.map": "./static/js/reactPlayerVimeo.9f92a2c4.chunk.js.map",
@@ -35,7 +35,7 @@
     "reactPlayerPreview.dadb3162.chunk.js.map": "./static/js/reactPlayerPreview.dadb3162.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.4651ea20.css",
-    "static/js/main.6aeea341.js"
+    "static/css/main.2188b0a5.css",
+    "static/js/main.f6e71003.js"
   ]
 }
