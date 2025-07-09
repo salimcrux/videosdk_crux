@@ -496,6 +496,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     };  
 
     const confirmEndMeeting = () => {
+      //console.log("PartID: "+localParticipant.id);
+      //window.parent.end_meeting_button_click(localParticipant.id);
       end();
       setIsPopupOpen(false);
       toast(
@@ -832,6 +834,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     windowsize = 400;
   }
   //console.log(participantModes.CLIENT);
+  //console.log("PartID: "+localParticipant.id);
   
   const isNewMobile = useIsMobile(windowsize);
 
@@ -1301,12 +1304,6 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
           <>
-            {/* {(raiseHandDisp) && (              
-                <RaiseHandBTN
-                //  isMobile={isMobile} isTab={isTab} 
-                 />              
-            )} */}
-
             {participantMode === participantModes.CLIENT && (clientRaiseHandBtn) && (
               <RaiseHandBTN
               //  isMobile={isMobile} isTab={isTab} 

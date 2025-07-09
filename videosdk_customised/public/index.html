@@ -27,14 +27,34 @@
     <title>React App</title>
 
     <script>
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode');
+      const token = params.get('token');
+      const roomId = params.get('roomid');
+      const title = params.get('title');
+      const pName = params.get('pName');
+      const pid = params.get('pid');
+      //const redirectUrl = params.get('redirectUrl');
+      const redirectUrl = "";
+
       window.APP_CONFIG = {
-        vbgUrl: "IPRU_AGENT_BG_1.jpeg",            
-        saveImgUrl: "/api/save_image/",
+        token: token,        
+        roomId: roomId,
+        mode: mode,
+        title: title,
+        pName: pName,
+        pid: pid,
+        redirectUrl: redirectUrl,
+        vbgUrl: "IPRU_AGENT_BG_1.jpeg",
+        captureImgSubmitApi: "http://localhost:3000/videosdk_crux/api/save_image/", // saveImgUrl: "/api/save_image/",        
         promoUrl: "Infographics.mp4",
-        promoText: "Promo Text here ....",
-        clientRaiseHandBtn: false,
+        promoText: "Promo Text ....",
+        clientRaiseHandBtn: false,  
         clientScreenShareBtn: false,
         clientParticipantsBtn: false,
+        skipJoinScreenClient: false, 
+        skipJoinScreenAgent: true,     
+        
       };
     </script>
   </head>

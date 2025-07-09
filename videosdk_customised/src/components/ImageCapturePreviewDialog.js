@@ -2,11 +2,14 @@ import { Dialog, Transition } from "@headlessui/react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Cropper } from "react-cropper";
 import "cropperjs/dist/cropper.css";
-import { useMeetingAppContext } from "../context/MeetingAppContext"; // Salim
+import { useMeetingAppContext } from "../context/MeetingAppContext"; 
+//import { useParticipant } from "@videosdk.live/react-sdk"; 
+import getConfig from "../config";  // Salim
 
-const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
+const ImageCapturePreviewDialog = ({ image, open, setOpen, participantId }) => {
 
   const { saveImgUrl, setSaveImgUrl } = useMeetingAppContext();
+  //const {participantId} = useParticipant(participantId);
 
   const canvasRef = useRef();
 
@@ -36,9 +39,14 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
   let url = new URL(window.location.href);
   let searchParams = new URLSearchParams(url.search);
   //const clegId = metaData.clegId;
-  const clegId = searchParams.get("clegid");
-  const title = searchParams.get("title");
-  const roomid = searchParams.get("roomid");
+  // const clegId = searchParams.get("clegid");  
+  // const title = searchParams.get("title");
+  // const roomid = searchParams.get("roomid");
+
+  const clegId = participantId;
+  // const clegId = getConfig().pid;
+  const title = getConfig().title;
+  const roomid = getConfig().roomId;
 // ***********************************************//
 
   useEffect(() => {
@@ -162,7 +170,7 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
 
   const saveBase64AsFile = (base64Data) => {
     const data = {
-      clegid: clegId,
+      pid: clegId,
       // clegid: participantId,      
       title: title,   
       roomid: roomid,   
@@ -184,9 +192,10 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen }) => {
         console.log(json);
         if (json.status == 'success') {
           window.parent.suttle_notify_mini("Image uploaded successfully","upload","green");
-          // window.parent.postMessage({ type: "showNotification", message: "Saved!" }, "http://localhost:3000");
+          //window.parent.postMessage({ type: "suttle_notify_mini", message: "Saved!" }, "http://localhost:3000");
         } else {
           window.parent.suttle_notify_mini("Image upload failed","upload","red");
+          //window.parent.postMessage({ type: "suttle_notify_mini", message: "Failed!" }, "http://localhost:3000");
         }
       });
     } catch (error) {

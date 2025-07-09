@@ -14,22 +14,22 @@
         session_start();
 
         // $upload_dir = __DIR__ . '/pics';
-        $upload_dir = 'D:\xampp\htdocs\videosdk_crux_new\pics';
+        $upload_dir = 'D:\xampp\htdocs\videosdk_crux\pics';
         //$upload_dir = '/var/www/web/cif.cruxvoice.in/webphone/video/pics';
 
         // Get the posted data
         $data = json_decode(file_get_contents('php://input'), true);
 
         // Extract the parameters
-        $clegid = $data['clegid'];
+        $pid = $data['pid'];
         $roomid = $data['roomid'];
         $base64Image = $data['image'];
 
-        if(!isset($_SESSION['pic_'.$clegid])) {
-                $_SESSION['pic_'.$clegid] = 1;
+        if(!isset($_SESSION['pic_'.$pid])) {
+                $_SESSION['pic_'.$pid] = 1;
                 //$_SESSION['pic_'.$clegid] = (int)$_SESSION['pic_'.$clegid]++;
         } else {
-                $_SESSION['pic_'.$clegid] += 1;
+                $_SESSION['pic_'.$pid] += 1;
         }
 
         $base64_string = $base64Image;
@@ -42,7 +42,7 @@
         $imageData = base64_decode($base64_string);
 
         // Create a unique filename using the user ID and title
-        $filename = $upload_dir.'/'. preg_replace('/\s+/', '',$clegid.  '_' . $roomid).'_'.$_SESSION['pic_'.$clegid] . '.png';
+        $filename = $upload_dir.'/'. preg_replace('/\s+/', '',$pid.  '_' . $roomid).'_'.$_SESSION['pic_'.$pid] . '.png';
 
         // Save the image to the 'pics' folder
         if (file_put_contents($filename, $imageData)) {

@@ -47,16 +47,19 @@ export const MeetingAppProvider = ({
   const [clientRaiseHandBtn, setClientRaiseHandBtn] = useState("");
   const [clientScreenShareBtn, setClientScreenShareBtn] = useState("");
   const [clientParticipantsBtn, setClientParticipantsBtn] = useState("");
+  const [skipJoinScreen, setskipJoinScreen] = useState("");
   const [testUrl, settestUrl] = useState("");
 
   useEffect(() => {
     setVbgUrl(getConfig().vbgUrl);
-    setSaveImgUrl(getConfig().saveImgUrl);
+    // setSaveImgUrl(getConfig().saveImgUrl);
+    setSaveImgUrl(getConfig().captureImgSubmitApi);
     setPromoUrl(getConfig().promoUrl);
     setPromoText(getConfig().promoText);
     setClientRaiseHandBtn(getConfig().clientRaiseHandBtn);
     setClientScreenShareBtn(getConfig().clientScreenShareBtn);
     setClientParticipantsBtn(getConfig().clientParticipantsBtn);
+    setskipJoinScreen(getConfig().skipJoinScreen);
   }, []);
 
   return (
@@ -91,7 +94,8 @@ export const MeetingAppProvider = ({
         saveImgUrl,
         clientRaiseHandBtn,
         clientScreenShareBtn,
-        clientParticipantsBtn,
+        clientParticipantsBtn,        
+
 
         // setters
         setSideBarMode,

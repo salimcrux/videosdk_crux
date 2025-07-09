@@ -3,12 +3,17 @@ const getConfig = () => {
         vbgUrl: "IPRU_AGENT_BG_1.jpeg", // Fallback value
         featureFlag: false,
         // saveImgUrl: "http://localhost:3000/videosdk_crux/api/save_image/",
-        saveImgUrl: "/webphone/video/build/api/save_image/",
+        captureImgSubmitApi: "/webphone/video/api/save_image/",
         promoUrl: "Infographics.mp4",
         promoText: "Promo Text ....",
-        clientRaiseHandBtn: true,
-        clientScreenShareBtn: true,
+
+        clientRaiseHandBtn: false,
+        clientScreenShareBtn: false,
         clientParticipantsBtn: false,
+        skipJoinScreenClient: false, 
+        skipJoinScreenAgent: true,    
+        mode: "CLIENT"
+
     };
   };
   
