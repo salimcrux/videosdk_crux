@@ -151,7 +151,7 @@ export function MeetingDetailsScreen({
   const [iscreateMeetingClicked, setIscreateMeetingClicked] = useState(false);
   const [isJoinMeetingClicked, setIsJoinMeetingClicked] = useState(true);
 
-  // ***** added by Salim ***************//
+  // ***** added by Salim ******************************//
 
 // ********** Devices Start ***************************//
 const { requestPermission } = useMediaDevice();

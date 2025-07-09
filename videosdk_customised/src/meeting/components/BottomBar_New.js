@@ -967,6 +967,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
         onClick={() => {
           //console.log(localParticipant.id);
           window.parent.leave_meeting_button_click(localParticipant.id);
+          // For Localhost uncomment the below line and comment the above line
+          // window.parent.postMessage({type:"leave_meeting_button_click", clegId: localParticipant.id}, '*'); // added by Salim
           toast(
             `${trimSnackBarText(
               nameTructed(localParticipant.displayName, 15)
