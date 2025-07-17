@@ -8,6 +8,7 @@ import { useMediaQuery } from "react-responsive";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { CameraIcon } from "@heroicons/react/24/solid";
 import MicOffSmallIcon from "../icons/MicOffSmallIcon";
+import SpeakerIcon from "../icons/SpeakerIcon";
 
 export const json_verify = (s) => {
   try {
@@ -80,6 +81,11 @@ export const participantModes = {
   STEALTH: "STEALTH",
 };
 
+export const resolutions = {
+  hd: "h720p_w1280p",
+  sd: "h480p_w640p",
+};
+
 export const meetingLeftReasons = {
   LEFT: "LEFT",
   KICKOUT: "KICKOUT",
@@ -124,6 +130,7 @@ export const CornerDisplayName = ({
   micOn,
   screenShareStream,
   mouseOver,
+  isActiveSpeaker
 }) => {
   const isMobile = useIsMobile();
   const isTab = useIsTab();
@@ -314,7 +321,11 @@ export const CornerDisplayName = ({
           transform: `scale(${show ? 1 : 0})`,
         }}
       >
-        {!micOn && !isPresenting && <MicOffSmallIcon fillcolor="white" />}
+        {!micOn && !isPresenting ? (
+          <MicOffSmallIcon fillcolor="white" />
+        ) : micOn && isActiveSpeaker ? (
+          <SpeakerIcon />
+        ) : null}
         <p className="text-sm text-white">
           {isPresenting
             ? isLocal

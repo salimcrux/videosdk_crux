@@ -4,6 +4,7 @@ import {
   createScreenShareVideoTrack,
   useMeeting,
   usePubSub,
+  useMediaDevice
 } from "@videosdk.live/react-sdk";
 import React, { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -35,6 +36,7 @@ import { MobileIconButton } from "../../components/buttons/MobileIconButton";
 import {
   meetingModes,
   participantModes,
+  resolutions,
   sideBarModes,
 } from "../../utils/common";
 import { Dialog, Popover, Transition } from "@headlessui/react";
@@ -54,8 +56,6 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     setSideBarMode,
     selectedMicDevice,
     setSelectedMicDevice,
-    selectedWebcamDevice,
-    setSelectedWebcamDevice,
     participantMode,
     stealthModeClicked,
     setStealthModeClicked,
@@ -64,7 +64,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     clientParticipantsBtn,
   } = useMeetingAppContext();
   // setInterval(() => {
-    // console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
+  // console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
   //   }, 10000);
 
   const RaiseHandBTN = ({ isMobile, isTab }) => {
@@ -139,23 +139,23 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
           recordingState === Constants.recordingEvents.RECORDING_STARTED
             ? "Stop Recording"
             : recordingState === Constants.recordingEvents.RECORDING_STARTING
-            ? "Starting Recording"
-            : recordingState === Constants.recordingEvents.RECORDING_STOPPED
-            ? "Start Recording"
-            : recordingState === Constants.recordingEvents.RECORDING_STOPPING
-            ? "Stopping Recording"
-            : "Start Recording"
+              ? "Starting Recording"
+              : recordingState === Constants.recordingEvents.RECORDING_STOPPED
+                ? "Start Recording"
+                : recordingState === Constants.recordingEvents.RECORDING_STOPPING
+                  ? "Stopping Recording"
+                  : "Start Recording"
         }
         tooltip={
           recordingState === Constants.recordingEvents.RECORDING_STARTED
             ? "Stop Recording"
             : recordingState === Constants.recordingEvents.RECORDING_STARTING
-            ? "Starting Recording"
-            : recordingState === Constants.recordingEvents.RECORDING_STOPPED
-            ? "Start Recording"
-            : recordingState === Constants.recordingEvents.RECORDING_STOPPING
-            ? "Stopping Recording"
-            : "Start Recording"
+              ? "Starting Recording"
+              : recordingState === Constants.recordingEvents.RECORDING_STOPPED
+                ? "Start Recording"
+                : recordingState === Constants.recordingEvents.RECORDING_STOPPING
+                  ? "Stopping Recording"
+                  : "Start Recording"
         }
         lottieOption={isRecording ? defaultOptions : null}
         isRequestProcessing={isRequestProcessing}
@@ -169,12 +169,12 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
           recordingState === Constants.recordingEvents.RECORDING_STARTED
             ? "Stop Recording"
             : recordingState === Constants.recordingEvents.RECORDING_STARTING
-            ? "Starting Recording"
-            : recordingState === Constants.recordingEvents.RECORDING_STOPPED
-            ? "Start Recording"
-            : recordingState === Constants.recordingEvents.RECORDING_STOPPING
-            ? "Stopping Recording"
-            : "Start Recording"
+              ? "Starting Recording"
+              : recordingState === Constants.recordingEvents.RECORDING_STOPPED
+                ? "Start Recording"
+                : recordingState === Constants.recordingEvents.RECORDING_STOPPING
+                  ? "Stopping Recording"
+                  : "Start Recording"
         }
         lottieOption={isRecording ? defaultOptions : null}
         isRequestProcessing={isRequestProcessing}
@@ -182,16 +182,56 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     );
   };
 
+
   const MicBTN = () => {
     const mMeeting = useMeeting();
     const [mics, setMics] = useState([]);
+    const [speakers, setSpeakers] = useState([]);
     const localMicOn = mMeeting?.localMicOn;
     const changeMic = mMeeting?.changeMic;
+    const {
+      selectedMic,
+      setSelectedMic,
+      selectedSpeaker,
+      setSelectedSpeaker,
+      isMicrophonePermissionAllowed,
+    } = useMeetingAppContext();
 
-    const getMics = async (mGetMics) => {
-      const mics = await mGetMics();
+    const { getPlaybackDevices } = useMediaDevice();
+
+    useMediaDevice({
+      onDeviceChanged
+    })
+
+    function onDeviceChanged() {
+      getAgentMic();
+    }
+
+    const getMics = async () => {
+      const mics = await mMeeting.getMics();
+      const speakers = await getPlaybackDevices();
 
       mics && mics?.length && setMics(mics);
+      speakers && speakers?.length && setSpeakers(speakers);
+    };
+
+    useEffect(() => {
+      if (selectedMicDevice.id === null && participantMode === participantModes.AGENT) {
+        getAgentMic()
+
+      }
+    }, [selectedMicDevice])
+
+    const getAgentMic = async () => {
+      let mics = await mMeeting.getMics();
+      const speakers = await getPlaybackDevices();
+
+      setSelectedMicDevice({
+        id: mics[0]?.deviceId,
+        label: mics[0]?.label,
+      });
+      setSelectedSpeaker({ id: speakers[0].deviceId, label: speakers[0].label });
+
     };
 
     const [tooltipShow, setTooltipShow] = useState(false);
@@ -260,27 +300,25 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
                             <div className={" bg-gray-750 py-1"}>
                               <div>
                                 <div className="flex items-center p-3 pb-0">
-                                  <p className="ml-3 text-sm text-gray-900">
+                                  <p className="ml-3  text-gray-900">
                                     {"MICROPHONE"}
                                   </p>
                                 </div>
                                 <div className="flex flex-col">
                                   {mics.map(({ deviceId, label }, index) => (
                                     <div
-                                      className={`px-3 py-1 my-1 pl-6 text-white text-left ${
-                                        deviceId === selectedMicDevice.id &&
+                                      className={`px-3 py-1 my-1 pl-6 text-white text-left ${deviceId === selectedMicDevice.id &&
                                         "bg-gray-150"
-                                      }`}
+                                        }`}
                                     >
                                       <button
-                                        className={`flex flex-1 w-full ${
-                                          deviceId === selectedMicDevice.id &&
+                                        className={`flex flex-1 text-left w-full ${deviceId === selectedMicDevice.id &&
                                           "bg-gray-150"
-                                        }`}
+                                          }`}
                                         key={`mics_${deviceId}`}
                                         onClick={() => {
                                           setSelectedMicDevice({
-                                            deviceId,
+                                            id: deviceId,
                                             label,
                                           });
                                           changeMic(deviceId);
@@ -288,6 +326,36 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
                                         }}
                                       >
                                         {label || `Mic ${index + 1}`}
+                                      </button>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                              <hr className="border border-gray-50 mt-2 mb-1" />
+                              <div>
+                                <div className="flex items-center p-3 pb-0">
+                                  <p className="ml-3 text-sm text-gray-900">
+                                    {"SPEAKER"}
+                                  </p>
+                                </div>
+                                <div className="flex flex-col ">
+                                  {speakers.map(({ deviceId, label }, index) => (
+                                    <div
+                                      className={`px-3 py-1 my-1 pl-6 text-white text-left ${deviceId === selectedSpeaker.id &&
+                                        "bg-gray-150"
+                                        }`}
+                                    >
+                                      <button
+                                        className={`flex flex-1 text-left w-full ${deviceId === selectedSpeaker.id &&
+                                          "bg-gray-150"
+                                          }`}
+                                        key={`speakers_${deviceId}`}
+                                        onClick={() => {
+                                          setSelectedSpeaker({ id: deviceId });
+                                          close();
+                                        }}
+                                      >
+                                        {label || `Speaker ${index + 1}`}
                                       </button>
                                     </div>
                                   ))}
@@ -302,9 +370,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
                 </Popover>
                 <div
                   style={{ zIndex: 999 }}
-                  className={`${
-                    tooltipShow ? "" : "hidden"
-                  } overflow-hidden flex flex-col items-center justify-center pb-4`}
+                  className={`${tooltipShow ? "" : "hidden"
+                    } overflow-hidden flex flex-col items-center justify-center pb-4`}
                   ref={tooltipRef}
                 >
                   <div className={"rounded-md p-1.5 bg-black "}>
@@ -363,85 +430,85 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
 
     // Track the current state of PiP layout     
 
-  
 
-      const handleClick = () => {
 
-        
+    const handleClick = () => {
 
-        // console.log("Before setState:", isPipModeOn); // Log current state        
 
-        setIsPipModeOn((prevState) => {
 
-          const newState = !prevState;
+      // console.log("Before setState:", isPipModeOn); // Log current state        
 
-          // console.log("Inside setState functional update. New state:", newState);
+      setIsPipModeOn((prevState) => {
 
-          return newState;
+        const newState = !prevState;
 
-        });
+        // console.log("Inside setState functional update. New state:", newState);
 
-        // console.log("After setState call (state has NOT updated yet):", isPipModeOn);
+        return newState;
 
-        
+      });
 
-        setIsPipLayoutActive((prevIsPipLayoutActive)=>{
+      // console.log("After setState call (state has NOT updated yet):", isPipModeOn);
 
-            toast(`Pip Mode ${!prevIsPipLayoutActive ? 'On' : 'Off'}`, {
 
-            position: "top-left",
 
-            autoClose: 2000,
+      setIsPipLayoutActive((prevIsPipLayoutActive) => {
 
-            hideProgressBar: true,
+        toast(`Pip Mode ${!prevIsPipLayoutActive ? 'On' : 'Off'}`, {
 
-            closeButton: false,
+          position: "top-left",
 
-            pauseOnHover: true, 
+          autoClose: 2000,
 
-            draggable: true,
+          hideProgressBar: true,
 
-            progress: undefined,
+          closeButton: false,
 
-            theme: "light",
+          pauseOnHover: true,
 
-          });
+          draggable: true,
 
-          return !prevIsPipLayoutActive
+          progress: undefined,
+
+          theme: "light",
 
         });
 
-      };
+        return !prevIsPipLayoutActive
+
+      });
+
+    };
 
 
 
-      // ------ Salim ------------
+    // ------ Salim ------------
 
-      useEffect(() => {
+    useEffect(() => {
 
-        // console.log("isPipModeOn has been updated:", isPipModeOn);
+      // console.log("isPipModeOn has been updated:", isPipModeOn);
 
-      }, [isPipModeOn]); // This runs whenever isPipModeOn changes
+    }, [isPipModeOn]); // This runs whenever isPipModeOn changes
 
-      // -----------------------
+    // -----------------------
 
-  
+
 
     return (
 
       <OutlinedButton
 
-        Icon={(props) => <PipOnIcon {...props} isPipModeOn={isPipModeOn} />}      
+        Icon={(props) => <PipOnIcon {...props} isPipModeOn={isPipModeOn} />}
 
         onClick={handleClick}
 
         tooltip="Toggle PIP"
 
-      />      
+      />
 
     );
 
-  }; 
+  };
   // Salim --------------
 
   const EndBTN = () => {
@@ -449,7 +516,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
 
     return (
       <OutlineIconTextButton
-      Icon={EndIcon}
+        Icon={EndIcon}
         onClick={() => {
           toast(
             `${trimSnackBarText(
@@ -492,9 +559,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     const [isPopupOpen, setIsPopupOpen] = useState(false);
     const handleEndMeeting = () => {
       setIsPopupOpen(true);
-    };  
+    };
 
-    const confirmEndMeeting = () => {      
+    const confirmEndMeeting = () => {
       //console.log("PartID: "+localParticipant.id);
       window.parent.end_meeting_button_click(localParticipant.id);
       // To run on localhost uncomment below code.
@@ -502,27 +569,27 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
       end();
       setIsPopupOpen(false);
       toast(
-          `${localParticipant?.displayName?.substring(0, 15)} ended the meeting.`,
-          {
-            position: "top-left",
-            autoClose: 4000,
-            hideProgressBar: true,
-            closeButton: false,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-            theme: "light",
-          }
-        );
-        window.parent.postMessage({type:"notify", info:"End the meeting."}, '*');
-    }; 
+        `${localParticipant?.displayName?.substring(0, 15)} ended the meeting.`,
+        {
+          position: "top-left",
+          autoClose: 4000,
+          hideProgressBar: true,
+          closeButton: false,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "light",
+        }
+      );
+      window.parent.postMessage({ type: "notify", info: "End the meeting." }, '*');
+    };
 
     const cancelEndMeeting = () => {
       setIsPopupOpen(false);
-      window.parent.postMessage({type:"notify", info:"User canceled ending the meeting."}, '*');
+      window.parent.postMessage({ type: "notify", info: "User canceled ending the meeting." }, '*');
     };
     // Salim -------------
-  
+
     return (
       // <OutlinedButton
       //   Icon={EndMeetingIcon}
@@ -551,38 +618,38 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
       // />
       <>
 
-      <OutlinedButton
-        Icon={EndIcon}
-        bgColor="bg-red-150"
-        onClick={handleEndMeeting}
-        tooltip="End Meeting"
-      />
-      {isPopupOpen && (
-        <div className="fixed inset-0 flex items-center justify-center bg-gray-700 bg-opacity-50 z-50">
-          <div className="bg-white p-6 rounded shadow-lg">
-            <h2 className="text-lg font-semibold mb-4">
-              Are you sure you want to end the meeting?
-            </h2>
+        <OutlinedButton
+          Icon={EndIcon}
+          bgColor="bg-red-150"
+          onClick={handleEndMeeting}
+          tooltip="End Meeting"
+        />
+        {isPopupOpen && (
+          <div className="fixed inset-0 flex items-center justify-center bg-gray-700 bg-opacity-50 z-50">
+            <div className="bg-white p-6 rounded shadow-lg">
+              <h2 className="text-lg font-semibold mb-4">
+                Are you sure you want to end the meeting?
+              </h2>
 
-            <div className="flex justify-end space-x-4">
-              <button
-                className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
-                onClick={cancelEndMeeting}
-              >
-                Cancel
-              </button>
+              <div className="flex justify-end space-x-4">
+                <button
+                  className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400"
+                  onClick={cancelEndMeeting}
+                >
+                  Cancel
+                </button>
 
-              <button
-                className="px-4 py-2 bg-gray-400 text-white rounded hover:bg-red-150"
-                onClick={confirmEndMeeting}
-              >
-                Confirm
-              </button>
+                <button
+                  className="px-4 py-2 bg-gray-400 text-white rounded hover:bg-red-150"
+                  onClick={confirmEndMeeting}
+                >
+                  Confirm
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
-    </>
+        )}
+      </>
     );
   };
   // Salim --------------------------------------------------------
@@ -599,17 +666,17 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     //   webcams && webcams?.length && setWebcams(webcams);
     // };
     // Salim ------
-  
+
     const [tooltipShow, setTooltipShow] = useState(false);
     const btnRef = useRef();
     const tooltipRef = useRef();
-  
+
     const openTooltip = () => {
       createPopper(btnRef.current, tooltipRef.current, { placement: "top" });
       setTooltipShow(true);
     };
     const closeTooltip = () => setTooltipShow(false);
-  
+
     const { getVideoTrack } = useMediaStream();
     const {
       useVirtualBackground,
@@ -618,59 +685,68 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
       selectedWebcamDevice,
       setSelectedWebcamDevice,
     } = useMeetingAppContext();
-  
-    const getWebcams = async (getDevices) => {
-      const devices = await getDevices();
-      const enriched = devices.map((d) => {
-        const label = d.label.toLowerCase();
-        const facingMode = label.includes("back")
-          ? "environment"
-          : label.includes("front")
-          ? "user"
-          : "user";
-        return { ...d, facingMode };
-      });
-  
-      setWebcams(enriched);
-  
-      if (!selectedWebcamDevice?.id) {
-        const frontCam = enriched.find((d) => d.facingMode === "user") || enriched[0];
-        setSelectedWebcamDevice({
-          id: frontCam.deviceId,
-          label: frontCam.label,
-          facingMode: frontCam.facingMode,
-        });
+
+    useMediaDevice({
+      onDeviceChanged
+    })
+
+
+    function onDeviceChanged() {
+      getAgentCamera()
+
+    }
+
+    const getWebcams = async () => {
+      let cameras = await mMeeting.getWebcams();
+      cameras && cameras?.length && setWebcams(cameras);
+
+    };
+
+    useEffect(() => {
+      if (selectedWebcamDevice.id === null && participantMode === participantModes.AGENT) {
+        getAgentCamera()
+
       }
+    }, [selectedWebcamDevice])
+
+    const getAgentCamera = async () => {
+      let cameras = await mMeeting.getWebcams();
+
+      setSelectedWebcamDevice({
+        id: cameras[0]?.deviceId,
+        label: cameras[0]?.label,
+      });
+
     };
-  
-    const getFacingMode = (deviceId) => {
-      const dev = webcams.find((d) => d.deviceId === deviceId);
-      return dev?.facingMode || "user";
-    };
-  
+
+    console.log("selected", selectedWebcamDevice)
+
+
+
     return (
       <OutlinedButton
         Icon={localWebcamOn ? WebcamOnIcon : WebcamOffIcon}
         onClick={async () => {
           let track;
           if (!localWebcamOn) {
-            const facingMode = selectedWebcamDevice?.facingMode || "user";
+            //const facingMode = selectedWebcamDevice?.facingMode || "user";
             if (allowedVirtualBackground) {
               track = await getVideoTrack({
                 webcamId: selectedWebcamDevice?.id,
                 useVirtualBackground,
-                facingMode,
+                //facingMode,
               });
             } else {
               track = await createCameraVideoTrack({
                 cameraId: selectedWebcamDevice?.id,
                 optimizationMode: "motion",
-                encoderConfig: "h180p_w320p",
-                facingMode,
+                encoderConfig: resolutions.hd,
+                //facingMode,
                 multiStream: false,
               });
             }
           }
+          console.log("track", track?.getVideoTracks())
           mMeeting.toggleWebcam(track);
         }}
         bgColor={localWebcamOn ? "bg-gray-750" : "bg-white"} // Salim
@@ -691,7 +767,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
                     >
                       <button
                         onClick={() => {
-                          getWebcams(mMeeting?.getWebcams);
+                          getWebcams();
                         }}
                       >
                         <ChevronDownIcon
@@ -715,92 +791,89 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
                     <Popover.Panel className="absolute left-1/2 bottom-full z-10 mt-3 w-72 -translate-x-1/2 transform px-4 sm:px-0 pb-4">
                       {/* <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 bg-gray-750 py-1"> */}
                       <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black ring-opacity-5">
-                      <div className={" bg-gray-750 py-1"}>
-                        <div>
-                          <div className="flex items-center p-3 pb-0">
-                            <p className="ml-3 text-sm text-gray-900">
-                              {"WEBCAM"}
-                            </p>
-                          </div>
-                          <div className="flex flex-col">
+                        <div className={" bg-gray-750 py-1"}>
+                          <div>
+                            <div className="flex items-center p-3 pb-0">
+                              <p className="ml-3 text-sm text-gray-900">
+                                {"WEBCAM"}
+                              </p>
+                            </div>
+                            <div className="flex flex-col">
 
 
-                            {webcams.map(({ deviceId, label, facingMode }, index) => (
-                              <div
-                                key={deviceId}
-                                className={`px-3 py-1 my-1 pl-6 text-white text-left ${
-                                  deviceId === selectedWebcamDevice?.id && "bg-gray-150"
-                                }`}
-                              >
-                                <button
-                                  // Salim -----------
-                                  className={`flex flex-1 w-full ${
-                                    deviceId ===
-                                      selectedWebcamDevice.id &&
-                                    "bg-gray-150"
-                                  }`}
-                                  key={`output_webcams_${deviceId}`}
-                                  // Salim -------------
-                                  onClick={async () => {
-                                    setSelectedWebcamDevice({
-                                      id: deviceId,
-                                      label,
-                                      facingMode,
-                                    });
-      
-                                    if (allowedVirtualBackground) {
-                                      const track = await getVideoTrack({
-                                        webcamId: deviceId,
-                                        useVirtualBackground,
-                                        facingMode,
-                                      });
-                                      changeWebcam(track);
-                                    } else {
-                                      const track = await createCameraVideoTrack({
-                                        cameraId: deviceId,
-                                        optimizationMode: "motion",
-                                        encoderConfig: "h180p_w320p",
-                                        facingMode,
-                                        multiStream: false,
-                                      });
-                                      changeWebcam(track);
-                                    }
-      
-                                    close();
-                                  }}
+                              {webcams.map(({ deviceId, label, facingMode }, index) => (
+                                <div
+                                  key={deviceId}
+                                  className={`px-3 py-1 my-1 pl-6 text-white text-left ${deviceId === selectedWebcamDevice?.id && "bg-gray-150"
+                                    }`}
                                 >
-                                  {label
-                                    ? `${label} (${facingMode === "user" ? "Front" : "Back"})`
-                                    : `Webcam ${index + 1}`}
-                                </button>
-                              </div>
-                            ))}
+                                  <button
+                                    // Salim -----------
+                                    className={`flex flex-1 text-left w-full ${deviceId ===
+                                      selectedWebcamDevice?.id &&
+                                      "bg-gray-150"
+                                      }`}
+                                    key={`output_webcams_${deviceId}`}
+                                    // Salim -------------
+                                    onClick={async () => {
+                                      setSelectedWebcamDevice({
+                                        id: deviceId,
+                                        label,
+                                      });
 
-                        </div>
-                        {allowedVirtualBackground && (
-                          <button
-                            className="flex items-center p-3"
-                            onClick={async () => {
-                              const track = await getVideoTrack({
-                                webcamId: selectedWebcamDevice?.id,
-                                useVirtualBackground: !useVirtualBackground,
-                                facingMode: selectedWebcamDevice?.facingMode || "user",
-                              });
-                              setUseVirtualBackground(!useVirtualBackground);
-                              changeWebcam(track);
-                              close();
-                            }}
-                          >
-                            {useVirtualBackground ? (
-                              <CheckCircleIcon className="h-5 w-5 text-green-150" />
-                            ) : (
-                              <div className="w-5 h-5 rounded-full border-[1px] border-gray-500" />
+                                      if (allowedVirtualBackground) {
+                                        const track = await getVideoTrack({
+                                          webcamId: deviceId,
+                                          useVirtualBackground,
+                                          //facingMode,
+                                        });
+                                        changeWebcam(track);
+                                      } else {
+                                        const track = await createCameraVideoTrack({
+                                          cameraId: deviceId,
+                                          optimizationMode: "motion",
+                                          encoderConfig: resolutions.hd,
+                                          //facingMode,
+                                          multiStream: false,
+                                        });
+                                        changeWebcam(track);
+                                      }
+
+                                      close();
+                                    }}
+                                  >
+                                    {label
+                                      ? `${label} (${facingMode === "user" ? "Front" : "Back"})`
+                                      : `Webcam ${index + 1}`}
+                                  </button>
+                                </div>
+                              ))}
+
+                            </div>
+                            {allowedVirtualBackground && (
+                              <button
+                                className="flex items-center p-3"
+                                onClick={async () => {
+                                  const track = await getVideoTrack({
+                                    webcamId: selectedWebcamDevice?.id,
+                                    useVirtualBackground: !useVirtualBackground,
+                                    //facingMode: selectedWebcamDevice?.facingMode || "user",
+                                  });
+                                  setUseVirtualBackground(!useVirtualBackground);
+                                  changeWebcam(track);
+                                  close();
+                                }}
+                              >
+                                {useVirtualBackground ? (
+                                  <CheckCircleIcon className="h-5 w-5 text-green-150" />
+                                ) : (
+                                  <div className="w-5 h-5 rounded-full border-[1px] border-gray-500" />
+                                )}
+                                <p className="ml-3 text-sm text-gray-900">Virtual Background</p>
+                              </button>
                             )}
-                            <p className="ml-3 text-sm text-gray-900">Virtual Background</p>
-                          </button>
-                        )}
-                      </div>
-                      </div>
+                          </div>
+                        </div>
                       </div>
                     </Popover.Panel>
                   </Transition>
@@ -809,9 +882,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
             </Popover>
             <div
               style={{ zIndex: 999 }}
-              className={`${
-                tooltipShow ? "" : "hidden"
-              } overflow-hidden flex flex-col items-center justify-center pb-4`}
+              className={`${tooltipShow ? "" : "hidden"
+                } overflow-hidden flex flex-col items-center justify-center pb-4`}
               ref={tooltipRef}
             >
               <div className="rounded-md p-1.5 bg-black">
@@ -835,7 +907,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     windowsize = 400;
   }
   // console.log(participantModes.CLIENT);
-  
+
   const isNewMobile = useIsMobile(windowsize);
 
 
@@ -874,8 +946,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
               ? false
               : true
             : isNewMobile
-            ? true
-            : false
+              ? true
+              : false
         }
       />
     ) : (
@@ -1164,7 +1236,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     { icon: BottomBarButtonTypes.LANDSCAPE_MODE_BUTTON },
     { icon: BottomBarButtonTypes.SCREEN_SHARE_MODE_BUTTON },
     { icon: BottomBarButtonTypes.END_MEETING },
-];
+  ];
 
   const { width } = useWindowSize();
 
@@ -1226,22 +1298,21 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
                       {otherFeatures.map(({ icon }) => {
                         return (
                           <div
-                            className={`grid items-center justify-center ${
-                              icon === BottomBarButtonTypes.MEETING_ID_COPY
-                                ? "col-span-7 sm:col-span-5 md:col-span-3"
-                                : "col-span-4 sm:col-span-3 md:col-span-2"
-                            }`}
+                            className={`grid items-center justify-center ${icon === BottomBarButtonTypes.MEETING_ID_COPY
+                              ? "col-span-7 sm:col-span-5 md:col-span-3"
+                              : "col-span-4 sm:col-span-3 md:col-span-2"
+                              }`}
                           >
                             {icon === BottomBarButtonTypes.RAISE_HAND &&
-                            (stealthModeClicked ||
-                              participantMode !== participantModes.AGENT) ? (
+                              (stealthModeClicked ||
+                                participantMode !== participantModes.AGENT) ? (
                               <RaiseHandBTN
                               //  isMobile={isMobile} isTab={isTab} 
-                               />
+                              />
                             ) : icon === BottomBarButtonTypes.SCREEN_SHARE &&
                               (stealthModeClicked ||
                                 participantMode !==
-                                  participantModes.STEALTH) ? (
+                                participantModes.STEALTH) ? (
                               <ScreenShareBTN
                               // isMobile={isMobile}
                               // isTab={isTab}
@@ -1249,39 +1320,39 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
                             ) : icon === BottomBarButtonTypes.CHAT &&
                               (stealthModeClicked ||
                                 participantMode !==
-                                  participantModes.STEALTH) ? (
+                                participantModes.STEALTH) ? (
                               <ChatBTN
                               //  isMobile={isMobile} isTab={isTab} 
-                               />
+                              />
                             ) : icon === BottomBarButtonTypes.PARTICIPANTS ? (
                               <ParticipantsBTN
-                                // isMobile={isMobile}
-                                // isTab={isTab}
+                              // isMobile={isMobile}
+                              // isTab={isTab}
                               />
                             ) : icon === BottomBarButtonTypes.RECORDING &&
                               (stealthModeClicked ||
                                 participantMode ===
-                                  participantModes.STEALTH) ? (
+                                participantModes.STEALTH) ? (
                               <RecordingBTN
                               //  isMobile={isMobile} isTab={isTab} 
-                               />
+                              />
                             ) : // icon ===
-                            //   BottomBarButtonTypes.MEETING_ID_COPY ? (
-                            //   <MeetingIdCopyBTN
-                            //     isMobile={isMobile}
-                            //     isTab={isTab}
-                            //   />
-                            // ) :
-                            // icon ===
-                            //     BottomBarButtonTypes.SCREEN_SHARE_MODE_BUTTON &&
-                            //   participantMode === participantModes.AGENT ? (
-                            //   <ScreenShareModeBTN />
-                            // ) :
-                            icon === BottomBarButtonTypes.END_MEETING &&
-                              participantMode === participantModes.AGENT ? (
-                              // <EndBTN/>
-                              <EndMeetingButton/>
-                            ) : null
+                              //   BottomBarButtonTypes.MEETING_ID_COPY ? (
+                              //   <MeetingIdCopyBTN
+                              //     isMobile={isMobile}
+                              //     isTab={isTab}
+                              //   />
+                              // ) :
+                              // icon ===
+                              //     BottomBarButtonTypes.SCREEN_SHARE_MODE_BUTTON &&
+                              //   participantMode === participantModes.AGENT ? (
+                              //   <ScreenShareModeBTN />
+                              // ) :
+                              icon === BottomBarButtonTypes.END_MEETING &&
+                                participantMode === participantModes.AGENT ? (
+                                // <EndBTN/>
+                                <EndMeetingButton />
+                              ) : null
                             }
                           </div>
                         );
@@ -1307,62 +1378,62 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
 
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
-          <>
-            {participantMode === participantModes.CLIENT && (clientRaiseHandBtn) && (
-              <RaiseHandBTN
-              //  isMobile={isMobile} isTab={isTab} 
-               />
-            )}
+            <>
+              {participantMode === participantModes.CLIENT && (clientRaiseHandBtn) && (
+                <RaiseHandBTN
+                //  isMobile={isMobile} isTab={isTab} 
+                />
+              )}
 
-            {/* Salim --- */}
-            <PipBTN setIsPipLayoutActive={setIsPipLayoutActive}/>
+              {/* Salim --- */}
+              <PipBTN setIsPipLayoutActive={setIsPipLayoutActive} />
 
-            <MicBTN />
-            <WebCamBTN />
-            {/* <ScreenShareBTN
+              <MicBTN />
+              <WebCamBTN />
+              {/* <ScreenShareBTN
             //  isMobile={isMobile} isTab={isTab} 
              /> */}
-            {participantMode === participantModes.CLIENT && (clientScreenShareBtn) && (
-              <ScreenShareBTN
-              //  isMobile={isMobile} isTab={isTab} 
-              />
-            )}
-            {participantMode === participantModes.AGENT && (
-              <ScreenShareBTN
-              //  isMobile={isMobile} isTab={isTab} 
-              />
-            )}
-             
-        {(stealthModeClicked ||
-          participantMode !== participantModes.STEALTH) && (
-          <ChatBTN 
-          // isMobile={isMobile} isTab={isTab} 
-          />
-        )}
-        {/* <ParticipantsBTN 
+              {participantMode === participantModes.CLIENT && (clientScreenShareBtn) && (
+                <ScreenShareBTN
+                //  isMobile={isMobile} isTab={isTab} 
+                />
+              )}
+              {participantMode === participantModes.AGENT && (
+                <ScreenShareBTN
+                //  isMobile={isMobile} isTab={isTab} 
+                />
+              )}
+
+              {(stealthModeClicked ||
+                participantMode !== participantModes.STEALTH) && (
+                  <ChatBTN
+                  // isMobile={isMobile} isTab={isTab} 
+                  />
+                )}
+              {/* <ParticipantsBTN 
         // isMobile={isMobile} isTab={isTab} 
         /> */}
-        {participantMode === participantModes.CLIENT && (clientParticipantsBtn) && (
-              <ParticipantsBTN 
-              // isMobile={isMobile} isTab={isTab} 
-              />
-          )}
-          {participantMode === participantModes.AGENT && (
-              <ParticipantsBTN 
-              // isMobile={isMobile} isTab={isTab} 
-              />
-          )}
-     
+              {participantMode === participantModes.CLIENT && (clientParticipantsBtn) && (
+                <ParticipantsBTN
+                // isMobile={isMobile} isTab={isTab} 
+                />
+              )}
+              {participantMode === participantModes.AGENT && (
+                <ParticipantsBTN
+                // isMobile={isMobile} isTab={isTab} 
+                />
+              )}
 
-            {participantMode === participantModes.AGENT && (
-              <>
-                {/* <ScreenShareModeBTN /> */}
-                {/* <EndBTN /> */}
-                <EndMeetingButton />
-              </>
-            )}
-          </>
-        )}
+
+              {participantMode === participantModes.AGENT && (
+                <>
+                  {/* <ScreenShareModeBTN /> */}
+                  {/* <EndBTN /> */}
+                  <EndMeetingButton />
+                </>
+              )}
+            </>
+          )}
         {participantMode !== participantModes.AGENT && <LeaveBTN />}
       </div>
 

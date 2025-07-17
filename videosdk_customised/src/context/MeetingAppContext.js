@@ -1,15 +1,21 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useRef,
+} from "react";
 import { VirtualBackgroundProcessor } from "@videosdk.live/videosdk-media-processor-web";
 import { participantModes } from "../utils/common";
 import getConfig from "../config";
 
+// Context creation
 export const MeetingAppContext = createContext();
 export const useMeetingAppContext = () => useContext(MeetingAppContext);
 
 export const MeetingAppProvider = ({
   children,
   selectedMic,
-  selectedWebcam,
   initialMicOn,
   initialWebcamOn,
   topbarEnabled,
@@ -17,29 +23,36 @@ export const MeetingAppProvider = ({
   clegId,
   BgUrl,
 }) => {
-  const [participantId, setparticipantId] = useState(clegId);
+  // 🔊 Device & Permissions
+  const [selectedMicDevice, setSelectedMicDevice] = useState({ id: null, label: null });
+  const [selectedWebcamDevice, setSelectedWebcamDevice] = useState({ id: null, label: null });
+  const [selectedSpeaker, setSelectedSpeaker] = useState({ id: null, label: null });
+
+  const [isCameraPermissionAllowed, setIsCameraPermissionAllowed] = useState(null);
+  const [isMicrophonePermissionAllowed, setIsMicrophonePermissionAllowed] = useState(null);
+
+  // 🧭 UI / Layout
   const [sideBarMode, setSideBarMode] = useState(null);
-
-  const [selectedWebcamDevice, setSelectedWebcamDevice] = useState({
-    ...selectedWebcam,
-    facingMode: "front", // ✅ Default to front cam
-  });
-
-  const [selectedMicDevice, setSelectedMicDevice] = useState(selectedMic);
-  const [raisedHandsParticipants, setRaisedHandsParticipants] = useState([]);
-  const [useVirtualBackground, setUseVirtualBackground] = useState(
-    participantMode !== participantModes.CLIENT
-  );
-  const [participantLeftReason, setParticipantLeftReason] = useState(null);
-  const [stealthModeClicked, setStealthModeClicked] = useState(false);
-  const [whisperModeParticipantId, setWhisperModeParticipantId] = useState(null);
-  const [stealthParticipantArr, setStealthParticipantArr] = useState([]);
-  const [meetingMode, setMeetingMode] = useState(null);
+  const [pipMode, setPipMode] = useState(false);
   const [isLandscape, setIsLandscape] = useState(null);
 
-  const videoProcessor = new VirtualBackgroundProcessor();
-  const isAgent = !!participantMode && participantMode !== participantModes.CLIENT;
+  // 👤 Participant Info
+  const [participantId, setParticipantId] = useState(clegId);
+  const [meetingMode, setMeetingMode] = useState(null);
+  const [participantLeftReason, setParticipantLeftReason] = useState(null);
+  const [raisedHandsParticipants, setRaisedHandsParticipants] = useState([]);
+  const [stealthModeClicked, setStealthModeClicked] = useState(false);
+  const [stealthParticipantArr, setStealthParticipantArr] = useState([]);
+  const [whisperModeParticipantId, setWhisperModeParticipantId] = useState(null);
 
+  const selectedWebcamRef = useRef(null)
+
+  // 🎥 Virtual Background / Agent Mode
+  const isAgent = participantMode && participantMode !== participantModes.CLIENT;
+  const [useVirtualBackground, setUseVirtualBackground] = useState(isAgent);
+  const videoProcessor = new VirtualBackgroundProcessor();
+
+  // 🎨 Config / Branding
   const [vbgUrl, setVbgUrl] = useState(null);
   const [saveImgUrl, setSaveImgUrl] = useState(null);
   const [promoText, setPromoText] = useState("");
@@ -47,72 +60,97 @@ export const MeetingAppProvider = ({
   const [clientRaiseHandBtn, setClientRaiseHandBtn] = useState("");
   const [clientScreenShareBtn, setClientScreenShareBtn] = useState("");
   const [clientParticipantsBtn, setClientParticipantsBtn] = useState("");
-  const [skipJoinScreen, setskipJoinScreen] = useState("");
-  const [testUrl, settestUrl] = useState("");
+  const [skipJoinScreen, setSkipJoinScreen] = useState("");
+  const [testUrl, setTestUrl] = useState("");
 
   useEffect(() => {
-    setVbgUrl(getConfig().vbgUrl);
-    // setSaveImgUrl(getConfig().saveImgUrl);
-    setSaveImgUrl(getConfig().captureImgSubmitApi);
-    setPromoUrl(getConfig().promoUrl);
-    setPromoText(getConfig().promoText);
-    setClientRaiseHandBtn(getConfig().clientRaiseHandBtn);
-    setClientScreenShareBtn(getConfig().clientScreenShareBtn);
-    setClientParticipantsBtn(getConfig().clientParticipantsBtn);
-    setskipJoinScreen(getConfig().skipJoinScreen);
+    const config = getConfig();
+    setVbgUrl(config.vbgUrl);
+    setSaveImgUrl(config.captureImgSubmitApi);
+    setPromoUrl(config.promoUrl);
+    setPromoText(config.promoText);
+    setClientRaiseHandBtn(config.clientRaiseHandBtn);
+    setClientScreenShareBtn(config.clientScreenShareBtn);
+    setClientParticipantsBtn(config.clientParticipantsBtn);
+    setSkipJoinScreen(config.skipJoinScreen);
+    setTestUrl(config.testUrl);
   }, []);
+
+  useEffect(() => {
+    selectedWebcamRef.current = selectedWebcamDevice
+  },[selectedWebcamDevice])
 
   return (
     <MeetingAppContext.Provider
       value={{
+        // 🎤 Devices & Permissions
+        selectedMicDevice,
+        setSelectedMicDevice,
+        selectedWebcamDevice,
+        setSelectedWebcamDevice,
+        selectedSpeaker,
+        setSelectedSpeaker,
+        isCameraPermissionAllowed,
+        setIsCameraPermissionAllowed,
+        isMicrophonePermissionAllowed,
+        setIsMicrophonePermissionAllowed,
+        selectedWebcamRef,
+
+        // 🧭 UI & Layout
+        sideBarMode,
+        setSideBarMode,
+        pipMode,
+        setPipMode,
+        isLandscape,
+        setIsLandscape,
+
+        // 👤 Participant State
+        participantId,
+        setParticipantId,
+        meetingMode,
+        setMeetingMode,
+        participantLeftReason,
+        setParticipantLeftReason,
+        raisedHandsParticipants,
+        setRaisedHandsParticipants,
+        stealthModeClicked,
+        setStealthModeClicked,
+        stealthParticipantArr,
+        setStealthParticipantArr,
+        whisperModeParticipantId,
+        setWhisperModeParticipantId,
+
+        // 🧠 Video/Agent Features
+        useVirtualBackground,
+        setUseVirtualBackground,
+        videoProcessor,
+
+        // 🎨 Config / UI Flags
+        vbgUrl,
+        setVbgUrl,
+        saveImgUrl,
+        promoText,
+        setPromoText,
+        promoUrl,
+        setPromoUrl,
+        clientRaiseHandBtn,
+        clientScreenShareBtn,
+        clientParticipantsBtn,
+        skipJoinScreen,
+        testUrl,
+
+        // ⚙️ Initial Join Settings
         initialMicOn,
         initialWebcamOn,
         participantMode,
+        BgUrl,
+        topbarEnabled,
 
+        // 🎛️ Capability Flags
         allowedVirtualBackground: isAgent,
         maintainVideoAspectRatio: isAgent,
         maintainLandscapeVideoAspectRatio: true,
         canRemoveOtherParticipant: isAgent,
-
-        // states
-        sideBarMode,
-        selectedWebcamDevice,
-        selectedMicDevice,
-        raisedHandsParticipants,
-        useVirtualBackground,
-        isLandscape,
-        participantLeftReason,
-        meetingMode,
-        stealthParticipantArr,
-        stealthModeClicked,
-        whisperModeParticipantId,
-        vbgUrl,
-        promoText,
-        promoUrl,
-        participantId,
-        BgUrl,
-        saveImgUrl,
-        clientRaiseHandBtn,
-        clientScreenShareBtn,
-        clientParticipantsBtn,        
-
-        // setters
-        setSideBarMode,
-        setSelectedMicDevice,
-        setSelectedWebcamDevice,
-        setRaisedHandsParticipants,
-        setUseVirtualBackground,
-        setIsLandscape,
-        setParticipantLeftReason,
-        setMeetingMode,
-        setStealthParticipantArr,
-        setStealthModeClicked,
-        setWhisperModeParticipantId,
-        setVbgUrl,
-        setPromoUrl,
-        setPromoText,
-
-        videoProcessor,
       }}
     >
       {children}

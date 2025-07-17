@@ -3,9 +3,11 @@ import { CheckIcon, ClipboardIcon } from "@heroicons/react/24/outline"; // Salim
 import React, { useState, useEffect, Fragment, useRef } from "react";
 import { toast } from "react-toastify";
 import { useMeetingAppContext } from "../context/MeetingAppContext"; //Salim
-import { meetingModes,
+import {
+  meetingModes,
   participantModes,
-  sideBarModes, } from "../utils/common";
+  sideBarModes,
+} from "../utils/common";
 import { Dialog, Popover, Transition } from "@headlessui/react"; // Salim
 import { useMeeting } from "@videosdk.live/react-sdk"; // Salim
 import { ChevronDownIcon } from "@heroicons/react/24/outline"; // Salim
@@ -129,22 +131,31 @@ export function MeetingDetailsScreen({
   audioTrack,
   changeMic,
   mics,
-  outputmics,
+  speakers,
   webcams,
-  setSelectedWebcam,
   changeWebcam,
   popupVideoPlayerRef,
   isMobile,
   setting,
   setSetting,
 }) {
+
+  const {
+    isCameraPermissionAllowed,
+    isMicrophonePermissionAllowed,
+    selectedWebcamDevice,
+    selectedMicDevice,
+    selectedSpeaker,
+    setSelectedMicDevice,
+    setSelectedWebcamDevice,
+    setSelectedSpeaker,
+  } = useMeetingAppContext();
+
   const [selectedMicLabel, setSelectedMicLabel] = useState(null);
   const [selectedWebcamLabel, setSelectedWebcamLabel] = useState(null);
   const [selectedSpeakerLabel, setSelectedSpeakerLabel] = useState(null);
-  const boxRef = useRef(); 
-  const [selectedMic, setSelectedMic] = useState({ id: null });
-  const [selectedSpeaker, setSelectedSpeaker] = useState({ id: null });
- 
+  const boxRef = useRef();
+
   // const [meetingId, setMeetingId] = useState(""); // commented by salim
   const [meetingIdError, setMeetingIdError] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
@@ -153,52 +164,42 @@ export function MeetingDetailsScreen({
 
   // ***** added by Salim ******************************//
 
-// ********** Devices Start ***************************//
-const { requestPermission } = useMediaDevice();
-// const { checkPermissions } = useMediaDevice();
-const requestAudioVideoPermission = async () => {
-  try {
-    //These methods return a Promise that resolve to a Map<string, boolean> object.
-    const requestAudioPermission = await requestPermission("audio"); //For Requesting Audio Permission
-    const requestVideoPermission = await requestPermission("video"); //For Requesting Video Permission
-    const requestAudioVideoPermission = await requestPermission("audio_video"); //For Requesting Audio and Video Permissions
-  } catch (ex) {
-    console.log("Error in requestPermission ", ex);
-  }
-};
-// const checkMediaPermission = async () => {
-//   //These methods return a Promise that resolve to a Map<string, boolean> object.
-//   const checkAudioPermission = await checkPermissions("audio"); //For getting audio permission
-//   const checkVideoPermission = await checkPermissions("video"); //For getting video permission
-//   const checkAudioVideoPermission = await checkPermissions("audio_video"); //For getting both audio and video permissions
-//   // Output: Map object for both audio and video permission:
-//   /*
-//         Map(2)
-//         0 : {"audio" => true}
-//             key: "audio"
-//             value: true
-//         1 : {"video" => true}
-//             key: "video"
-//             value: true
-//     */
-// };
+  // ********** Devices Start ***************************//
+  const { requestPermission } = useMediaDevice();
+  // const { checkPermissions } = useMediaDevice();
+  // const checkMediaPermission = async () => {
+  //   //These methods return a Promise that resolve to a Map<string, boolean> object.
+  //   const checkAudioPermission = await checkPermissions("audio"); //For getting audio permission
+  //   const checkVideoPermission = await checkPermissions("video"); //For getting video permission
+  //   const checkAudioVideoPermission = await checkPermissions("audio_video"); //For getting both audio and video permissions
+  //   // Output: Map object for both audio and video permission:
+  //   /*
+  //         Map(2)
+  //         0 : {"audio" => true}
+  //             key: "audio"
+  //             value: true
+  //         1 : {"video" => true}
+  //             key: "video"
+  //             value: true
+  //     */
+  // };
 
-// const {    
-//   } = useMediaDevice({ onDeviceChanged });
+  // const {    
+  //   } = useMediaDevice({ onDeviceChanged });
 
-//Fetch camera, mic and speaker devices again using this function.
-// function onDeviceChanged(devices) {
-//     const mics = devices;
-//     // console.log("Device Changed", devices)
-// }
-// *********** Devices Ends ******************************//
-  
+  //Fetch camera, mic and speaker devices again using this function.
+  // function onDeviceChanged(devices) {
+  //     const mics = devices;
+  //     // console.log("Device Changed", devices)
+  // }
+  // *********** Devices Ends ******************************//
+
   let url = new URL(window.location.href);
   let searchParams = new URLSearchParams(url.search);
   const participantMode = searchParams.get("mode");
   useEffect(() => {
     // checkPermissions();
-    requestAudioVideoPermission();
+    //requestAudioVideoPermission();
     // console.log('Using Context',isLandscape);
     // Creating meeting automatically without clicking on 'create meeting' button
     // async function fD() {
@@ -206,17 +207,17 @@ const requestAudioVideoPermission = async () => {
     //   setMeetingId(meetingId);      
     // }
     // fD();    
-    if(participantMode === participantModes.AGENT) { 
+    if (participantMode === participantModes.AGENT) {
       setIscreateMeetingClicked(true);
-      setIsJoinMeetingClicked(true);      
+      setIsJoinMeetingClicked(true);
     }
-  }, []);  
+  }, []);
   // ***************************************** //
-  
+
   return (
     <>
-    <div className={`flex flex-1 flex-col w-full md:p-[0px] sm:p-1 p-1.5`}>
-      {/* ** commented by Salim ***************
+      <div className={`flex flex-1 flex-col w-full md:p-[0px] sm:p-1 p-1.5`}>
+        {/* ** commented by Salim ***************
        {iscreateMeetingClicked ? (
         <div className="border border-solid border-gray-400 rounded-xl px-4 py-3  flex items-center justify-center">
           <p className="text-white text-base">
@@ -255,23 +256,23 @@ const requestAudioVideoPermission = async () => {
         </>
       ) : null} */}
 
-      {(iscreateMeetingClicked || isJoinMeetingClicked) && (
-        <>
-          <input
-            value={participantName}
-            onChange={(e) => setParticipantName(e.target.value)}
-            placeholder="Enter your name"
-            className="px-2 py-1 2xl:py-2 xl:py-2 lg:py-2 md:py-2 sm:py-2 sm:mt-0 md:mt-0 lg:mt-0 xl:mt-0 mt-0  rounded-xl text-black text-base w-full text-center border border-iprured-100"
-          />
+        {(iscreateMeetingClicked || isJoinMeetingClicked) && (
+          <>
+            <input
+              value={participantName}
+              onChange={(e) => setParticipantName(e.target.value)}
+              placeholder="Enter your name"
+              className="px-2 py-1 2xl:py-2 xl:py-2 lg:py-2 md:py-2 sm:py-2 sm:mt-0 md:mt-0 lg:mt-0 xl:mt-0 mt-0  rounded-xl text-black text-base w-full text-center border border-iprured-100"
+            />
 
-          {/* <p className="text-xs text-white mt-1 text-center">
+            {/* <p className="text-xs text-white mt-1 text-center">
             Your name will help everyone identify you in the meeting.
           </p> */}
-        </>
-      )}
-      
+          </>
+        )}
 
-      {/* {!iscreateMeetingClicked && !isJoinMeetingClicked && (
+
+        {/* {!iscreateMeetingClicked && !isJoinMeetingClicked && (
         <div className="w-full md:mt-0 mt-4 flex flex-col justify-center h-full">
           { **** commented by Salim  <button
             className="w-full bg-purple-350 text-white px-2 py-3 rounded-xl"
@@ -294,32 +295,37 @@ const requestAudioVideoPermission = async () => {
         </div>
       )} */}
 
-      {/* <div className="col-span-12 mt-1 2xl:h-20 xl:h-14 lg:h-14 md:h-14 sm:h-14 h-12"></div> */}
-      <div className="col-span-12 h-[2rem] sm:h-[3.5rem] md:h-[29%] lg:h-[27.5%] xl:h-[27%] 2xl:h-[28%] min-h-[15%]"></div>
+        {/* <div className="col-span-12 mt-1 2xl:h-20 xl:h-14 lg:h-14 md:h-14 sm:h-14 h-12"></div> */}
+        <div className="col-span-12 h-[2rem] sm:h-[3.5rem] md:h-[29%] lg:h-[27.5%] xl:h-[27%] 2xl:h-[28%] min-h-[15%]"></div>
         {/* Camera Check */}
         <div className="w-full">
           <div className="grid container grid-flow-col">
             <div className="grid grid-cols-12">
               <div className="col-span-12">
-                <div className="flex flex-col mt-0">                
+                <div className="flex flex-col mt-0">
 
                   <div className="w-full mt:0 text-left">
                     <Popover className="relative">
                       {({ close }) => (
                         <>
-                          <Popover.Button className="flex  w-full ">
-                            <button className="flex items-center justify-between text-black w-full rounded-xl py-1 px-2 bg-white border border-iprured-100">
-                              {selectedWebcamLabel
-                                ? selectedWebcamLabel
-                                : "Select your camera"}
+                          <Popover.Button className="flex w-full" disabled={!isCameraPermissionAllowed}>
+                            <button
+                              className={`flex items-center justify-between text-black w-full rounded-xl py-1 px-2 border ${isCameraPermissionAllowed
+                                ? "bg-white border-iprured-100 cursor-pointer"
+                                : "bg-gray-200 border-gray-300 cursor-not-allowed opacity-60"
+                                }`}
+                              disabled={!isCameraPermissionAllowed}
+                            >
+                              {isCameraPermissionAllowed
+                                ? selectedWebcamDevice?.label ? selectedWebcamDevice?.label : "Select your camera"
+                                : "Permission Not Allowed"}
                               <ChevronDownIcon
                                 className="h-4 w-4"
-                                style={{
-                                  color: "#aa2329",
-                                }}
+                                style={{ color: "#aa2329" }}
                               />
                             </button>
                           </Popover.Button>
+
                           <Transition
                             as={Fragment}
                             enter="transition ease-out duration-200"
@@ -340,7 +346,7 @@ const requestAudioVideoPermission = async () => {
                                         (item, index) => {
                                           return (
                                             item?.kind ===
-                                              "videoinput" && (
+                                            "videoinput" && (
                                               <div
                                                 className={`px-3 py-1 my-1 pl-6 text-black text-left`}
                                               >
@@ -352,12 +358,10 @@ const requestAudioVideoPermission = async () => {
                                                   }
                                                   onClick={() => {
                                                     setSetting('video');
-                                                    setSelectedWebcamLabel(
-                                                      item?.label
-                                                    );
-                                                    setSelectedWebcam(
+                                                    setSelectedWebcamDevice(
                                                       (s) => ({
                                                         ...s,
+                                                        label: item?.label,
                                                         id: item?.deviceId,
                                                       })
                                                     );
@@ -368,11 +372,10 @@ const requestAudioVideoPermission = async () => {
                                                   }}
                                                 >
                                                   {item?.label ===
-                                                  ""
-                                                    ? `Webcam ${
-                                                        index +
-                                                        1
-                                                      }`
+                                                    ""
+                                                    ? `Webcam ${index +
+                                                    1
+                                                    }`
                                                     : item?.label}
                                                 </button>
                                               </div>
@@ -380,7 +383,7 @@ const requestAudioVideoPermission = async () => {
                                           );
                                         }
                                       )}
-                                      
+
                                     </div>
                                   </div>
                                 </div>
@@ -401,22 +404,29 @@ const requestAudioVideoPermission = async () => {
           <div className="grid container grid-flow-col ">
             <div className="grid grid-cols-12">
               <div class="col-span-12 ">
-                <div className="flex flex-col mt-1 md:mt-4 lg:mt-4 xl:mt-4 2xl:mt-4">               
+                <div className="flex flex-col mt-1 md:mt-4 lg:mt-4 xl:mt-4 2xl:mt-4">
 
                   <div className="w-full mt-0 text-left">
                     <Popover className="relative">
                       {({ close }) => (
                         <>
-                          <Popover.Button className="flex  w-full">
-                            <button className="flex text-left justify-between text-black w-full border border-iprured-100 rounded-xl py-1 px-2 rounded bg-white">
-                              {selectedMicLabel
-                                ? selectedMicLabel
-                                : "Select your mic"}
+                          <Popover.Button
+                            className="flex w-full"
+                            disabled={!isMicrophonePermissionAllowed}
+                          >
+                            <button
+                              className={`flex text-left justify-between text-black w-full border rounded-xl py-1 px-2 ${isMicrophonePermissionAllowed
+                                ? "bg-white border-iprured-100 cursor-pointer"
+                                : "bg-gray-200 border-gray-300 cursor-not-allowed opacity-60"
+                                }`}
+                              disabled={!isMicrophonePermissionAllowed}
+                            >
+                              {isMicrophonePermissionAllowed
+                                ? selectedMicDevice?.label ? selectedMicDevice?.label : "Select your mic"
+                                : "Permission Not Allowed"}
                               <ChevronDownIcon
                                 className="h-4 w-4"
-                                style={{
-                                  color: "#aa2329",
-                                }}
+                                style={{ color: "#aa2329" }}
                               />
                             </button>
                           </Popover.Button>
@@ -449,11 +459,10 @@ const requestAudioVideoPermission = async () => {
                                                   }
                                                   onClick={() => {
                                                     setSetting('audio'); // Salim
-                                                    setSelectedMicLabel(
-                                                      item?.label
-                                                    );
-                                                    setSelectedMic((s) => ({
+                                                    setSelectedMicDevice(
+                                                      (s) => ({
                                                         ...s,
+                                                        label: item?.label,
                                                         id: item?.deviceId,
                                                       })
                                                     );
@@ -463,10 +472,9 @@ const requestAudioVideoPermission = async () => {
                                                     close();
                                                   }}
                                                 >
-                                                  {item?.label? item?.label : `Mic ${
-                                                        index +
-                                                        1
-                                                  }`}
+                                                  {item?.label ? item?.label : `Mic ${index +
+                                                    1
+                                                    }`}
                                                 </button>
                                               </div>
                                             )
@@ -493,22 +501,29 @@ const requestAudioVideoPermission = async () => {
           <div className="grid container grid-flow-col ">
             <div className="grid grid-cols-12">
               <div class="col-span-12 ">
-                <div className="flex flex-col mt-1 md:mt-4 lg:mt-4 xl:mt-4 2xl:mt-4 ">               
+                <div className="flex flex-col mt-1 md:mt-4 lg:mt-4 xl:mt-4 2xl:mt-4 ">
 
                   <div className="w-full mt-0 text-left">
                     <Popover className="relative">
                       {({ close }) => (
                         <>
-                          <Popover.Button className="flex  w-full">
-                            <button className="flex text-left justify-between text-black w-full border border-iprured-100 rounded-xl py-1 px-2 bg-white">
-                              {selectedSpeakerLabel
-                                ? selectedSpeakerLabel
-                                : "Select your speaker"}
+                          <Popover.Button
+                            className="flex w-full"
+                            disabled={!isMicrophonePermissionAllowed}
+                          >
+                            <button
+                              className={`flex text-left justify-between text-black w-full border rounded-xl py-1 px-2 ${isMicrophonePermissionAllowed
+                                ? "bg-white border-iprured-100 cursor-pointer"
+                                : "bg-gray-200 border-gray-300 cursor-not-allowed opacity-60"
+                                }`}
+                              disabled={!isMicrophonePermissionAllowed}
+                            >
+                              {isMicrophonePermissionAllowed
+                                ? selectedSpeaker?.label ? selectedSpeaker?.label : "Select your speaker"
+                                : "Permission Not Allowed"}
                               <ChevronDownIcon
                                 className="h-4 w-4"
-                                style={{
-                                  color: "#aa2329",
-                                }}
+                                style={{ color: "#aa2329" }}
                               />
                             </button>
                           </Popover.Button>
@@ -528,25 +543,23 @@ const requestAudioVideoPermission = async () => {
                                 >
                                   <div>
                                     <div className="flex flex-col">
-                                      {outputmics.map(
+                                      {speakers.map(
                                         (item, index) => {
                                           return (
                                             item?.kind === "audiooutput" && (
                                               <div className={`px-3 py-1 my-1 pl-6 text-black text-left`} >
                                                 <button
                                                   className={`flex flex-1 w-full text-left`}
-                                                  key={`outputmics_${index}`}
+                                                  key={`speakers_${index}`}
                                                   value={
                                                     item?.deviceId
                                                   }
                                                   onClick={() => {
                                                     // setSetting('audio'); // Salim
-                                                    setSelectedSpeakerLabel(
-                                                      item?.label
-                                                    );
                                                     setSelectedSpeaker(
                                                       (s) => ({
                                                         ...s,
+                                                        label: item?.label,
                                                         id: item?.deviceId,
                                                       })
                                                     );
@@ -556,7 +569,7 @@ const requestAudioVideoPermission = async () => {
                                                     close();
                                                   }}
                                                 >
-                                                  {item?.label? item?.label : `OutputMics ${index + 1}`}
+                                                  {item?.label ? item?.label : `Speakers ${index + 1}`}
                                                 </button>
                                               </div>
                                             )
@@ -578,11 +591,11 @@ const requestAudioVideoPermission = async () => {
             </div>
           </div>
         </div>
-        {/* Audio And Video Monitors */} 
+        {/* Audio And Video Monitors */}
         {/* <div className="col-span-12 mt-1 2xl:h-20 xl:h-14 lg:h-14 md:h-14 sm:h-14 h-12  lg:pl-[40%] sm:pl-[33%] pl-[30%]"> */}
         <div className="col-span-12 h-[2rem] sm:h-[3.5rem] md:h-[29%] lg:h-[27.5%] xl:h-[27%] 2xl:h-[28%]  lg:pl-[40%] sm:pl-[33%] pl-[30%] min-h-[15%]">
-          { setting === "audio" ? (
-              <AudioAnalyser audioTrack={audioTrack} />
+          {setting === "audio" ? (
+            <AudioAnalyser audioTrack={audioTrack} />
           ) : setting === "video" ? (
             <></>
             // <video
@@ -599,23 +612,36 @@ const requestAudioVideoPermission = async () => {
             //   }
             // /> 
           ) : null}
-        </div> 
+        </div>
         {/* Joining Button */}
         <button
-            disabled={!participantName || participantName.length < 3}
-            className={`w-full ${
-              !participantName || participantName.length < 3 ? "bg-gray-650" : "bg-iprured-100"
+          disabled={!participantName || participantName.length < 3}
+          className={`w-full ${!participantName || participantName.length < 3 ? "bg-gray-650" : "bg-iprured-100"
             }  text-white px-2 py-1 2xl:py-2 xl:py-2 lg:py-2 md:py-2 sm:py-2 rounded-xl mt-0`}
-            onClick={(e) => {
-              if (iscreateMeetingClicked) { 
-                if (videoTrack) {
-                  videoTrack.stop();
-                  setVideoTrack(null);
-                }                
-                onClickStartMeeting();
-                
-                // toast(`Join C screen button clicked`, {
-                //   position: "bottom-left",
+          onClick={(e) => {
+            if (iscreateMeetingClicked) {
+              if (videoTrack) {
+                videoTrack.stop();
+                setVideoTrack(null);
+              }
+              onClickStartMeeting();
+
+              // toast(`Join C screen button clicked`, {
+              //   position: "bottom-left",
+              //   autoClose: 4000,
+              //   hideProgressBar: true,
+              //   closeButton: false,
+              //   pauseOnHover: true,
+              //   draggable: true,
+              //   progress: undefined,
+              //   theme: "light",
+              // });
+              window.parent.postMessage({ type: "notify", info: "Start a meeting button clicked" }, '*');
+            } else {
+              if (meetingId.match("\\w{4}\\-\\w{4}\\-\\w{4}")) {
+                onClickJoin(meetingId);
+                // toast(`Join screen button clicked`, {
+                //   position: "top-left",
                 //   autoClose: 4000,
                 //   hideProgressBar: true,
                 //   closeButton: false,
@@ -624,26 +650,12 @@ const requestAudioVideoPermission = async () => {
                 //   progress: undefined,
                 //   theme: "light",
                 // });
-                window.parent.postMessage({type:"notify", info:"Start a meeting button clicked"}, '*');
-              } else {  
-                if (meetingId.match("\\w{4}\\-\\w{4}\\-\\w{4}")) { 
-                  onClickJoin(meetingId);
-                  // toast(`Join screen button clicked`, {
-                  //   position: "top-left",
-                  //   autoClose: 4000,
-                  //   hideProgressBar: true,
-                  //   closeButton: false,
-                  //   pauseOnHover: true,
-                  //   draggable: true,
-                  //   progress: undefined,
-                  //   theme: "light",
-                  // });
-                  //window.parent.postMessage({type:"notify", info:"Meeting Joined Successfully !"}, '*');
-                } else setMeetingIdError(true);                                  
-              }
-            }}
-          >
-            {iscreateMeetingClicked ? "Start a meeting" : "Join a meeting"}
+                //window.parent.postMessage({type:"notify", info:"Meeting Joined Successfully !"}, '*');
+              } else setMeetingIdError(true);
+            }
+          }}
+        >
+          {iscreateMeetingClicked ? "Start a meeting" : "Join a meeting"}
         </button>
 
 
@@ -691,7 +703,7 @@ const requestAudioVideoPermission = async () => {
           >
             {iscreateMeetingClicked ? "Start a meeting" : "Join a meeting"}
           </button>        */}
-      </div>    
-    </>    
+      </div >
+    </>
   );
 }

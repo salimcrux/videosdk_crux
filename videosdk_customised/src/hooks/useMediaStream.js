@@ -1,5 +1,6 @@
-import { createCameraVideoTrack } from "@videosdk.live/react-sdk";
+import { createCameraVideoTrack,createMicrophoneAudioTrack } from "@videosdk.live/react-sdk";
 import { useMeetingAppContext } from "../context/MeetingAppContext";
+import { resolutions } from "../utils/common";
 // import { useEffect } from "react";
 // import getConfig from "../config";
 
@@ -35,12 +36,14 @@ const useMediaStream = () => {
   // console.log("BgUrlNew: "+getConfig().apiBaseUrl);
   // console.log("vbgUrl: "+vbgUrl);
 
-  const getVideoTrack = async ({ webcamId, useVirtualBackground }) => {
+  const getVideoTrack = async ({ webcamId, useVirtualBackground, encoderConfig }) => {
 
     const track = await createCameraVideoTrack({
       cameraId: webcamId ? webcamId : selectedWebcamDevice.id,
       multiStream: false,
+      encoderConfig: encoderConfig 
     });
+    
     if (allowedVirtualBackground) {
       if (useVirtualBackground) {        
         if (!videoProcessor.ready) {
@@ -59,6 +62,7 @@ const useMediaStream = () => {
             // imageUrl:getConfig().apiBaseUrl,                                    
             // imageUrl: (vbgUrl)?vbgUrl:"http://localhost:3000/videosdk_crux/imgs/IPRU_AGENT_BG_1.jpeg",
           });
+          console.log("ayy processed",processedStream)
           return processedStream;
         } catch (error) {
           console.log(error);
@@ -73,7 +77,18 @@ const useMediaStream = () => {
     return track;
   };
 
-  return { getVideoTrack };
+  const getAudioTrack = async ({micId}) => {
+    try{
+      const track = await createMicrophoneAudioTrack({
+        microphoneId: micId
+      });
+      return track;
+    } catch(error) {
+      return null;
+    }
+  };
+
+  return { getVideoTrack,getAudioTrack };
 };
 
 export default useMediaStream;

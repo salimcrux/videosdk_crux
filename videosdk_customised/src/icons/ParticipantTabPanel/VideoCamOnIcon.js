@@ -2,8 +2,8 @@ import * as React from "react";
 
 const VideoCamOnIcon = (props) => (
   <svg
-    width={18}
-    height={18}
+    width={props.ClientHandle ? 16 : 18}
+    height={props.ClientHandle ? 16 : 18}
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     {...props}

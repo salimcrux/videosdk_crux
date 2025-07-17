@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, Suspense } from "react";
 import { MeetingProvider } from "@videosdk.live/react-sdk";
 import { LeaveScreen } from "./components/screens/LeaveScreen";
-import { JoiningScreen } from "./components/screens/JoiningScreen";
+import { JoiningScreen } from "./components/screens/JoiningScreenN";
 import { MeetingContainer } from "./meeting/MeetingContainer";
 import { MeetingAppProvider } from "./context/MeetingAppContext";
 import WaitingToJoinScreen from "./components/screens/WaitingToJoinScreen";
@@ -14,15 +14,11 @@ const App = () => {
   const [meetingId, setMeetingId] = useState("");
   const [participantName, setParticipantName] = useState("");
   const [micOn, setMicOn] = useState(false);
-  const [outputmicOn, setOutputMicOn] = useState(false);
   const [webcamOn, setWebcamOn] = useState(false);
-  const [selectedMic, setSelectedMic] = useState({ id: null });
-  const [selectedWebcam, setSelectedWebcam] = useState({
-    id: null,
-    facingMode: "user", // ✅ Default to front camera
-  });
   const [RedirectUrl, setRedirectUrl] = useState("");
   const [BgUrl, setBgUrl] = useState("");
+  const [customAudioStream, setCustomAudioStream] = useState(null);
+  const [customVideoStream, setCustomVideoStream] = useState(null)
 
   const [isMeetingStarted, setMeetingStarted] = useState(false);
   const [isMeetingLeft, setIsMeetingLeft] = useState(false);
@@ -72,14 +68,9 @@ const App = () => {
 
   const url = new URL(window.location.href);
   const searchParams = new URLSearchParams(url.search);
-  // const participantMode  = searchParams.get("mode");
   const participantMode = getConfig().mode;
-
-  // console.log('current modeee :'+participantMode);
-
   const isMobile = window.matchMedia("only screen and (max-width: 768px)").matches;
 
-  // Load URL query parameters on mount
   useEffect(() => {
     setToken(getConfig().token);
     setMeetingId(getConfig().roomId);
@@ -116,18 +107,16 @@ const App = () => {
 
   return (
     <>
-      {isMeetingStarted ||      
-      // ((participantMode === "AGENT") && clegId && meetingId && token && !isMeetingLeft) ? (
-      ( (participantMode === agentMode || participantMode === clientMode) && clegId && meetingId && token && !isMeetingLeft) ? (
-        <MeetingAppProvider
+      <MeetingAppProvider
           clegId={clegId}
           BgUrl={BgUrl}
-          selectedMic={selectedMic}
-          selectedWebcam={selectedWebcam}
           initialMicOn={participantMode === participantModes.STEALTH ? false : micOn}
           initialWebcamOn={participantMode === participantModes.STEALTH ? false : webcamOn}
           participantMode={participantMode}
         >
+      {isMeetingStarted ||      
+      // ((participantMode === "AGENT") && clegId && meetingId && token && !isMeetingLeft) ? (
+      ( (participantMode === agentMode || participantMode === clientMode) && clegId && meetingId && token && !isMeetingLeft) ? (
           <MeetingProvider
             config={{
               meetingId,
@@ -136,6 +125,8 @@ const App = () => {
               webcamEnabled: participantMode === participantModes.STEALTH ? false : webcamOn,
               name: participantName || "TestUser",
               multiStream: false,
+              customCameraVideoTrack: customVideoStream,
+              customMicrophoneAudioTrack: customAudioStream,
               metaData: {
                 mode: participantMode,
                 clegId: clegId,
@@ -154,7 +145,6 @@ const App = () => {
               }}
             />
           </MeetingProvider>
-        </MeetingAppProvider>
       ) : isMeetingLeft ? (
         <LeaveScreen
           setIsMeetingLeft={setIsMeetingLeft}
@@ -174,15 +164,18 @@ const App = () => {
             setMicOn={setMicOn}
             micEnabled={participantMode === participantModes.STEALTH ? false : micOn}
             webcamEnabled={participantMode === participantModes.STEALTH ? false : webcamOn}
-            setSelectedMic={setSelectedMic}
-            setSelectedWebcam={setSelectedWebcam}
             setWebcamOn={setWebcamOn}
             onClickStartMeeting={() => setMeetingStarted(true)}
             startMeeting={isMeetingStarted}
             setIsMeetingLeft={setIsMeetingLeft}
+            customAudioStream={customAudioStream}
+            customVideoStream={customVideoStream}
+            setCustomAudioStream={setCustomAudioStream}
+            setCustomVideoStream={setCustomVideoStream}
           />
         </Suspense>
       )}
+      </MeetingAppProvider>
     </>
   );
 };

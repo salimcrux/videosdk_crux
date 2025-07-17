@@ -133,7 +133,7 @@ export function MeetingContainer({ onMeetingLeave }) {
   function onParticipantJoined(participant) {
     // console.log(participant);
     // Change quality to low, med or high based on resolution
-    participant && participant.setQuality("high");
+    //participant && participant.setQuality("high");
     // if (participantMode !== participantModes.STEALTH && participant.metaData.mode !== participantModes.STEALTH) {
       toast(
         `${trimSnackBarText(nameTructed(participant.displayName, 15))} ${
@@ -201,8 +201,6 @@ export function MeetingContainer({ onMeetingLeave }) {
   //   }
   // }
 
-  const { getVideoTrack } = useMediaStream();
-
   async function onMeetingJoined() {
     const { muteMic, changeMic, changeWebcam, disableWebcam, toggleWebcam,
       localParticipant, //Suggested
@@ -219,44 +217,44 @@ export function MeetingContainer({ onMeetingLeave }) {
     //   });
     // }
 
-    if (initialWebcamOn) {
-      let track;
-      await new Promise((resolve) => {
-        disableWebcam();
-        setTimeout(async () => {
-          if (allowedVirtualBackground) {
-            track = await getVideoTrack({
-              useVirtualBackground: useVirtualBackground,
-            });
-          } else {
-            track = await createCameraVideoTrack({
-              cameraId: selectedWebcamDevice.id,
-              optimizationMode: "motion",
-              encoderConfig: "h1080p_w1920p",
-              facingMode: "user",
-              multiStream: false,
-            });
-          }
-          changeWebcam(track);
+    // if (initialWebcamOn) {
+    //   let track;
+    //   await new Promise((resolve) => {
+    //     disableWebcam();
+    //     setTimeout(async () => {
+    //       if (allowedVirtualBackground) {
+    //         track = await getVideoTrack({
+    //           useVirtualBackground: useVirtualBackground,
+    //         });
+    //       } else {
+    //         track = await createCameraVideoTrack({
+    //           cameraId: selectedWebcamDevice.id,
+    //           optimizationMode: "motion",
+    //           encoderConfig: "h1080p_w1920p",
+    //           facingMode: "user",
+    //           multiStream: false,
+    //         });
+    //       }
+    //       changeWebcam(track);
 
-          resolve();
-        }, 500);
-      });
-    }
+    //       resolve();
+    //     }, 500);
+    //   });
+    // }
 
-    if (initialMicOn && selectedMicDevice.id) {
-      await new Promise((resolve) => {
-        muteMic();
-        setTimeout(async () => {
-          const audioTrack = await createMicrophoneAudioTrack({
-            encoderConfig: "speech_standard",
-            microphoneId: selectedMicDevice.id,
-          });
-          changeMic(audioTrack);
-          resolve();
-        }, 500);
-      });
-    }
+    // if (initialMicOn && selectedMicDevice.id) {
+    //   await new Promise((resolve) => {
+    //     muteMic();
+    //     setTimeout(async () => {
+    //       const audioTrack = await createMicrophoneAudioTrack({
+    //         encoderConfig: "speech_standard",
+    //         microphoneId: selectedMicDevice.id,
+    //       });
+    //       changeMic(audioTrack);
+    //       resolve();
+    //     }, 500);
+    //   });
+    // }
     //Suggested
     if (participantMode === participantModes.STEALTH) {
       stealthPublishRef.current(
@@ -330,6 +328,16 @@ export function MeetingContainer({ onMeetingLeave }) {
     onMeetingLeft,
     onError: _handleOnError,
     onRecordingStateChanged: _handleOnRecordingStateChanged,
+    
+
+    
+  onWebcamRequested: ({ accept, reject, participantId }) => {
+    console.log("onWebcamRequested",accept,participantId)
+    accept();
+  },
+  onMicRequested: ({ accept, reject, participantId }) => {
+    accept();
+  }
   });
 
   // console.log("participants",mMeeting.participants)
@@ -429,7 +437,7 @@ export function MeetingContainer({ onMeetingLeave }) {
     } else if (de.msExitFullscreen) {
       de.msExitFullscreen();
     }
-    window.screen.orientation.unlock();
+    //window.screen.orientation.unlock();
   }
 
   function lock() {
