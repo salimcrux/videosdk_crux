@@ -44,9 +44,9 @@
                         skipJoinScreenClient: false, 
                         skipJoinScreenAgent: true,
                 }
-                </script>
-                <script defer="defer" src="./static/js/main.f6e71003.js"></script>
-                <link href="./static/css/main.2188b0a5.css" rel="stylesheet">
+                </script>                
+                <script defer="defer" src="./static/js/main.c31878d8.js"></script>
+                <link href="./static/css/main.8167f336.css" rel="stylesheet">
         </head>
         <body>
                 <noscript>You need to enable JavaScript to run this app.</noscript>

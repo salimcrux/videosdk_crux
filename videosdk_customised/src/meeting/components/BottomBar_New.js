@@ -429,85 +429,50 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   const PipBTN = ({ setIsPipLayoutActive }) => {
 
     // Track the current state of PiP layout     
-
-
-
     const handleClick = () => {
-
-
-
       // console.log("Before setState:", isPipModeOn); // Log current state        
-
       setIsPipModeOn((prevState) => {
-
         const newState = !prevState;
-
         // console.log("Inside setState functional update. New state:", newState);
-
         return newState;
-
       });
-
       // console.log("After setState call (state has NOT updated yet):", isPipModeOn);
-
-
-
       setIsPipLayoutActive((prevIsPipLayoutActive) => {
-
         toast(`Pip Mode ${!prevIsPipLayoutActive ? 'On' : 'Off'}`, {
-
           position: "top-left",
-
           autoClose: 2000,
-
           hideProgressBar: true,
-
           closeButton: false,
-
           pauseOnHover: true,
-
           draggable: true,
-
           progress: undefined,
-
           theme: "light",
-
         });
-
         return !prevIsPipLayoutActive
-
       });
-
     };
-
-
-
     // ------ Salim ------------
-
     useEffect(() => {
-
       // console.log("isPipModeOn has been updated:", isPipModeOn);
-
     }, [isPipModeOn]); // This runs whenever isPipModeOn changes
-
     // -----------------------
 
-
-
+    const { participants } = useMeeting();
+    const participantCount = [...participants.keys()].filter(
+        (key) => key.substring(0, 7) !== participantModes.STEALTH
+    ).length;
+  
     return (
-
-      <OutlinedButton
-
-        Icon={(props) => <PipOnIcon {...props} isPipModeOn={isPipModeOn} />}
-
-        onClick={handleClick}
-
-        tooltip="Toggle PIP"
-
-      />
-
+    <>
+      {participantCount > 1 &&  (
+        <OutlinedButton
+          Icon={(props) => <PipOnIcon {...props} isPipModeOn={isPipModeOn} />}
+          onClick={handleClick}
+          tooltip="Toggle PIP"
+        />
+      )}
+    </>
     );
-
   };
   // Salim --------------
 
@@ -563,9 +528,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
 
     const confirmEndMeeting = () => {
       //console.log("PartID: "+localParticipant.id);
-      window.parent.end_meeting_button_click(localParticipant.id);
+      // window.parent.end_meeting_button_click(localParticipant.id);
       // To run on localhost uncomment below code.
-      // window.parent.postMessage({type:"end_meeting_button_click", clegId: localParticipant.id}, '*'); // added by Salim
+      window.parent.postMessage({type:"end_meeting_button_click", clegId: localParticipant.id}, '*'); // added by Salim
       end();
       setIsPopupOpen(false);
       toast(
@@ -719,7 +684,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
 
     };
 
-    console.log("selected", selectedWebcamDevice)
+    //console.log("selected", selectedWebcamDevice)
 
 
 
@@ -1246,14 +1211,14 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
       className="flex items-center justify-center"
       style={{ height: bottomBarHeight }}
     >
-      {participantMode !== participantModes.AGENT && <LeaveBTN />}
+      {/* {participantMode !== participantModes.AGENT && <LeaveBTN />} */}
 
       {participantMode === participantModes.STEALTH && <SWITCHSTEALTHMODEBTN />}
 
       {(stealthModeClicked || participantMode !== participantModes.STEALTH) && (
         <>
           <WebCamBTN />
-          {participantMode !== participantModes.AGENT && <LandscapeModeBTN />}
+          {/* {participantMode !== participantModes.AGENT && <LandscapeModeBTN />} */}
           <MicBTN />
         </>
       )}
@@ -1304,27 +1269,29 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
                               }`}
                           >
                             {icon === BottomBarButtonTypes.RAISE_HAND &&
-                              (stealthModeClicked ||
-                                participantMode !== participantModes.AGENT) ? (
+                              (stealthModeClicked || participantMode !== participantModes.CLIENT
+                                || clientRaiseHandBtn
+                              ) ? (
                               <RaiseHandBTN
                               //  isMobile={isMobile} isTab={isTab} 
                               />
                             ) : icon === BottomBarButtonTypes.SCREEN_SHARE &&
-                              (stealthModeClicked ||
-                                participantMode !==
-                                participantModes.STEALTH) ? (
+                              (stealthModeClicked || participantMode !== participantModes.CLIENT
+                                || clientScreenShareBtn
+                              ) ? (
                               <ScreenShareBTN
                               // isMobile={isMobile}
                               // isTab={isTab}
                               />
                             ) : icon === BottomBarButtonTypes.CHAT &&
                               (stealthModeClicked ||
-                                participantMode !==
-                                participantModes.STEALTH) ? (
+                                participantMode !== participantModes.STEALTH) ? (
                               <ChatBTN
                               //  isMobile={isMobile} isTab={isTab} 
                               />
-                            ) : icon === BottomBarButtonTypes.PARTICIPANTS ? (
+                            ) : icon === BottomBarButtonTypes.PARTICIPANTS && 
+                            (
+                              clientParticipantsBtn || participantMode !== participantModes.CLIENT) ? (
                               <ParticipantsBTN
                               // isMobile={isMobile}
                               // isTab={isTab}
@@ -1352,6 +1319,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
                                 participantMode === participantModes.AGENT ? (
                                 // <EndBTN/>
                                 <EndMeetingButton />
+                              ) : icon === BottomBarButtonTypes.END_MEETING && (participantMode !== participantModes.AGENT) ? (
+                                <LeaveBTN />                                
                               ) : null
                             }
                           </div>
