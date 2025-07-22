@@ -1215,6 +1215,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
 
       {participantMode === participantModes.STEALTH && <SWITCHSTEALTHMODEBTN />}
 
+      <PipBTN setIsPipLayoutActive={setIsPipLayoutActive} />
+
       {(stealthModeClicked || participantMode !== participantModes.STEALTH) && (
         <>
           <WebCamBTN />
@@ -1357,8 +1359,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
               {/* Salim --- */}
               <PipBTN setIsPipLayoutActive={setIsPipLayoutActive} />
 
-              <MicBTN />
               <WebCamBTN />
+              <MicBTN />
+              
               {/* <ScreenShareBTN
             //  isMobile={isMobile} isTab={isTab} 
              /> */}

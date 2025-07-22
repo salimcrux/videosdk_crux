@@ -45,7 +45,7 @@
                         skipJoinScreenAgent: true,
                 }
                 </script>                
-                <script defer="defer" src="./static/js/main.c31878d8.js"></script>
+                <script defer="defer" src="./static/js/main.57ce5c99.js"></script>
                 <link href="./static/css/main.8167f336.css" rel="stylesheet">
         </head>
         <body>
