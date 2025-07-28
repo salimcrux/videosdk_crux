@@ -80,7 +80,7 @@ const App = () => {
     setRedirectUrl(getConfig().redirectUrl);
     setskipJoinScreenClient(getConfig().skipJoinScreenClient);
     setskipJoinScreenAgent(getConfig().skipJoinScreenAgent);
-    setChatEnabled(searchParams.get("chatEnabled"))
+    setChatEnabled(searchParams.get("chatEnabled")==="false"?false:true)
 
     // setClegId(getConfig().clegId);
     
