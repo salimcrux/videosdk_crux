@@ -28,7 +28,7 @@ import { ScreenShareView } from "../components/ScreenShareView";
 import ModeListner from "../components/ModeListner";
 import StealthModeListner from "../components/StealthModeListner"; //Suggested
 
-export function MeetingContainer({ onMeetingLeave }) {
+export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
   const bottomBarHeight = 60;
 
   const [containerHeight, setContainerHeight] = useState(0);
@@ -545,7 +545,7 @@ export function MeetingContainer({ onMeetingLeave }) {
               />
             </div>
 
-            <BottomBar setIsPipLayoutActive={setIsPipLayoutActive} bottomBarHeight={bottomBarHeight} />
+            <BottomBar setIsPipLayoutActive={setIsPipLayoutActive} bottomBarHeight={bottomBarHeight} chatEnabled={chatEnabled} />
           </>
         ) : (
           <></>

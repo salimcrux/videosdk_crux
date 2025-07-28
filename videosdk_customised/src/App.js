@@ -25,6 +25,7 @@ const App = () => {
   const [raisedHandsParticipants, setRaisedHandsParticipants] = useState([]);
   const [skipJoinScreenClient, setskipJoinScreenClient] = useState("");
   const [skipJoinScreenAgent, setskipJoinScreenAgent] = useState("");
+  const [chatEnabled, setChatEnabled] = useState("");
 
   const useRaisedHandParticipants = () => {
     const raisedHandsParticipantsRef = useRef();
@@ -79,6 +80,8 @@ const App = () => {
     setRedirectUrl(getConfig().redirectUrl);
     setskipJoinScreenClient(getConfig().skipJoinScreenClient);
     setskipJoinScreenAgent(getConfig().skipJoinScreenAgent);
+    setChatEnabled(searchParams.get("chatEnabled"))
+
     // setClegId(getConfig().clegId);
     
     
@@ -137,6 +140,7 @@ const App = () => {
             joinWithoutUserInteraction={true}
           >
             <MeetingContainer
+              chatEnabled={chatEnabled}
               onMeetingLeave={() => {
                 setWebcamOn(false);
                 setMicOn(false);

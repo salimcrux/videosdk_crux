@@ -50,7 +50,7 @@ import { nameTructed, trimSnackBarText } from "../../utils/helper";
 import OutlineIconTextButton from "../../components/buttons/OutlineIconTextButton";
 import PipLayout from "../../components/PipLayout"; // Pranav
 
-export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
+export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }) {
   const {
     sideBarMode,
     setSideBarMode,
@@ -1032,7 +1032,12 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
     );
   };
 
-  const ChatBTN = ({ isMobile, isTab }) => {
+   const ChatBTN = ({ isMobile, isTab }) => {
+    // Only render if chat is enabled
+    if (!chatEnabled) {
+      return null;
+    }
+
     return isNewMobile ? (
       <MobileIconButton
         tooltipTitle={"Chat"}
@@ -1193,7 +1198,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight }) {
   const otherFeatures = [
     ...(participantMode !== participantModes.AGENT ? [{ icon: BottomBarButtonTypes.RAISE_HAND }] : []),
     { icon: BottomBarButtonTypes.SCREEN_SHARE },
-    { icon: BottomBarButtonTypes.CHAT },
+    ...(chatEnabled ? [{ icon: BottomBarButtonTypes.CHAT }] : []),
     ...(participantMode !== participantModes.AGENT ? [{ icon: BottomBarButtonTypes.RECORDING }] : []),
     // { icon: BottomBarButtonTypes.RECORDING },
     { icon: BottomBarButtonTypes.PARTICIPANTS },
