@@ -59,9 +59,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
     participantMode,
     stealthModeClicked,
     setStealthModeClicked,
-    clientRaiseHandBtn,
-    clientScreenShareBtn,
-    clientParticipantsBtn,
+    AllowRaiseHand,
+    AllowScreenShare,
+    ParticipantPanelView,
   } = useMeetingAppContext();
   // setInterval(() => {
   // console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
@@ -1031,10 +1031,14 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
       />
     );
   };
-
+console.log("chatEnabled: " +chatEnabled);
    const ChatBTN = ({ isMobile, isTab }) => {
     // Only render if chat is enabled
-    if (!chatEnabled) {
+    // if (!chatEnabled) {
+    //   return null;
+    // }
+
+    if(participantMode === participantModes.CLIENT && !chatEnabled) {
       return null;
     }
 
@@ -1275,16 +1279,14 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
                               : "col-span-4 sm:col-span-3 md:col-span-2"
                               }`}
                           >
-                            {icon === BottomBarButtonTypes.RAISE_HAND &&
-                              (stealthModeClicked || participantMode !== participantModes.CLIENT
-                                || clientRaiseHandBtn
+                            {icon === BottomBarButtonTypes.RAISE_HAND &&                              
+                              (stealthModeClicked || participantMode !== participantModes.CLIENT || AllowRaiseHand
                               ) ? (
                               <RaiseHandBTN
                               //  isMobile={isMobile} isTab={isTab} 
                               />
-                            ) : icon === BottomBarButtonTypes.SCREEN_SHARE &&
-                              (stealthModeClicked || participantMode !== participantModes.CLIENT
-                                || clientScreenShareBtn
+                            ) : icon === BottomBarButtonTypes.SCREEN_SHARE &&                              
+                              (stealthModeClicked || participantMode !== participantModes.CLIENT || AllowScreenShare
                               ) ? (
                               <ScreenShareBTN
                               // isMobile={isMobile}
@@ -1297,8 +1299,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
                               //  isMobile={isMobile} isTab={isTab} 
                               />
                             ) : icon === BottomBarButtonTypes.PARTICIPANTS && 
-                            (
-                              clientParticipantsBtn || participantMode !== participantModes.CLIENT) ? (
+                            (                              
+                              ParticipantPanelView || participantMode !== participantModes.CLIENT) ? (
                               <ParticipantsBTN
                               // isMobile={isMobile}
                               // isTab={isTab}
@@ -1354,8 +1356,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
 
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
-            <>
-              {participantMode === participantModes.CLIENT && (clientRaiseHandBtn) && (
+            <>              
+              {participantMode === participantModes.CLIENT && (AllowRaiseHand) && (
                 <RaiseHandBTN
                 //  isMobile={isMobile} isTab={isTab} 
                 />
@@ -1369,8 +1371,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
               
               {/* <ScreenShareBTN
             //  isMobile={isMobile} isTab={isTab} 
-             /> */}
-              {participantMode === participantModes.CLIENT && (clientScreenShareBtn) && (
+             /> */}              
+              {participantMode === participantModes.CLIENT && (AllowScreenShare) && (
                 <ScreenShareBTN
                 //  isMobile={isMobile} isTab={isTab} 
                 />
@@ -1389,8 +1391,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
                 )}
               {/* <ParticipantsBTN 
         // isMobile={isMobile} isTab={isTab} 
-        /> */}
-              {participantMode === participantModes.CLIENT && (clientParticipantsBtn) && (
+        /> */}              
+              {participantMode === participantModes.CLIENT && (ParticipantPanelView) && (
                 <ParticipantsBTN
                 // isMobile={isMobile} isTab={isTab} 
                 />

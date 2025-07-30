@@ -57,9 +57,9 @@ export const MeetingAppProvider = ({
   const [saveImgUrl, setSaveImgUrl] = useState(null);
   const [promoText, setPromoText] = useState("");
   const [promoUrl, setPromoUrl] = useState("");
-  const [clientRaiseHandBtn, setClientRaiseHandBtn] = useState("");
-  const [clientScreenShareBtn, setClientScreenShareBtn] = useState("");
-  const [clientParticipantsBtn, setClientParticipantsBtn] = useState("");
+  const [AllowRaiseHand, setAllowRaiseHand] = useState("");
+  const [AllowScreenShare, setAllowScreenShare] = useState("");
+  const [ParticipantPanelView, setParticipantPanelView] = useState("");
   const [skipJoinScreen, setSkipJoinScreen] = useState("");
   const [testUrl, setTestUrl] = useState("");
 
@@ -69,9 +69,27 @@ export const MeetingAppProvider = ({
     setSaveImgUrl(config.captureImgSubmitApi);
     setPromoUrl(config.promoUrl);
     setPromoText(config.promoText);
-    setClientRaiseHandBtn(config.clientRaiseHandBtn);
-    setClientScreenShareBtn(config.clientScreenShareBtn);
-    setClientParticipantsBtn(config.clientParticipantsBtn);
+    setAllowRaiseHand(
+      typeof config.AllowRaiseHand !== 'undefined'
+        ? config.AllowRaiseHand === false || config.AllowRaiseHand === "false" || config.AllowRaiseHand === ""
+          ? false
+          : true
+        : true
+    );
+    setAllowScreenShare(
+      typeof config.AllowScreenShare !== 'undefined'
+        ? config.AllowScreenShare === false || config.AllowScreenShare === "false" || config.AllowScreenShare === ""
+          ? false
+          : true
+        : true
+    );
+    setParticipantPanelView(
+      typeof config.ParticipantPanelView !== 'undefined'
+        ? config.ParticipantPanelView === false || config.ParticipantPanelView === "false" || config.ParticipantPanelView === ""
+          ? false
+          : true
+        : true
+    );
     setSkipJoinScreen(config.skipJoinScreen);
     setTestUrl(config.testUrl);
   }, []);
@@ -133,9 +151,9 @@ export const MeetingAppProvider = ({
         setPromoText,
         promoUrl,
         setPromoUrl,
-        clientRaiseHandBtn,
-        clientScreenShareBtn,
-        clientParticipantsBtn,
+        AllowRaiseHand,
+        AllowScreenShare,
+        ParticipantPanelView,
         skipJoinScreen,
         testUrl,
 

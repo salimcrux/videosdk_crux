@@ -23,8 +23,12 @@ const App = () => {
   const [isMeetingStarted, setMeetingStarted] = useState(false);
   const [isMeetingLeft, setIsMeetingLeft] = useState(false);
   const [raisedHandsParticipants, setRaisedHandsParticipants] = useState([]);
-  const [skipJoinScreenClient, setskipJoinScreenClient] = useState("");
-  const [skipJoinScreenAgent, setskipJoinScreenAgent] = useState("");
+
+  // const [skipJoinScreenClient, setskipJoinScreenClient] = useState("");
+  // const [skipJoinScreenAgent, setskipJoinScreenAgent] = useState("");
+  
+  const [JoinWithInteraction, setJoinWithInteraction] = useState("");
+
   const [chatEnabled, setChatEnabled] = useState("");
 
   const useRaisedHandParticipants = () => {
@@ -78,13 +82,27 @@ const App = () => {
     setParticipantName(getConfig().pName);
     setClegId(getConfig().pid);
     setRedirectUrl(getConfig().redirectUrl);
-    setskipJoinScreenClient(getConfig().skipJoinScreenClient);
-    setskipJoinScreenAgent(getConfig().skipJoinScreenAgent);
-    setChatEnabled(searchParams.get("chatEnabled")==="false"?false:true)
+    setJoinWithInteraction(
+      typeof getConfig().JoinWithInteraction !== 'undefined'
+        ? getConfig().JoinWithInteraction === false || 
+        getConfig().JoinWithInteraction === "false" ||
+        getConfig().JoinWithInteraction === ""
+          ? false
+          : true
+        : true
+    );
+    // setChatEnabled(searchParams.get("chatEnabled")==="false"?false:true)
+    setChatEnabled(
+      typeof getConfig().AllowChat !== 'undefined'
+        ? getConfig().AllowChat === false || 
+        getConfig().AllowChat === "false" ||
+        getConfig().AllowChat === ""
+          ? false
+          : true
+        : true
+    );
 
     // setClegId(getConfig().clegId);
-    
-    
     // setToken(searchParams.get("token"));
     // setMeetingId(searchParams.get("roomid"));
     // setParticipantName(searchParams.get("cname"));
@@ -95,18 +113,18 @@ const App = () => {
 
   const [mode, setMode] = useState("SEND_AND_RECV"); // fallback mode
 
-  let agentMode = "";
-  let clientMode = "";
-  if (skipJoinScreenAgent && skipJoinScreenClient) {
-    agentMode = "AGENT";
-    clientMode = "CLIENT";
-  } else if (skipJoinScreenAgent) {
-    agentMode = "AGENT";
-    clientMode = "";
-  } else if (skipJoinScreenClient) {
-    agentMode = "";
-    clientMode = "CLIENT";
-  } 
+  // let agentMode = "";
+  // let clientMode = "";
+  // if (skipJoinScreenAgent && skipJoinScreenClient) {
+  //   agentMode = "AGENT";
+  //   clientMode = "CLIENT";
+  // } else if (skipJoinScreenAgent) {
+  //   agentMode = "AGENT";
+  //   clientMode = "";
+  // } else if (skipJoinScreenClient) {
+  //   agentMode = "";
+  //   clientMode = "CLIENT";
+  // } 
 
   return (
     <>
@@ -119,7 +137,8 @@ const App = () => {
         >
       {isMeetingStarted ||      
       // ((participantMode === "AGENT") && clegId && meetingId && token && !isMeetingLeft) ? (
-      ( (participantMode === agentMode || participantMode === clientMode) && clegId && meetingId && token && !isMeetingLeft) ? (
+      (((participantMode === "AGENT") || (participantMode === "CLIENT" && !JoinWithInteraction)) && clegId && meetingId && token && !isMeetingLeft) ? (
+      // ( (participantMode === agentMode || participantMode === clientMode) && clegId && meetingId && token && !isMeetingLeft) ? (
           <MeetingProvider
             config={{
               meetingId,

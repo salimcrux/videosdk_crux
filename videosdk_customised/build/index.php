@@ -38,14 +38,14 @@
                         captureImgSubmitApi: "/webphone/video/api/save_image/",
                         promoUrl:"Infographics.mp4",
                         promoText:"Promo Text here ....",
-                        clientRaiseHandBtn:false,
-                        clientScreenShareBtn:false,
-                        clientParticipantsBtn:false,
-                        skipJoinScreenClient: false, 
-                        skipJoinScreenAgent: true,
+                        AllowRaiseHand: false,  
+                        AllowScreenShare: false,
+                        ParticipantPanelView: false,
+                        JoinWithInteraction: true, 
+                        AllowChat: false,
                 }
-                </script>                
-                <script defer="defer" src="./static/js/main.57ce5c99.js"></script>
+                </script>
+                <script defer="defer" src="./static/js/main.adce9ad4.js"></script>
                 <link href="./static/css/main.8167f336.css" rel="stylesheet">
         </head>
         <body>

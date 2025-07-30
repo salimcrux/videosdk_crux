@@ -6,11 +6,15 @@ const getConfig = () => {
         captureImgSubmitApi: "/webphone/video/api/save_image/",
         promoUrl: "Infographics.mp4",
         promoText: "Promo Text ....",
-        clientRaiseHandBtn: false,
-        clientScreenShareBtn: false,
-        clientParticipantsBtn: false,
+        // clientRaiseHandBtn: true,
+        AllowRaiseHand: false,
+        AllowScreenShare: false,
+        ParticipantPanelView: false,
+
+        JoinWithInteraction: "",
+
         skipJoinScreenClient: false, 
-        skipJoinScreenAgent: true,    
+        skipJoinScreenAgent: true,          
         mode: "CLIENT"
     };
   };
