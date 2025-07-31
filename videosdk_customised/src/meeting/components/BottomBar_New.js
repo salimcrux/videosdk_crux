@@ -1038,7 +1038,9 @@ console.log("chatEnabled: " +chatEnabled);
     //   return null;
     // }
 
-    if(participantMode === participantModes.CLIENT && !chatEnabled) {
+    // if(participantMode === participantModes.CLIENT && !chatEnabled) {
+    if((participantMode === participantModes.CLIENT && !chatEnabled) || 
+    (participantMode === participantModes.AGENT && !chatEnabled)) {
       return null;
     }
 
@@ -1279,9 +1281,12 @@ console.log("chatEnabled: " +chatEnabled);
                               : "col-span-4 sm:col-span-3 md:col-span-2"
                               }`}
                           >
-                            {icon === BottomBarButtonTypes.RAISE_HAND &&                              
-                              (stealthModeClicked || participantMode !== participantModes.CLIENT || AllowRaiseHand
-                              ) ? (
+                            {
+                            icon === BottomBarButtonTypes.RAISE_HAND && 
+                              // (stealthModeClicked || participantMode !== participantModes.CLIENT || AllowRaiseHand) 
+                              // (participantMode !== participantModes.CLIENT)  
+                              (stealthModeClicked || (participantMode === "AGENT" && AllowRaiseHand) || (participantMode === "CLIENT" && AllowRaiseHand)) 
+                              ? (
                               <RaiseHandBTN
                               //  isMobile={isMobile} isTab={isTab} 
                               />
@@ -1357,7 +1362,16 @@ console.log("chatEnabled: " +chatEnabled);
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
             <>              
-              {participantMode === participantModes.CLIENT && (AllowRaiseHand) && (
+              {
+              participantMode === participantModes.CLIENT && (AllowRaiseHand) && (
+              // ((participantMode === participantModes.CLIENT && AllowRaiseHand) ||
+              // (participantMode === participantModes.AGENT && AllowRaiseHand)) && (
+                <RaiseHandBTN
+                //  isMobile={isMobile} isTab={isTab} 
+                />
+              )}
+              {
+              participantMode === participantModes.AGENT && (AllowRaiseHand) && (              
                 <RaiseHandBTN
                 //  isMobile={isMobile} isTab={isTab} 
                 />
@@ -1377,7 +1391,7 @@ console.log("chatEnabled: " +chatEnabled);
                 //  isMobile={isMobile} isTab={isTab} 
                 />
               )}
-              {participantMode === participantModes.AGENT && (
+              {participantMode === participantModes.AGENT && (AllowScreenShare) && (
                 <ScreenShareBTN
                 //  isMobile={isMobile} isTab={isTab} 
                 />
@@ -1397,7 +1411,7 @@ console.log("chatEnabled: " +chatEnabled);
                 // isMobile={isMobile} isTab={isTab} 
                 />
               )}
-              {participantMode === participantModes.AGENT && (
+              {participantMode === participantModes.AGENT && (ParticipantPanelView) && (
                 <ParticipantsBTN
                 // isMobile={isMobile} isTab={isTab} 
                 />

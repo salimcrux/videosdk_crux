@@ -48,12 +48,13 @@
         vbgUrl: "IPRU_AGENT_BG_1.jpeg",
         captureImgSubmitApi: "http://localhost:3000/videosdk_crux/api/save_image/", // saveImgUrl: "/api/save_image/",        
         promoUrl: "Infographics.mp4",
-        promoText: "Promo Text ....",        
-        AllowRaiseHand: false,  
-        AllowScreenShare: false,
-        ParticipantPanelView: false,
-        JoinWithInteraction: true, 
-        AllowChat: false,        
+        promoText: "Promo Text ....",  
+        AllowChat: false,   // CLient and Admin -- Done
+        AllowRaiseHand: true,  // not displayed on agent mobile if true
+        AllowScreenShare: true,
+        ParticipantPanelView: true,
+        JoinWithInteraction: true, // default 
+                
       };
     </script>
   </head>

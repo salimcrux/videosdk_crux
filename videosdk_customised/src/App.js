@@ -137,8 +137,9 @@ const App = () => {
         >
       {isMeetingStarted ||      
       // ((participantMode === "AGENT") && clegId && meetingId && token && !isMeetingLeft) ? (
-      (((participantMode === "AGENT") || (participantMode === "CLIENT" && !JoinWithInteraction)) && clegId && meetingId && token && !isMeetingLeft) ? (
       // ( (participantMode === agentMode || participantMode === clientMode) && clegId && meetingId && token && !isMeetingLeft) ? (
+      // (((participantMode === "AGENT" ) || (participantMode === "CLIENT" && !JoinWithInteraction)) && clegId && meetingId && token && !isMeetingLeft) ? (
+      (( (participantMode === "AGENT" && !JoinWithInteraction) || (participantMode === "CLIENT" && !JoinWithInteraction)) && clegId && meetingId && token && !isMeetingLeft) ? (      
           <MeetingProvider
             config={{
               meetingId,

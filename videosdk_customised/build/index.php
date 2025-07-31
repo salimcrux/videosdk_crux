@@ -45,7 +45,7 @@
                         AllowChat: false,
                 }
                 </script>
-                <script defer="defer" src="./static/js/main.adce9ad4.js"></script>
+                <script defer="defer" src="./static/js/main.8ec90dd5.js"></script>
                 <link href="./static/css/main.8167f336.css" rel="stylesheet">
         </head>
         <body>
