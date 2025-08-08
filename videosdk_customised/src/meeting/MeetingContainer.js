@@ -27,6 +27,7 @@ import ResolutionListner from "../components/ResolutionListner";
 import { ScreenShareView } from "../components/ScreenShareView";
 import ModeListner from "../components/ModeListner";
 import StealthModeListner from "../components/StealthModeListner"; //Suggested
+import MediaRequested from "../components/MediaRequested";
 
 export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
   const bottomBarHeight = 60;
@@ -328,16 +329,7 @@ export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
     onMeetingLeft,
     onError: _handleOnError,
     onRecordingStateChanged: _handleOnRecordingStateChanged,
-    
-
-    
-  onWebcamRequested: ({ accept, reject, participantId }) => {
-    console.log("onWebcamRequested",accept,participantId)
-    accept();
-  },
-  onMicRequested: ({ accept, reject, participantId }) => {
-    accept();
-  }
+  
   });
 
   // console.log("participants",mMeeting.participants)
@@ -475,6 +467,7 @@ export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
             <ResolutionListner />
             <ModeListner />
             <StealthModeListner />
+            <MediaRequested />
             <div
               className={` flex flex-1 ${
                 isPresenting && isMobile ? "flex-col md:flex-row" : "flex-row"

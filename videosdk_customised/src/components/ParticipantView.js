@@ -90,6 +90,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
 
   const { selectedSpeaker } = useMeetingAppContext();
 
+  
+
   useEffect(() => {
     const isFirefox =
       navigator.userAgent.toLowerCase().indexOf("firefox") > -1;
@@ -232,8 +234,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           "border-gray-100"
           `}
           onClick={async() => {
-
             if(participantMode === participantModes.AGENT){
+              
               toggleClientWebcam()
             }
           }}

@@ -278,7 +278,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
                             }}
                           >
                             <ChevronDownIcon
-                              className="h-4 w-4"
+                              className={isMobile?"h-6 w-6":"h-4 w-4"}
                               style={{
                                 color: mMeeting.localMicOn ? "white" : "black",
                               }}
@@ -736,7 +736,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
                         }}
                       >
                         <ChevronDownIcon
-                          className="h-4 w-4"
+                          className={isMobile?"h-6 w-6":"h-4 w-4"}
                           style={{
                             color: localWebcamOn ? "white" : "black",
                           }}
@@ -876,8 +876,12 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
   const isNewMobile = useIsMobile(windowsize);
 
 
-  const ScreenShareBTN = ({ isMobile, isTab }) => {
+  const ScreenShareBTN = ({ isTab }) => {
     const { localScreenShareOn, toggleScreenShare, presenterId } = useMeeting();
+    
+    if(isMobile){
+      return null;
+    }
 
     return isNewMobile ? (
       <MobileIconButton
