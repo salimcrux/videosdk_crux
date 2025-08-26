@@ -13,7 +13,9 @@ import {
 import MicOnIcon from "../icons/ParticipantTabPanel/MicOnIcon";
 import VideoCamOnIcon from "../icons/ParticipantTabPanel/VideoCamOnIcon";
 import MicOffIcon from "../icons/ParticipantTabPanel/MicOffIcon";
-import VideoCamOffIcon from "../icons/ParticipantTabPanel/VideoCamOffIcon"
+import VideoCamOffIcon from "../icons/ParticipantTabPanel/VideoCamOffIcon";
+import { toast } from "react-toastify";
+
 
 function ParticipantView({ participantId, showImageCapture, showResolution }) {
   const {
@@ -32,7 +34,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
     enableMic
   } = useParticipant(participantId);
 
-  const { saveImgUrl,maintainVideoAspectRatio, maintainLandscapeVideoAspectRatio, participantMode} = useMeetingAppContext();
+  const { canToggleRemoteMic,canToggleRemoteCam,canChangeSelfResolution,canChangeRemoteResolution,saveImgUrl,maintainVideoAspectRatio, maintainLandscapeVideoAspectRatio, participantMode} = useMeetingAppContext();
   const [participantResolution, setParticipantResolution] = useState(null);
 
   const { publish } = usePubSub(`CHANGE_RESOLUTION_${participantId}`, {
@@ -191,7 +193,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
       )}
 
     
-      {!isLocal && (
+      {/* {!isLocal && ( */}
+      {!isLocal && (participantMode === participantModes.AGENT) && canToggleRemoteMic && (
         <div className="absolute bottom-1 right-11">
           <button
             className={`
@@ -209,13 +212,19 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           max-h-[20px] 
           "border-gray-100"
           `}
-          onClick={participantMode === participantModes.AGENT ? toggleClientMic : undefined}
+          // onClick={participantMode === participantModes.AGENT ? toggleClientMic : undefined}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (participantMode === participantModes.AGENT) {
+              toggleClientMic();
+            }
+          }}
           >
-          {micOn ? <MicOnIcon ClientHandle="true" fillcolor="white"/> : <MicOffIcon ClientHandle="true" fillcolor="white" />}
+          {micOn ? <MicOnIcon ClientHandle="true" fillcolor="#008000"/> : <MicOffIcon ClientHandle="true" fillcolor="white" />}
           </button>
         </div>)}
 
-        {!isLocal && (
+        {!isLocal && (participantMode === participantModes.AGENT) && canToggleRemoteCam && (
         <div className="absolute bottom-1 right-1">
           <button
             className={`
@@ -233,18 +242,30 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           max-h-[20px] 
           "border-gray-100"
           `}
-          onClick={async() => {
-            if(participantMode === participantModes.AGENT){
-              
+          onClick={async(e) => {
+            e.stopPropagation();
+            if(participantMode === participantModes.AGENT){  
+              if (!webcamOn) {
+                toast(`Webcam request sent to client.`, {
+                  position: "top-left",
+                  autoClose: 4000,
+                  hideProgressBar: true,
+                  closeButton: false,
+                  pauseOnHover: true,
+                  draggable: true,
+                  progress: undefined,
+                  theme: "light",
+                });
+              }    
               toggleClientWebcam()
             }
           }}
           >
-          {webcamOn ? <VideoCamOnIcon ClientHandle="true" fillcolor="white"/> : <VideoCamOffIcon ClientHandle="true" fillcolor="white" />}
+          {webcamOn ? <VideoCamOnIcon ClientHandle="true" fillcolor="#FE7A2B"/> : <VideoCamOffIcon ClientHandle="true" fillcolor="white" />}
           </button>
         </div>)}
 
-      {webcamOn && isLocal && (
+      {webcamOn && isLocal && canChangeSelfResolution && (
         <div className="absolute top-1 right-11">
           <div>
             <button
@@ -265,7 +286,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
                   ? "bg-purple-350 border-purple-350"
                   : "border-gray-100"
                 }`}
-              onClick={async () => {
+              onClick={async (e) => {
+                e.stopPropagation();
                 const newResolution = participantResolution?.res === "sd" ? "hd" : "sd";
                 const newResolutionValue = participantResolution?.res === "sd"
                   ? resolutions.hd
@@ -288,9 +310,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           </div>
         </div>
       )}
-
   
-      {webcamOn && !isLocal && participantMode === participantModes.AGENT && (
+      {webcamOn && !isLocal && participantMode === participantModes.AGENT && canChangeRemoteResolution && (
         <div className="absolute top-1 right-11">
           <div>
             <button
@@ -311,7 +332,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
                   ? "bg-purple-350 border-purple-350"
                   : "border-gray-100"
                 }`}
-              onClick={async () => {
+              onClick={async (e) => {
+                e.stopPropagation();
                 const newResolution = participantResolution?.res === "sd" ? "hd" : "sd";
                 const newResolutionValue = participantResolution?.res === "sd"
                   ? resolutions.hd
@@ -342,9 +364,12 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           style={{
             backgroundColor: "#00000066",
           }}
-          onClick={() => {
-            console.log("PID: " + participantId);
-            window.parent.image_capture_icon_click(participantId);
+          onClick={(e) => {
+            e.stopPropagation();
+            //console.log("PID: " + participantId);
+            if (typeof window.parent.image_capture_icon_click === 'function') {
+                window.parent.image_capture_icon_click(participantId);
+            }            
             // To run on localhost, uncomment the below line
             // window.parent.postMessage({ type: "image_capture_icon_click", clegId: participantId }, "*");
             const track = new MediaStream();

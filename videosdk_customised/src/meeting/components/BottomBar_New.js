@@ -369,7 +369,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
                   )}
                 </Popover>
                 <div
-                  style={{ zIndex: 999 }}
+                  // style={{ zIndex: 999 }}
+                  style={{ zIndex: 9 }}
                   className={`${tooltipShow ? "" : "hidden"
                     } overflow-hidden flex flex-col items-center justify-center pb-4`}
                   ref={tooltipRef}
@@ -528,9 +529,11 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
 
     const confirmEndMeeting = () => {
       //console.log("PartID: "+localParticipant.id);
-      window.parent.end_meeting_button_click(localParticipant.id);
+      // if (typeof window.parent.end_meeting_button_click === 'function') {
+      //     window.parent.end_meeting_button_click(localParticipant.id);
+      // }      
       // To run on localhost uncomment below code.
-      // window.parent.postMessage({type:"end_meeting_button_click", clegId: localParticipant.id}, '*'); // added by Salim
+      window.parent.postMessage({type:"end_meeting_button_click", clegId: localParticipant.id}, '*'); // added by Salim
       end();
       setIsPopupOpen(false);
       toast(
@@ -846,7 +849,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
               )}
             </Popover>
             <div
-              style={{ zIndex: 999 }}
+              // style={{ zIndex: 999 }}
+              style={{ zIndex: 9 }}
               className={`${tooltipShow ? "" : "hidden"
                 } overflow-hidden flex flex-col items-center justify-center pb-4`}
               ref={tooltipRef}
@@ -876,12 +880,12 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
   const isNewMobile = useIsMobile(windowsize);
 
 
-  const ScreenShareBTN = ({ isTab }) => {
+  const ScreenShareBTN = ({ isMobile, isTab }) => {
     const { localScreenShareOn, toggleScreenShare, presenterId } = useMeeting();
     
-    if(isMobile){
-      return null;
-    }
+    // if(isMobile){
+    //   return null;
+    // }
 
     return isNewMobile ? (
       <MobileIconButton
@@ -1007,7 +1011,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
         bgColor="bg-red-150"
         onClick={() => {
           //console.log(localParticipant.id);
-          window.parent.leave_meeting_button_click(localParticipant.id);
+          if (typeof window.parent.leave_meeting_button_click === 'function') {
+              window.parent.leave_meeting_button_click(localParticipant.id);
+          }
           // For Localhost uncomment the below line and comment the above line
           // window.parent.postMessage({type:"leave_meeting_button_click", clegId: localParticipant.id}, '*'); // added by Salim
           toast(
@@ -1035,7 +1041,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
       />
     );
   };
-console.log("chatEnabled: " +chatEnabled);
+    //console.log("chatEnabled: " +chatEnabled);
    const ChatBTN = ({ isMobile, isTab }) => {
     // Only render if chat is enabled
     // if (!chatEnabled) {

@@ -36,7 +36,8 @@ export function JoiningScreen({
   customAudioStream,
   customVideoStream,
   setCustomAudioStream,
-  setCustomVideoStream
+  setCustomVideoStream,
+  meetingTitle
 }) {
 
   const {
@@ -455,7 +456,9 @@ export function JoiningScreen({
   return (
     <>
       <div className="overflow-y-auto flex flex-col flex-1 h-screen bg-white">
-        <div className="flex flex-1 flex-col md:flex-row items-center justify-center md:m-[72px] ml-16 mr-16 mt-9 mb-0">
+        <div className='flex flex-col md:mt-[85px] mt-5 mb-0 pb-0 text-xl items-center justify-center' >{meetingTitle}</div>
+        <div className="flex flex-col md:flex-row items-center justify-center md:mt-[30px] ml-16 mr-16 mb-0" >
+        {/* <div className="flex flex-1 flex-col md:flex-row items-center justify-center md:m-[72px] ml-16 mr-16 mt-0 mb-0" > */}
           <div className="container grid  md:grid-flow-col grid-flow-row ">
             <div className="grid grid-cols-12" >
               <div className="md:col-span-7 2xl:col-span-7 col-span-12 ">

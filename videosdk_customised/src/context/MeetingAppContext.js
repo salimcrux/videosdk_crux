@@ -22,6 +22,7 @@ export const MeetingAppProvider = ({
   participantMode,
   clegId,
   BgUrl,
+  meetingTitle,
 }) => {
   // 🔊 Device & Permissions
   const [selectedMicDevice, setSelectedMicDevice] = useState({ id: null, label: null });
@@ -62,6 +63,10 @@ export const MeetingAppProvider = ({
   const [ParticipantPanelView, setParticipantPanelView] = useState("");
   const [skipJoinScreen, setSkipJoinScreen] = useState("");
   const [testUrl, setTestUrl] = useState("");
+  const [canToggleRemoteMic, setcanToggleRemoteMic] = useState("");
+  const [canToggleRemoteCam, setcanToggleRemoteCam] = useState("");
+  const [canChangeSelfResolution, setcanChangeSelfResolution] = useState("");
+  const [canChangeRemoteResolution, setcanChangeRemoteResolution] = useState("");
 
   useEffect(() => {
     const config = getConfig();
@@ -92,6 +97,42 @@ export const MeetingAppProvider = ({
     );
     setSkipJoinScreen(config.skipJoinScreen);
     setTestUrl(config.testUrl);
+    setcanToggleRemoteMic(
+      typeof getConfig().canToggleRemoteMic !== 'undefined'
+        ? getConfig().canToggleRemoteMic === false || 
+        getConfig().canToggleRemoteMic === "false" ||
+        getConfig().canToggleRemoteMic === ""
+          ? false
+          : true
+        : true
+    );    
+    setcanToggleRemoteCam(
+      typeof getConfig().canToggleRemoteCam !== 'undefined'
+        ? getConfig().canToggleRemoteCam === false || 
+        getConfig().canToggleRemoteCam === "false" ||
+        getConfig().canToggleRemoteCam === ""
+          ? false
+          : true
+        : true
+    );
+    setcanChangeSelfResolution(
+      typeof getConfig().canChangeSelfResolution !== 'undefined'
+        ? getConfig().canChangeSelfResolution === false || 
+        getConfig().canChangeSelfResolution === "false" ||
+        getConfig().canChangeSelfResolution === ""
+          ? false
+          : true
+        : true
+    );
+    setcanChangeRemoteResolution(
+      typeof getConfig().canChangeRemoteResolution !== 'undefined'
+        ? getConfig().canChangeRemoteResolution === false || 
+        getConfig().canChangeRemoteResolution === "false" ||
+        getConfig().canChangeRemoteResolution === ""
+          ? false
+          : true
+        : true
+    );
   }, []);
 
   useEffect(() => {
@@ -156,6 +197,10 @@ export const MeetingAppProvider = ({
         ParticipantPanelView,
         skipJoinScreen,
         testUrl,
+        canToggleRemoteMic,
+        canToggleRemoteCam,
+        canChangeSelfResolution,
+        canChangeRemoteResolution,
 
         // ⚙️ Initial Join Settings
         initialMicOn,

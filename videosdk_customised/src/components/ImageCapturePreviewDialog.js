@@ -191,7 +191,9 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen, participantId }) => {
       }).then((json) => {
         console.log(json);
         if (json.status == 'success') {
-          window.parent.suttle_notify_mini("Image uploaded successfully","upload","green");
+          if (typeof window.parent.suttle_notify_mini === 'function') {
+              window.parent.suttle_notify_mini("Image uploaded successfully","upload","green");
+          }          
           //window.parent.postMessage({ type: "suttle_notify_mini", message: "Saved!" }, "http://localhost:3000");
         } else {
           window.parent.suttle_notify_mini("Image upload failed","upload","red");

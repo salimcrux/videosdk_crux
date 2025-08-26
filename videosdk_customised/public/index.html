@@ -34,8 +34,8 @@
       const title = params.get('title');
       const pName = params.get('pName');
       const pid = params.get('pid');
-      //const redirectUrl = params.get('redirectUrl');
-      const redirectUrl = "";
+      const redirectUrl = params.get('redirectUrl');
+      // const redirectUrl = "";
 
       window.APP_CONFIG = {
         token: token,        
@@ -51,9 +51,14 @@
         promoText: "Promo Text ....",  
         AllowChat: false,   // CLient and Admin -- Done
         AllowRaiseHand: true,  // not displayed on agent mobile if true
-        AllowScreenShare: true,
+        AllowScreenShare: false,
         ParticipantPanelView: true,
-        JoinWithInteraction: true, // default 
+        JoinWithInteraction: false, 
+        canToggleRemoteMic: true, 
+        canToggleRemoteCam: true,
+        canChangeSelfResolution: true,
+        canChangeRemoteResolution: true,
+        targetWindow: "top"
                 
       };
     </script>

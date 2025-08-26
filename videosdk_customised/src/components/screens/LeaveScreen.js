@@ -1,7 +1,11 @@
-export function LeaveScreen({ setIsMeetingLeft, isMeetingLeft, RedirectUrl }) {
+export function LeaveScreen({ setIsMeetingLeft, isMeetingLeft, RedirectUrl, TargetWindow }) {
   setIsMeetingLeft(true);
   if (isMeetingLeft && RedirectUrl) {
-    window.top.location.href = RedirectUrl;
+    if(TargetWindow === "top") {
+      window.top.location.href = RedirectUrl;
+    } else {
+      window.location.href = RedirectUrl;
+    }
   } else {
     return (
       <div className="bg-white h-screen flex flex-col flex-1 items-center justify-center">

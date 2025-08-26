@@ -16,6 +16,7 @@ const App = () => {
   const [micOn, setMicOn] = useState(false);
   const [webcamOn, setWebcamOn] = useState(false);
   const [RedirectUrl, setRedirectUrl] = useState("");
+  const [TargetWindow, setTargetWindow] = useState("");
   const [BgUrl, setBgUrl] = useState("");
   const [customAudioStream, setCustomAudioStream] = useState(null);
   const [customVideoStream, setCustomVideoStream] = useState(null)
@@ -30,6 +31,7 @@ const App = () => {
   const [JoinWithInteraction, setJoinWithInteraction] = useState("");
 
   const [chatEnabled, setChatEnabled] = useState("");
+  const meetingTitle = getConfig().title;
 
   const useRaisedHandParticipants = () => {
     const raisedHandsParticipantsRef = useRef();
@@ -82,6 +84,7 @@ const App = () => {
     setParticipantName(getConfig().pName);
     setClegId(getConfig().pid);
     setRedirectUrl(getConfig().redirectUrl);
+    setTargetWindow(getConfig().targetWindow);
     setJoinWithInteraction(
       typeof getConfig().JoinWithInteraction !== 'undefined'
         ? getConfig().JoinWithInteraction === false || 
@@ -174,6 +177,7 @@ const App = () => {
           setIsMeetingLeft={setIsMeetingLeft}
           isMeetingLeft={isMeetingLeft}
           RedirectUrl={RedirectUrl}
+          TargetWindow={TargetWindow}
         />
       ) : (
         <Suspense fallback={<WaitingToJoinScreen />}>
@@ -196,6 +200,7 @@ const App = () => {
             customVideoStream={customVideoStream}
             setCustomAudioStream={setCustomAudioStream}
             setCustomVideoStream={setCustomVideoStream}
+            meetingTitle={meetingTitle}
           />
         </Suspense>
       )}

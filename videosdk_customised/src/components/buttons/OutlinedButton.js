@@ -201,7 +201,8 @@ export const OutlinedButton = ({
         </div>
       </div>
       <div
-        style={{ zIndex: 999 }}
+        // style={{ zIndex: 999 }}
+        style={{ zIndex: 9 }}
         className={`${
           tooltipShow && (mouseOver || mouseDown) ? "" : "hidden"
         } overflow-hidden flex flex-col items-center justify-center`}

@@ -1,20 +1,6 @@
 <?php
         session_start();
-/*
-        $clegid = $_SESSION["current_video_leg_id"];
-        if($clegid == $_GET["clegid"]){
-                //header("location: https://cifuat.cruxvoice.in/webphone/");
-        }else{
-                $_SESSION["current_video_leg_id"] = $_GET["clegid"];
-        }
-*/
-        $mode = isset($_GET['mode']) ? $_GET['mode'] : '';
-        $token = isset($_GET['token']) ? $_GET['token'] : '';
-        $roomId = isset($_GET['roomid']) ? $_GET['roomid'] : '';
-        $pName = isset($_GET['pName']) ? $_GET['pName'] : '';
-        $pid = isset($_GET['pid']) ? $_GET['pid'] : '';
-        $title = isset($_GET['title']) ? $_GET['title'] : '';
-        $redirectUrl = isset($_GET['redirectUrl']) ? $_GET['redirectUrl'] : '';
+        $conf = json_decode(file_get_contents('config.json'), true);
 ?>
 <!doctype html>
 <html lang="en">
@@ -22,34 +8,45 @@
                 <meta charset="utf-8"/>
                 <meta name="viewport" content="width=device-width,initial-scale=1"/>
                 <meta name="theme-color" content="#000000"/>
-                <meta name="description" content="Web site created using create-react-app"/>
                 <link rel="manifest" href="./manifest.json"/>
-                <title>React App</title>
+                <title>CruxVideo</title>
                 <script>
-                window.APP_CONFIG={
-                        token: "<?php echo htmlspecialchars($token); ?>",
-                        roomId: "<?php echo htmlspecialchars($roomId); ?>",
-                        mode: "<?php echo htmlspecialchars($mode); ?>",
-                        title: "<?php echo htmlspecialchars($title); ?>",
-                        pName: "<?php echo htmlspecialchars($cname); ?>",
-                        pid: "<?php echo htmlspecialchars($pid); ?>",
-                        redirectUrl: "<?php echo $redirectUrl; ?>",
-                        vbgUrl:"IPRU_AGENT_BG_1.jpeg",
-                        captureImgSubmitApi: "/webphone/video/api/save_image/",
-                        promoUrl:"Infographics.mp4",
-                        promoText:"Promo Text here ....",
-                        AllowRaiseHand: false,  
-                        AllowScreenShare: false,
-                        ParticipantPanelView: false,
-                        JoinWithInteraction: true, 
-                        AllowChat: false,
-                }
+
+                        function parseBoolean(str) {
+                                return typeof str === 'string' && str.toLowerCase() === 'true';
+                        }
+
+                        const params = new URLSearchParams(window.location.search);
+
+                        window.APP_CONFIG={
+                                mode: params.get('mode'),
+                                token: params.get('token'),
+                                roomId: params.get('roomid'),
+                                title: params.get('title'),
+                                pName: params.get('pname'),
+                                pid: params.get('pid'),
+                                redirectUrl: (params.has('redirecturl') ? params.get('redirecturl'):''),
+                                vbgUrl:(params.has('videobg') ? params.get('videobg'):''),
+                                captureImgSubmitApi:(params.has('imgcaptureapi') ? params.get('imgcaptureapi'):''),
+                                promoUrl:(params.has('promourl') ? params.get('promourl'):''),
+                                promoText:(params.has('promotext') ? params.get('promotext'):''),
+                                AllowRaiseHand:(params.has('raisehand') ? parseBoolean(params.get('raisehand')):false),
+                                AllowChat:(params.has('chat') ? parseBoolean(params.get('chat')):true),
+                                ParticipantPanelView:(params.has('participantbtn') ? parseBoolean(params.get('participantbtn')):true),
+                                AllowScreenShare: (params.has('screenshare') ? parseBoolean(params.get('screenshare')):(params.get('mode')=='AGENT'?true:false)),
+                                JoinWithInteraction: (params.has('joinwithoutinteraction') ? parseBoolean(params.get('joinwithoutinteraction')):(params.get('mode')=='AGENT'?false:true)),
+                                canToggleRemoteMic: (params.has('canToggleRemoteMic') ? parseBoolean(params.get('canToggleRemoteMic')):(params.get('mode')=='AGENT'?true:false)),
+                                canToggleRemoteCam: (params.has('canToggleRemoteCam') ? parseBoolean(params.get('canToggleRemoteCam')):(params.get('mode')=='AGENT'?true:false)),
+                                canChangeSelfResolution: (params.has('canChangeSelfResolution') ? parseBoolean(params.get('canChangeSelfResolution')):true),
+                                canChangeRemoteResolution: (params.has('canChangeRemoteResolution') ? parseBoolean(params.get('canChangeRemoteResolution')):(params.get('mode')=='AGENT'?true:false)),
+                                targetWindow: (params.has('targetWindow') ? parseBoolean(params.get('targetWindow')):'self'),
+                        }
                 </script>
-                <script defer="defer" src="./static/js/main.8ec90dd5.js"></script>
-                <link href="./static/css/main.8167f336.css" rel="stylesheet">
+                <script defer="defer" src="./static/js/main.<?php echo $conf["js_id"]; ?>.js"></script>
+                <link href="./static/css/main.<?php echo $conf["css_id"]; ?>.css" rel="stylesheet">
         </head>
         <body>
-                <noscript>You need to enable JavaScript to run this app.</noscript>
+                <noscript>You need to enable JavaScript to run CruxVideo</noscript>
                 <div id="root"></div>
         </body>
 </html>
