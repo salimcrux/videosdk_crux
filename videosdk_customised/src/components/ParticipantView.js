@@ -223,7 +223,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           {micOn ? <MicOnIcon ClientHandle="true" fillcolor="#008000"/> : <MicOffIcon ClientHandle="true" fillcolor="white" />}
           </button>
         </div>)}
-
+                
+        {/* {!isLocal && (participantMode === participantModes.AGENT) && AllowCam && canToggleRemoteCam && ( */}
         {!isLocal && (participantMode === participantModes.AGENT) && canToggleRemoteCam && (
         <div className="absolute bottom-1 right-1">
           <button
@@ -263,7 +264,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           >
           {webcamOn ? <VideoCamOnIcon ClientHandle="true" fillcolor="#FE7A2B"/> : <VideoCamOffIcon ClientHandle="true" fillcolor="white" />}
           </button>
-        </div>)}
+        </div>)}        
 
       {webcamOn && isLocal && canChangeSelfResolution && (
         <div className="absolute top-1 right-11">

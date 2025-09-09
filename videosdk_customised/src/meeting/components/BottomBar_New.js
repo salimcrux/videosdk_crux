@@ -62,6 +62,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
     AllowRaiseHand,
     AllowScreenShare,
     ParticipantPanelView,
+    // AllowCam,
   } = useMeetingAppContext();
   // setInterval(() => {
   // console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
@@ -1391,6 +1392,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
               <PipBTN setIsPipLayoutActive={setIsPipLayoutActive} />
 
               <WebCamBTN />
+              {/* {(participantMode === participantModes.AGENT && (AllowCam) || (participantMode === participantModes.CLIENT && (AllowCam))) && (              
+                <WebCamBTN />
+              )} */}
               <MicBTN />
               
               {/* <ScreenShareBTN

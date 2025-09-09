@@ -67,6 +67,7 @@ export const MeetingAppProvider = ({
   const [canToggleRemoteCam, setcanToggleRemoteCam] = useState("");
   const [canChangeSelfResolution, setcanChangeSelfResolution] = useState("");
   const [canChangeRemoteResolution, setcanChangeRemoteResolution] = useState("");
+  // const [AllowCam, setAllowCam] = useState("");
 
   useEffect(() => {
     const config = getConfig();
@@ -133,6 +134,15 @@ export const MeetingAppProvider = ({
           : true
         : true
     );
+    // setAllowCam(
+    //   typeof getConfig().AllowCam !== 'undefined'
+    //     ? getConfig().AllowCam === false || 
+    //     getConfig().AllowCam === "false" ||
+    //     getConfig().AllowCam === ""
+    //       ? false
+    //       : true
+    //     : true
+    // );
   }, []);
 
   useEffect(() => {
@@ -201,6 +211,7 @@ export const MeetingAppProvider = ({
         canToggleRemoteCam,
         canChangeSelfResolution,
         canChangeRemoteResolution,
+        // AllowCam,
 
         // ⚙️ Initial Join Settings
         initialMicOn,
