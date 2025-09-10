@@ -41,12 +41,13 @@ function ParticipantListItem({ participantId, raisedHand }) {
     }
   }, [stealthModeClicked]);
 
-  const _handleClick = () => {
+  const _handleClick = async() => {
     setIsWhisperModeClicked((s) => !s);
 
     if (isWhisperModeClicked) {
       muteMic();
-      publish(
+      try {
+        await publish(
         {
           participantId: participantId,
           mode: "REMOVE",
@@ -54,10 +55,14 @@ function ParticipantListItem({ participantId, raisedHand }) {
         {
           persist: true,
         }
-      );
+      ); 
+      } catch (error) {
+        
+      }
     } else {
       unmuteMic();
-      publish(
+      try {
+        await publish(
         {
           participantId: participantId,
           mode: "ADD",
@@ -66,6 +71,9 @@ function ParticipantListItem({ participantId, raisedHand }) {
           persist: true,
         }
       );
+      } catch (error) {
+        
+      }
     }
   };
   //----------------//

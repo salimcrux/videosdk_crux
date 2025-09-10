@@ -293,8 +293,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
                 const newResolutionValue = participantResolution?.res === "sd"
                   ? resolutions.hd
                   : resolutions.sd;
-
-                publish(
+                try {
+                  await publish(
                   {
                     resolution: newResolution,
                     resolutionValue: newResolutionValue,
@@ -303,6 +303,9 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
                     persist: true,
                   }
                 );
+                } catch (error) {
+                  
+                }
 
               }}
             >
@@ -339,8 +342,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
                 const newResolutionValue = participantResolution?.res === "sd"
                   ? resolutions.hd
                   : resolutions.sd;
-
-                publish(
+                try {
+                  await publish(
                   {
                     resolution: newResolution,
                     resolutionValue: newResolutionValue,
@@ -349,6 +352,9 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
                     persist: true,
                   }
                 );
+                } catch (error) {
+                  
+                }
 
               }}
             >

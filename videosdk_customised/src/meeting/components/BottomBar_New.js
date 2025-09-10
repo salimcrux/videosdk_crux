@@ -70,8 +70,12 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
 
   const RaiseHandBTN = ({ isMobile, isTab }) => {
     const { publish } = usePubSub("RAISE_HAND");
-    const RaiseHand = () => {
-      publish("Raise Hand");
+    const RaiseHand = async() => {
+      try {
+      await publish("Raise Hand");        
+      } catch (error) {
+        console.log(error)
+      }
     };
 
     const { width } = useWindowSize();
@@ -397,8 +401,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
 
     return (
       <OutlineIconTextButton
-        onClick={() => {
-          publish(
+        onClick={async() => {
+          try {
+          await publish(
             {
               mode:
                 meetingMode === meetingModes.SCREEN_SHARE
@@ -408,7 +413,10 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
             {
               persist: true,
             }
-          );
+          );  
+          } catch (error) {
+            
+          }
         }}
         isFocused={meetingMode === meetingModes.SCREEN_SHARE}
         buttonText={
@@ -959,7 +967,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
       isStealthModeClickedRef.current = stealthModeClicked;
     }, [stealthModeClicked]);
 
-    const _handleClick = () => {
+    const _handleClick = async() => {
       const isStealthModeClicked = isStealthModeClickedRef.current;
       setStealthModeClicked((s) => !s);
 
@@ -968,7 +976,8 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
         disableWebcam();
         disableScreenShare();
 
-        publish(
+        try {
+          await publish(
           {
             participantId: localParticipant.id,
             mode: "ADD",
@@ -977,8 +986,12 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
             persist: true,
           }
         );
+        } catch (error) {
+          
+        }
       } else {
-        publish(
+        try {
+          await publish(
           {
             participantId: localParticipant.id,
             mode: "REMOVE",
@@ -986,7 +999,10 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
           {
             persist: true,
           }
-        );
+        ); 
+        } catch (error) {
+          
+        }
       }
     };
 
