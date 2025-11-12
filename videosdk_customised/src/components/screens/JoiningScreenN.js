@@ -16,7 +16,7 @@ import { createCameraVideoTrack, useMeeting } from "@videosdk.live/react-sdk";  
 import { useMeetingAppContext } from "../../context/MeetingAppContext";
 import useMediaStream from "../../hooks/useMediaStream";
 import { Constants, useMediaDevice } from "@videosdk.live/react-sdk";
-
+import MessageBox from  "../MessageBox";
 
 export function JoiningScreen({
   participantName,
@@ -51,6 +51,12 @@ export function JoiningScreen({
     setIsCameraPermissionAllowed,
     setIsMicrophonePermissionAllowed,
     participantMode,
+    camAllowed,
+    micAllowed,
+    camMandatory,
+    micMandatory,
+    useVirtualBackground,
+    allowedVirtualBackground,
   } = useMeetingAppContext();
 
   const [setting, setSetting] = useState("video");
@@ -60,6 +66,9 @@ export function JoiningScreen({
     mics: [],
     speakers: [],
   });
+
+  const [showPopup, setShowPopup] = useState(false);
+  const [popupMessage, setPopupMessage] = useState("");
 
   const { getVideoTrack, getAudioTrack } = useMediaStream();
   const {
@@ -161,13 +170,14 @@ export function JoiningScreen({
   }, [isMicrophonePermissionAllowed]);
 
   useEffect(() => {
-    checkMediaPermission();
+    checkMediaPermission(camMandatory, micMandatory, camAllowed, micAllowed);
     return () => { };
-  }, []);
+  }, [camMandatory, micMandatory, camAllowed, micAllowed]);
 
   // const webcamOn = useMemo(() => !!videoTrack, [videoTrack]);
   // const micOn = useMemo(() => !!audioTrack, [audioTrack]);
-
+  // console.log("camMandatory Out: "+camMandatory);
+  // console.log("micMandatory: "+micMandatory);
   const isFirefox = navigator.userAgent.toLowerCase().indexOf("firefox") > -1;
   async function requestAudioVideoPermission(mediaType) {
     try {
@@ -222,7 +232,7 @@ export function JoiningScreen({
     getDefaultMediaTracks({ mic: micRef.current, webcam: webcamRef.current });
   }
 
-  const checkMediaPermission = async () => {
+  const checkMediaPermission = async (camMandatory, micMandatory, camAllowed, micAllowed) => {
     try {
       const checkAudioVideoPermission = await checkPermissions();
       const cameraPermissionAllowed = checkAudioVideoPermission.get(
@@ -239,13 +249,19 @@ export function JoiningScreen({
         setMicOn(true);
         getDefaultMediaTracks({ mic: true, webcam: false });
       } else {
-        await requestAudioVideoPermission(Constants.permission.AUDIO);
+        // console.log("micMandatory IN :" +micMandatory);
+        if((micAllowed && micMandatory)) {
+          await requestAudioVideoPermission(Constants.permission.AUDIO);
+        }
       }
       if (cameraPermissionAllowed) {
-        setWebcamOn(true);
+        // setWebcamOn(true);
         getDefaultMediaTracks({ mic: false, webcam: true });
       } else {
-        await requestAudioVideoPermission(Constants.permission.VIDEO);
+        // console.log("camMandatory IN :" +camMandatory);        
+        if(camAllowed && camMandatory) {
+          await requestAudioVideoPermission(Constants.permission.VIDEO);
+         }
       }
     } catch (error) {
       // For firefox, it will request audio and video simultaneously.
@@ -374,7 +390,28 @@ export function JoiningScreen({
       const audioTrack = audioTracks.length ? audioTracks[0] : null;
       setAudioTrack(audioTrack);
     }
+
+    // Display VirtualBG on Joining Screen.
+    // if (webcam) {
+    //   let customTrack;
+    //   if (allowedVirtualBackground) {
+    //     customTrack = await getVideoTrack({
+    //       webcamId: selectedWebcamDevice?.id,
+    //       useVirtualBackground,          
+    //     });
+    //   } else {
+    //     customTrack = await createCameraVideoTrack({
+    //       cameraId: selectedWebcamDevice.id,
+    //       encoderConfig: resolutions.hd,
+    //     });
+    //   }
+    //   setCustomVideoStream(customTrack);
+    //   const videoTracks = customTrack?.getVideoTracks();
+    //   const videoTrack = videoTracks?.length ? videoTracks[0] : null;
+    //   setVideoTrack(videoTrack);
+    // }
     
+    // Without VirtualBG on Joining Screen.
     if (webcam) {
       const customTrack = await createCameraVideoTrack({
         cameraId: selectedWebcamDevice.id,
@@ -385,6 +422,8 @@ export function JoiningScreen({
       const videoTrack = videoTracks?.length ? videoTracks[0] : null;
       setVideoTrack(videoTrack);
     }
+
+
   };
 
   async function startMuteListener() {
@@ -466,7 +505,8 @@ export function JoiningScreen({
                   <div className="relative w-full md:pl-4 sm:pl-10 pl-5  md:pr-4 sm:pr-10 pr-5 ">
                     <div className="w-full relative" style={{ height: "45vh" }}>
                       <video
-                        autoPlay
+                        autoPlay={camAllowed}
+                        // autoPlay
                         playsInline
                         muted
                         ref={videoPlayerRef}
@@ -501,32 +541,61 @@ export function JoiningScreen({
                       {participantMode !== participantModes.STEALTH && (
                         <div className="absolute xl:bottom-6 bottom-4 left-0 right-0">
                           <div className="container grid grid-flow-col space-x-4 items-center justify-center md:-m-2">
-                            {isMicrophonePermissionAllowed ? (<ButtonWithTooltip
-                              onClick={_handleToggleMic}
-                              onState={micEnabled}
-                              mic={true}
-                              OnIcon={MicOnIcon}
-                              OffIcon={MicOffIcon}
-                            />) : <button
-                              disabled
-                              className="rounded-full w-11 h-11 flex items-center justify-center bg-gray-300 text-gray-500 cursor-not-allowed"
-                              title="Microphone permission not granted"
-                            >
-                              <MicOffIcon fillcolor="#050A0E" /> {/* Tailwind gray-400 */}
-                            </button>}
-                            {isCameraPermissionAllowed?(<ButtonWithTooltip
-                              onClick={_toggleWebcam}
-                              onState={webcamEnabled}
-                              mic={false}
-                              OnIcon={WebcamOnIcon}
-                              OffIcon={WebcamOffIcon}
-                            />):<button
-                              disabled
-                              className="rounded-full w-11 h-11 flex items-center justify-center bg-gray-300 text-gray-500 cursor-not-allowed"
-                              title="Microphone permission not granted"
-                            >
-                              <WebcamOffIcon fillcolor="#050A0E" /> {/* Tailwind gray-400 */}
-                            </button>}
+                            {/* If micAllowed=false then invisible the microphone dropdown */}
+                            {micAllowed ? (
+                              isMicrophonePermissionAllowed ? (<ButtonWithTooltip
+                                onClick={_handleToggleMic}
+                                onState={micEnabled}
+                                mic={true}
+                                OnIcon={MicOnIcon}
+                                OffIcon={MicOffIcon}
+                              />
+                            ):( <button
+                                disabled
+                                className="rounded-full w-11 h-11 flex items-center justify-center bg-gray-300 text-gray-500 cursor-not-allowed"
+                                title="Microphone permission not granted"
+                              >
+                                <MicOffIcon fillcolor="#050A0E" /> {/* Tailwind gray-400 */}
+                              </button>)
+                            ):(
+                              <>
+                             <button
+                                disabled
+                                className="rounded-full w-11 h-11 flex items-center justify-center bg-gray-300 text-gray-500 cursor-not-allowed"
+                                title="Mic Not Allowed"
+                              >
+                                <MicOffIcon fillcolor="#050A0E" /> {/* Tailwind gray-400 */}
+                              </button>
+                             </>
+                            )}
+
+                            {/* If camAllowed=false then invisible the camera dropdown */}
+                            {camAllowed ? (
+                              isCameraPermissionAllowed?(<ButtonWithTooltip
+                                onClick={_toggleWebcam}
+                                onState={webcamEnabled}
+                                mic={false}
+                                OnIcon={WebcamOnIcon}
+                                OffIcon={WebcamOffIcon}
+                              />
+                              ):(<button
+                                disabled
+                                className="rounded-full w-11 h-11 flex items-center justify-center bg-gray-300 text-gray-500 cursor-not-allowed"
+                                title="Camera permission not granted"
+                              >
+                                <WebcamOffIcon fillcolor="#050A0E" /> {/* Tailwind gray-400 */}
+                              </button>)
+                            ):(
+                             <>
+                             <button
+                                disabled
+                                className="rounded-full w-11 h-11 flex items-center justify-center bg-gray-300 text-gray-500 cursor-not-allowed"
+                                title="Camera Not Allowed"
+                              >
+                                <WebcamOffIcon fillcolor="#050A0E" /> {/* Tailwind gray-400 */}
+                              </button>
+                             </>
+                            )}
                           </div>
                         </div>
                       )}
@@ -615,25 +684,67 @@ export function JoiningScreen({
                         setVideoTrack={setVideoTrack}
                         onClickStartMeeting={onClickStartMeeting}
                         onClickJoin={async (id) => {
+                          // console.log("JoiningScreen onclick 7777777777777");
                           // window.parent.postMessage({type:"notify", info:"Join Meeting Button Clicked !"}, 'http://localhost:3000'); // added by Salim
                           const token = await getToken();
                           const valid = await validateMeeting({
                             roomId: id,
                             token,
-                          });
-
+                          });                          
+                          // console.log("JoiningScreen onclick 88888888888");
                           if (valid) {
+                            // console.log("JoiningScreen onclick valid 999999999");
                             setToken(token);
                             setMeetingId(id);
                             // if (videoTrack) {
                             //   videoTrack.stop();
                             //   setVideoTrack(null);
                             // }
-                            onClickStartMeeting();
-                            //console.log("pid join:"+clegId);  
+                            //checkMediaPermission();
+                            
+                            if( 
+                            (!camMandatory || (camMandatory && isCameraPermissionAllowed)) &&
+                            (!micMandatory || (micMandatory && isMicrophonePermissionAllowed)) 
+                            ) {
+                              // console.log("camMandatory:"+camMandatory+" micMandatory:"+micMandatory);
+                              // console.log("isCameraPermissionAllowed:"+isCameraPermissionAllowed+" isMicrophonePermissionAllowed:"+isMicrophonePermissionAllowed);
+                              // console.log("JoiningScreen onclick 101010101010");
+
+                              onClickStartMeeting();
+                            } else {
+                              // console.log("JoiningScreen onclick 121221212121212");                                                           
+                              checkMediaPermission(camMandatory, micMandatory, camAllowed, micAllowed);
+                              // console.log("JoiningScreen onclick After checkMediaPermission 131313");
+                              // Check camera denied status
+                              navigator.permissions.query({ name: "camera" }).then((res) => {
+                                // console.log("JoiningScreen onclick - Camera:", res.state);
+                                if (res.state === "denied") {
+                                  //alert("Camera access is denied. Please enable it in your browser settings.");
+                                  setPopupMessage("Camera access is denied. Please enable it in your browser settings.");
+                                  setShowPopup(true); // open popup instead of alert
+                                }
+                              })
+                              .catch((err) => {
+                                console.error("Error checking camera permission:", err);
+                              });
+
+                              // Check microphone denied status
+                              navigator.permissions.query({ name: "microphone" }).then((res) => {
+                                // console.log("JoiningScreen onclick microphone:", res.state);
+                                if (res.state === "denied") {
+                                  //alert("Microphone access is denied. Please enable it in your browser settings.");
+                                  setPopupMessage("Microphone access is denied. Please enable it in your browser settings.");
+                                  setShowPopup(true); // open popup instead of alert
+                                }
+                              })
+                              .catch((err) => {
+                                console.error("Error checking Microphone permission:", err);
+                              });
+                            }
+                            // console.log("JoiningScreen onclick 1414141414");   
                             window.parent.join_button_click(clegId);
                             // Uncomment below For Localhost                   
-                            //window.parent.postMessage({type:"join_button_click", clegId: clegId, status:'n'}, '*'); // added by Salim
+                            // window.parent.postMessage({type:"join_button_click", clegId: clegId, status:'n'}, '*'); // added by Salim
                           } else alert("Invalid Meeting Id");
                         }}
                       // ***** Commented by salim ************
@@ -674,6 +785,14 @@ export function JoiningScreen({
         title="Mic or webcam not available"
         subTitle="Please connect a mic and webcam to speak and share your video in the meeting. You can also join without them."
       />
+
+      <MessageBox
+        message={popupMessage}
+        isOpen={showPopup}
+        onClose={() => setShowPopup(false)}
+      />
     </>
+
+    
   );
 }

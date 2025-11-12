@@ -34,7 +34,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
     enableMic
   } = useParticipant(participantId);
 
-  const { canToggleRemoteMic,canToggleRemoteCam,canChangeSelfResolution,canChangeRemoteResolution,saveImgUrl,maintainVideoAspectRatio, maintainLandscapeVideoAspectRatio, participantMode} = useMeetingAppContext();
+  const { camAllowed,micAllowed,canToggleRemoteMic,canToggleRemoteCam,canChangeSelfResolution,canChangeRemoteResolution,saveImgUrl,maintainVideoAspectRatio, maintainLandscapeVideoAspectRatio, participantMode} = useMeetingAppContext();
   const [participantResolution, setParticipantResolution] = useState(null);
 
   const { publish } = usePubSub(`CHANGE_RESOLUTION_${participantId}`, {
@@ -144,6 +144,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
   }, [webcamRef.current, webcamMediaStream]);
 
   return mode === "SEND_AND_RECV" ? (
+  // return (mode === "SEND_AND_RECV" && participantMode !== participantModes.STEALTH) ? (
     <div
       onMouseEnter={() => {
         setMouseOver(true);
@@ -224,7 +225,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           </button>
         </div>)}
                 
-        {/* {!isLocal && (participantMode === participantModes.AGENT) && AllowCam && canToggleRemoteCam && ( */}
+        {/* {!isLocal && (participantMode === participantModes.AGENT) && camAllowed && canToggleRemoteCam && ( */}
         {!isLocal && (participantMode === participantModes.AGENT) && canToggleRemoteCam && (
         <div className="absolute bottom-1 right-1">
           <button

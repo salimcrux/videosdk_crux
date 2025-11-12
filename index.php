@@ -6,8 +6,9 @@
 	$pid = (($_REQUEST)?$_REQUEST['pid']:"" );
 	// $clegid = (($_REQUEST)?$_REQUEST['clegid']:"" );
 	$redirectUrl = "https://www.iciciprulife.com/";
+	$roomId = "uyru-ctzz-81nb";
 	//$redirectUrl = "";
-//echo $participantid; die;
+
 	$curl = curl_init("https://rcvautonew.ipru.co/api/videosdk/get-token/");
 	
 	curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);	
@@ -19,7 +20,9 @@
 	]);
 
 	$token = str_replace('"', '', curl_exec($curl) );
-//echo $token;die;
+	// $token = "";
+	// $roomId = "";
+
 //	$token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTc1MTg3MzU3NSwiZXhwIjoxNzUxODg0Mzc1fQ.Q_rEs8fs_ifcYrGiB3nPm8b1rvhyksk6NNDeqpkqjCA";
 	curl_close($curl);
 
@@ -28,7 +31,7 @@
 	// webphone/video/build_new/
 
 	//$vidUrl = "http://localhost:3001/?mode=".$mode."&token=".$token."&roomid=npsm-q3go-8cc7&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
-	$vidUrl = "http://localhost:3001/?mode=".$mode."&token=".$token."&roomid=uyru-ctzz-81nb&pName=".$pid."&pid=".$pid."&title=Meeting Title Hai"."&redirectUrl=".$redirectUrl;
+	$vidUrl = "http://localhost:3001/?mode=".$mode."&token=".$token."&roomid=".$roomId."&pName=".$pid."&pid=".$pid."&title=Meeting Title"."&redirectUrl=".$redirectUrl;
 	// $vidUrl = "http://192.168.173.250:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
 // echo $vidUrl; die;
 ?>
@@ -74,17 +77,17 @@
 					transform: translate(-50%, 30%);										
 					z-index: 1300;					
 				}	
+							
 				#logo {
-					position: absolute;					
-					top: 88%;
-					left: 1%;					
-					width: 12%;
-					height: 10%;
-					overflow:hidden;
-					/* background:url(imgs/CDPL_TM_Logo.png) center center no-repeat; */
-					background-size: 300px 244px;
-					/* z-index: 1000; */
-				}			
+					position: absolute;
+					top: 88%;          
+					left: 1%;
+					width: 15%;        
+					max-width: 300px;  
+					height: auto;      
+					display: block;    
+				}
+
 				@media only screen and (max-width: 768px) {
 					#loadertext {
 						top: 65%;
@@ -93,10 +96,14 @@
 					#vc {
 						background-size: 200px 162px;
 					}
-					#logo {
-						/* left: -408; */
-						background-size: 280px 200px;
+					#logo {		
+						top: 90%;				
+						/* width: 25%; */
 					}
+					/* #logo {
+						left: -408;
+						background-size: 280px 200px;
+					} */
 				}
 		</style>
 		<script>					
@@ -153,10 +160,10 @@
 					// 	suttle_notify_mini("Notification", event.data.message, "success");
 					// }
 
-					// If Camera icon is clicked in src/Participantview.js Line 225.
-					// if (event.data.type === "showCamNotification") {
-					// 	image_capture_icon_click(event.data.clegId);
-					// }
+					//If Camera icon is clicked in src/Participantview.js Line 225.
+					if (event.data.type === "showCamNotification") {
+						image_capture_icon_click(event.data.clegId);
+					}
 
 					// If Camera icon is clicked in src/Participantview.js Line 225.
 					// if (event.data.type === "notify") {
@@ -245,14 +252,14 @@
 				id="videosdk-frame" 
 				src="<?php echo $vidUrl; ?>" 
 				width="100%" 
-				height="90%" 
+				height="100%" 
 				allow="camera *; microphone *; fullscreen; display-capture; encrypted-media; midi; encrypted-media " 
 				style="border: 0px;"
 				onload="init()"
 				>
 			</iframe>
-			<!-- <div id="logo"></div> -->
-			<img id="logo" src="imgs/CDPL_TM_Logo.png" alt="">			
+			<!-- <div id="logo"></div> -->			
+			<img id="logo" src="imgs/CDPL_TM_Logo.png" alt="">
 		</div>
 		
 	</body>

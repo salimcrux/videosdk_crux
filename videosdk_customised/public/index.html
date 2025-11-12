@@ -45,21 +45,24 @@
         pName: pName,
         pid: pid,
         redirectUrl: redirectUrl,
-        vbgUrl: "IPRU_AGENT_BG_1.jpeg",
+        vbgUrl: "media/ipru_background.jpeg",
         captureImgSubmitApi: "http://localhost:3000/videosdk_crux/api/save_image/", // saveImgUrl: "/api/save_image/",        
-        promoUrl: "Infographics.mp4",
+        promoUrl: "media/infographics.mp4",
         promoText: "Promo Text ....",  
         AllowChat: false,   // CLient and Admin -- Done
-        AllowRaiseHand: true,  // not displayed on agent mobile if true
-        AllowScreenShare: false,
-        ParticipantPanelView: true,
-        JoinWithInteraction: false, 
+        AllowRaiseHand: false,  // not displayed on agent mobile if true
+        AllowScreenShare: true,
+        ParticipantPanelView: true,         
         canToggleRemoteMic: true, 
         canToggleRemoteCam: true,
         canChangeSelfResolution: true,
         canChangeRemoteResolution: true,
         targetWindow: "top",
-        // AllowCam: false       
+        JoinWithInteraction: false,
+        camAllowed: true,   
+        camMandatory: true,
+        micAllowed: true,        
+        micMandatory: true,  
       };
     </script>
   </head>

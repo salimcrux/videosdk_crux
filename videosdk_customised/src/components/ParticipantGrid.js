@@ -1,4 +1,5 @@
 import React from "react";
+import { useMeeting } from "@videosdk.live/react-sdk";
 import { useMediaQuery } from "react-responsive";
 import { useMeetingAppContext } from "../context/MeetingAppContext";
 import { participantModes } from "../utils/common";
@@ -21,6 +22,8 @@ let searchParams = new URLSearchParams(url.search);
 // const meetingTitle = searchParams.get("title");
 const meetingTitle = getConfig().title;
 // ***********************************************//
+  const { participants } = useMeeting();
+  console.log("Participants: ",participants);
 
   const gtThanMD = useMediaQuery({ minWidth: 768 });
 
@@ -128,7 +131,17 @@ const meetingTitle = getConfig().title;
                         {participantId == "NULL" ? (
                           <PromoInfographic title={promoText} url={promoUrl}/>
                           // <PromoImage />
-                        ) : (
+                        ) : ( 
+                          //   participants.filter((p) => p.mode !== participantModes.STEALTH)
+                          //   .map((p) => (
+                          //     <MemoizedParticipant
+                          //       key={p.id}
+                          //       participantId={p.id}
+                          //       showImageCapture={participantMode === participantModes.AGENT}
+                          //       showResolution={participantMode === participantModes.AGENT}
+                          //     />
+                          // ))
+                          
                           <MemoizedParticipant
                             participantId={participantId}
                             showImageCapture={

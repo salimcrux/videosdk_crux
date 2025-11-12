@@ -6,6 +6,8 @@ import { MeetingContainer } from "./meeting/MeetingContainer";
 import { MeetingAppProvider } from "./context/MeetingAppContext";
 import WaitingToJoinScreen from "./components/screens/WaitingToJoinScreen";
 import { participantModes } from "./utils/common";
+import { validateMeeting } from "./api";
+import NotAuthorized from "./components/screens/NotAuthorized";
 import getConfig from "./config";
 
 const App = () => {
@@ -23,15 +25,16 @@ const App = () => {
 
   const [isMeetingStarted, setMeetingStarted] = useState(false);
   const [isMeetingLeft, setIsMeetingLeft] = useState(false);
-  const [raisedHandsParticipants, setRaisedHandsParticipants] = useState([]);
-
-  // const [skipJoinScreenClient, setskipJoinScreenClient] = useState("");
-  // const [skipJoinScreenAgent, setskipJoinScreenAgent] = useState("");
-  
+  const [raisedHandsParticipants, setRaisedHandsParticipants] = useState([]);  
   const [JoinWithInteraction, setJoinWithInteraction] = useState("");
-
   const [chatEnabled, setChatEnabled] = useState("");
   const meetingTitle = getConfig().title;
+
+  const [camPermissionN, setcamPermissionN] = useState("");
+  const [micPermissionN, setmicPermissionN] = useState("");
+  const [camMandatoryN, setcamMandatoryN] = useState("");
+  const [micMandatoryN, setmicMandatoryN] = useState("");
+  const [isAuthorized, setIsAuthorized] = useState(null); // null = loading, true = ok, false = not authorized
 
   const useRaisedHandParticipants = () => {
     const raisedHandsParticipantsRef = useRef();
@@ -103,34 +106,112 @@ const App = () => {
           ? false
           : true
         : true
-    );
-
-    // setClegId(getConfig().clegId);
-    // setToken(searchParams.get("token"));
-    // setMeetingId(searchParams.get("roomid"));
-    // setParticipantName(searchParams.get("cname"));
-    // setClegId(searchParams.get("clegid"));
-    // setRedirectUrl(searchParams.get("redirect_url"));
+    );    
     setBgUrl(searchParams.get("bgurl"));
+    setcamMandatoryN(
+      typeof getConfig().camMandatory !== 'undefined'
+        ? getConfig().camMandatory === false || 
+        getConfig().camMandatory === "false" ||
+        getConfig().camMandatory === ""
+          ? false
+          : true
+        : true
+    );
+    setmicMandatoryN(
+      typeof getConfig().micMandatory !== 'undefined'
+        ? getConfig().micMandatory === false || 
+        getConfig().micMandatory === "false" ||
+        getConfig().micMandatory === ""
+          ? false
+          : true
+        : true
+    );
   }, []);
 
   const [mode, setMode] = useState("SEND_AND_RECV"); // fallback mode
 
-  // let agentMode = "";
-  // let clientMode = "";
-  // if (skipJoinScreenAgent && skipJoinScreenClient) {
-  //   agentMode = "AGENT";
-  //   clientMode = "CLIENT";
-  // } else if (skipJoinScreenAgent) {
-  //   agentMode = "AGENT";
-  //   clientMode = "";
-  // } else if (skipJoinScreenClient) {
-  //   agentMode = "";
-  //   clientMode = "CLIENT";
-  // } 
+  // Check Token And MeetingID
+  // -----------------------------------------------------------------------------------
+  // console.log("Token: "+ token);
+  // console.log("MeetingId: "+ meetingId);
+    
+  useEffect(() => {
+    const checkAuth = async () => {
+      // Case 1: token or meetingId missing
+      if (!token || !meetingId) {
+        setIsAuthorized(false);
+        return;
+      }
+
+      try {
+        setIsAuthorized(null); // show "Checking..." while validating
+        const valid = await validateMeeting({
+          roomId: meetingId,
+          token,
+        });
+        // console.log("Validating meeting:", valid);
+        setIsAuthorized(valid ? true : false);
+      } catch (err) {
+        console.error("Error validating meeting:", err);
+        setIsAuthorized(false);
+      }
+    };
+
+    // Only run after the config has been loaded at least once
+    if (token !== undefined || meetingId !== undefined) {
+      checkAuth();
+    }
+  }, [token, meetingId]);
+
+  // -----------------------------------------------------------------------------
+  
+  // By Salim
+  useEffect(() => {
+    if (camMandatoryN) {
+      // Check camera permission status
+      navigator.permissions.query({ name: "camera" }).then((res) => {       
+        if (res.state === "granted") {
+          setcamPermissionN(true);
+        } else {
+          setcamPermissionN(false);
+        }
+      })
+      .catch((err) => {
+        console.error("Error checking camera permission:", err);
+      });
+    } else {
+      // setcamPermissionN(true);
+    }
+
+    if (micMandatoryN) {
+      // Check microphone denied status
+      navigator.permissions.query({ name: "microphone" }).then((res) => {        
+        if (res.state === "granted") {
+          setmicPermissionN(true);
+        } else {
+          setmicPermissionN(false);
+        }
+      })
+      .catch((err) => {
+        console.error("Error checking Microphone permission:", err);
+      });
+    } else {
+      // if not mandatory, treat as allowed
+      // setmicPermissionN(true);
+    }
+  }, [camMandatoryN, micMandatoryN]); 
+  
+  // console.log("App camPermission: "+camPermissionN);
+  // console.log("App micPermission: "+micPermissionN);
+  // console.log("App isMeetingLeft: "+isMeetingLeft);
 
   return (
     <>
+    {isAuthorized === null ? (
+      <div></div>
+    ) : !isAuthorized ? (
+      <NotAuthorized />
+    ) : (
       <MeetingAppProvider
           clegId={clegId}
           BgUrl={BgUrl}
@@ -142,7 +223,8 @@ const App = () => {
       // ((participantMode === "AGENT") && clegId && meetingId && token && !isMeetingLeft) ? (
       // ( (participantMode === agentMode || participantMode === clientMode) && clegId && meetingId && token && !isMeetingLeft) ? (
       // (((participantMode === "AGENT" ) || (participantMode === "CLIENT" && !JoinWithInteraction)) && clegId && meetingId && token && !isMeetingLeft) ? (
-      (( (participantMode === "AGENT" && !JoinWithInteraction) || (participantMode === "CLIENT" && !JoinWithInteraction)) && clegId && meetingId && token && !isMeetingLeft) ? (      
+      // (( (participantMode === "AGENT" && !JoinWithInteraction) || (participantMode === "CLIENT" && !JoinWithInteraction)) && clegId && meetingId && token && !isMeetingLeft && (!camMandatoryN || camPermissionN) && (!micMandatoryN || micPermissionN)) ? (      
+      (( (participantMode === "AGENT" && !JoinWithInteraction) || (participantMode === "CLIENT" && !JoinWithInteraction) || (participantMode === "STEALTH" || (participantMode === "SCREENSHARE"))) && clegId && meetingId && token && !isMeetingLeft && (!camMandatoryN || camPermissionN) && (!micMandatoryN || micPermissionN)) ? (      
           <MeetingProvider
             config={{
               meetingId,
@@ -153,6 +235,7 @@ const App = () => {
               multiStream: false,
               customCameraVideoTrack: customVideoStream,
               customMicrophoneAudioTrack: customAudioStream,
+              mode : participantMode === participantModes.STEALTH ? "RECV_ONLY" : "SEND_AND_RECV",
               metaData: {
                 mode: participantMode,
                 clegId: clegId,
@@ -205,6 +288,7 @@ const App = () => {
         </Suspense>
       )}
       </MeetingAppProvider>
+    )}
     </>
   );
 };

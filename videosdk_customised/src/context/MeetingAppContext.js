@@ -67,7 +67,10 @@ export const MeetingAppProvider = ({
   const [canToggleRemoteCam, setcanToggleRemoteCam] = useState("");
   const [canChangeSelfResolution, setcanChangeSelfResolution] = useState("");
   const [canChangeRemoteResolution, setcanChangeRemoteResolution] = useState("");
-  // const [AllowCam, setAllowCam] = useState("");
+  const [camAllowed, setcamAllowed] = useState("");
+  const [micAllowed, setmicAllowed] = useState("");
+  const [camMandatory, setcamMandatory] = useState("");
+  const [micMandatory, setmicMandatory] = useState("");
 
   useEffect(() => {
     const config = getConfig();
@@ -134,15 +137,42 @@ export const MeetingAppProvider = ({
           : true
         : true
     );
-    // setAllowCam(
-    //   typeof getConfig().AllowCam !== 'undefined'
-    //     ? getConfig().AllowCam === false || 
-    //     getConfig().AllowCam === "false" ||
-    //     getConfig().AllowCam === ""
-    //       ? false
-    //       : true
-    //     : true
-    // );
+    setcamAllowed(
+      typeof getConfig().camAllowed !== 'undefined'
+        ? getConfig().camAllowed === false || 
+        getConfig().camAllowed === "false" ||
+        getConfig().camAllowed === ""
+          ? false
+          : true
+        : true
+    );
+    setmicAllowed(
+      typeof getConfig().micAllowed !== 'undefined'
+        ? getConfig().micAllowed === false || 
+        getConfig().micAllowed === "false" ||
+        getConfig().micAllowed === ""
+          ? false
+          : true
+        : true
+    );
+    setcamMandatory(
+      typeof getConfig().camMandatory !== 'undefined'
+        ? getConfig().camMandatory === false || 
+        getConfig().camMandatory === "false" ||
+        getConfig().camMandatory === ""
+          ? false
+          : true
+        : true
+    );
+    setmicMandatory(
+      typeof getConfig().micMandatory !== 'undefined'
+        ? getConfig().micMandatory === false || 
+        getConfig().micMandatory === "false" ||
+        getConfig().micMandatory === ""
+          ? false
+          : true
+        : true
+    );
   }, []);
 
   useEffect(() => {
@@ -211,7 +241,10 @@ export const MeetingAppProvider = ({
         canToggleRemoteCam,
         canChangeSelfResolution,
         canChangeRemoteResolution,
-        // AllowCam,
+        camAllowed,
+        micAllowed,
+        camMandatory,
+        micMandatory,
 
         // ⚙️ Initial Join Settings
         initialMicOn,

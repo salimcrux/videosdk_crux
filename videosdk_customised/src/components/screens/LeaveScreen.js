@@ -1,5 +1,6 @@
 export function LeaveScreen({ setIsMeetingLeft, isMeetingLeft, RedirectUrl, TargetWindow }) {
   setIsMeetingLeft(true);
+  console.log("Leave Screen isMeetingLeft: "+isMeetingLeft);
   if (isMeetingLeft && RedirectUrl) {
     if(TargetWindow === "top") {
       window.top.location.href = RedirectUrl;

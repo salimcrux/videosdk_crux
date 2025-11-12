@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { useMeeting } from "@videosdk.live/react-sdk";
+import { useMeeting, Constants } from "@videosdk.live/react-sdk";
 import { MemoizedParticipantGrid } from "../../components/ParticipantGrid";
 import PipLayout from "../../components/PipLayout";
 
@@ -38,12 +38,18 @@ function ParticipantsViewer({ isPipLayoutActive, isPresenting, sideBarMode }) {
       ...regularParticipantIds,
     ].slice(0, isPresenting ? (isMobile ? 2 : 6) : 16);
 
+    const filteredParticipants = ids
+      .filter((participantId) => {
+        return participants.get(participantId)?.mode === Constants.modes.SEND_AND_RECV;
+      }).slice(0, 16);
+
     if (activeSpeakerId) {
       if (!ids.includes(activeSpeakerId)) {
         ids[ids.length - 1] = activeSpeakerId;
       }
     }
-    return ids;
+    //return ids;
+    return filteredParticipants;
   }, [
     participants,
     activeSpeakerId,

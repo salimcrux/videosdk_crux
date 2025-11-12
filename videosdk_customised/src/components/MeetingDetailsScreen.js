@@ -149,6 +149,10 @@ export function MeetingDetailsScreen({
     setSelectedMicDevice,
     setSelectedWebcamDevice,
     setSelectedSpeaker,
+    camAllowed,
+    micAllowed,
+    camMandatory,
+    micMandatory,
   } = useMeetingAppContext();
 
   const [selectedMicLabel, setSelectedMicLabel] = useState(null);
@@ -208,8 +212,8 @@ export function MeetingDetailsScreen({
     // }
     // fD();    
     if (participantMode === participantModes.AGENT) {
-      setIscreateMeetingClicked(true);
-      setIsJoinMeetingClicked(true);
+      // setIscreateMeetingClicked(true);
+      // setIsJoinMeetingClicked(true);
     }
   }, []);
   // ***************************************** //
@@ -298,6 +302,8 @@ export function MeetingDetailsScreen({
         {/* <div className="col-span-12 mt-1 2xl:h-20 xl:h-14 lg:h-14 md:h-14 sm:h-14 h-12"></div> */}
         <div className="col-span-12 h-[2rem] sm:h-[3.5rem] md:h-[29%] lg:h-[27.5%] xl:h-[27%] 2xl:h-[28%] min-h-[15%]"></div>
         {/* Camera Check */}
+        {(camAllowed) && (
+        <>
         <div className="w-full">
           <div className="grid container grid-flow-col">
             <div className="grid grid-cols-12">
@@ -308,17 +314,28 @@ export function MeetingDetailsScreen({
                     <Popover className="relative">
                       {({ close }) => (
                         <>
-                          <Popover.Button className="flex w-full" disabled={!isCameraPermissionAllowed}>
+                          {/* <Popover.Button className="flex w-full" disabled={!isCameraPermissionAllowed}> */}
+                          <Popover.Button className="flex w-full" disabled={!camAllowed || !isCameraPermissionAllowed}>
                             <button
-                              className={`flex items-center justify-between text-black w-full rounded-xl py-1 px-2 border ${isCameraPermissionAllowed
+                              // className={`flex items-center justify-between text-black w-full rounded-xl py-1 px-2 border ${isCameraPermissionAllowed
+                              className={`flex items-center justify-between text-black w-full rounded-xl py-1 px-2 border ${camAllowed && isCameraPermissionAllowed
                                 ? "bg-white border-iprured-100 cursor-pointer"
                                 : "bg-gray-200 border-gray-300 cursor-not-allowed opacity-60"
                                 }`}
-                              disabled={!isCameraPermissionAllowed}
+                              // disabled={!isCameraPermissionAllowed}
+                              disabled={!camAllowed || !isCameraPermissionAllowed}                             
                             >
-                              {isCameraPermissionAllowed
+                              {/* {isCameraPermissionAllowed
                                 ? selectedWebcamDevice?.label ? selectedWebcamDevice?.label : "Select your camera"
-                                : "Permission Not Allowed"}
+                                : "Permission Not Allowed"} */}
+
+                              {camAllowed
+                              ? (
+                                  isCameraPermissionAllowed
+                                    ? (selectedWebcamDevice?.label ? selectedWebcamDevice.label : "Select your camera")
+                                    : "You haven’t given camera permission"
+                                )
+                              : "Camera Not Allowed"}
                               <ChevronDownIcon
                                 className="h-4 w-4"
                                 style={{ color: "#aa2329" }}
@@ -399,7 +416,11 @@ export function MeetingDetailsScreen({
             </div>
           </div>
         </div>
+        </>
+        )}
         {/* Mic Check */}
+        {(micAllowed) && (
+        <>
         <div className="w-full ">
           <div className="grid container grid-flow-col ">
             <div className="grid grid-cols-12">
@@ -412,18 +433,29 @@ export function MeetingDetailsScreen({
                         <>
                           <Popover.Button
                             className="flex w-full"
-                            disabled={!isMicrophonePermissionAllowed}
+                            // disabled={!isMicrophonePermissionAllowed}
+                            disabled={!micAllowed || !isMicrophonePermissionAllowed}
                           >
                             <button
-                              className={`flex text-left justify-between text-black w-full border rounded-xl py-1 px-2 ${isMicrophonePermissionAllowed
+                              // className={`flex text-left justify-between text-black w-full border rounded-xl py-1 px-2 ${isMicrophonePermissionAllowed
+                              className={`flex text-left justify-between text-black w-full border rounded-xl py-1 px-2 ${micAllowed && isMicrophonePermissionAllowed
                                 ? "bg-white border-iprured-100 cursor-pointer"
                                 : "bg-gray-200 border-gray-300 cursor-not-allowed opacity-60"
                                 }`}
-                              disabled={!isMicrophonePermissionAllowed}
+                              // disabled={!isMicrophonePermissionAllowed}
+                              disabled={!micAllowed || !isMicrophonePermissionAllowed}
                             >
-                              {isMicrophonePermissionAllowed
+                              {/* {isMicrophonePermissionAllowed
                                 ? selectedMicDevice?.label ? selectedMicDevice?.label : "Select your mic"
-                                : "Permission Not Allowed"}
+                                : "Permission Not Allowed"} */}
+
+                                {micAllowed
+                                ? (
+                                  isMicrophonePermissionAllowed
+                                  ? (selectedMicDevice?.label ? selectedMicDevice?.label : "Select your mic")
+                                    : "You haven’t given mic permission"
+                                  )
+                                : "Mic Not Allowed"}
                               <ChevronDownIcon
                                 className="h-4 w-4"
                                 style={{ color: "#aa2329" }}
@@ -496,6 +528,8 @@ export function MeetingDetailsScreen({
             </div>
           </div>
         </div>
+        </>
+        )}
         {/* Speaker Check */}
         <div className="w-full ">
           <div className="grid container grid-flow-col ">
@@ -615,16 +649,35 @@ export function MeetingDetailsScreen({
         </div>
         {/* Joining Button */}
         <button
+          // disabled={!participantName || participantName.length < 3 || !isCameraPermissionAllowed || !isMicrophonePermissionAllowed}
+          // className={`w-full ${!participantName || participantName.length < 3  || !isCameraPermissionAllowed || !isMicrophonePermissionAllowed ? "bg-gray-650" : "bg-iprured-100"
           disabled={!participantName || participantName.length < 3}
           className={`w-full ${!participantName || participantName.length < 3 ? "bg-gray-650" : "bg-iprured-100"
             }  text-white px-2 py-1 2xl:py-2 xl:py-2 lg:py-2 md:py-2 sm:py-2 rounded-xl mt-0`}
-          onClick={(e) => {
+          onClick={(e) => { 
+            // console.log("MeetingDetailsScreen cliiiiiiiiiiiiicked "+iscreateMeetingClicked);
             if (iscreateMeetingClicked) {
+              // console.log("MeetingDetailsScreen 1111111111111111");
               if (videoTrack) {
+                // console.log("MeetingDetailsScreen 2222222222222");
                 videoTrack.stop();
                 setVideoTrack(null);
               }
               onClickStartMeeting();
+              // console.log("MeetingDetailsScreen 33333333333333");
+              // Need to check Device Permission for Agent from here ?
+              // if( 
+              //   (!camMandatory || (camMandatory && isCameraPermissionAllowed)) &&
+              //   (!micMandatory || (micMandatory && isMicrophonePermissionAllowed)) 
+              //   ) {
+              //     console.log("333333333333");                   
+              //     onClickStartMeeting();
+              //   } else {
+              //     console.log("44444444444444");  
+              //     requestPermission("audio");                
+              //     requestPermission("video");                
+              //     //checkMediaPermission(camMandatory, micMandatory, camAllowed, micAllowed);
+              //   }
 
               // toast(`Join C screen button clicked`, {
               //   position: "bottom-left",
@@ -638,8 +691,12 @@ export function MeetingDetailsScreen({
               // });
               window.parent.postMessage({ type: "notify", info: "Start a meeting button clicked" }, '*');
             } else {
+              // console.log("4MeetingDetailsScreen 4444444444444444");
               if (meetingId.match("\\w{4}\\-\\w{4}\\-\\w{4}")) {
+                // console.log("MeetingDetailsScreen 555555555555");
+                console.log("meetingId : "+meetingId);
                 onClickJoin(meetingId);
+                // console.log("MeetingDetailsScreen 666666666666666");
                 // toast(`Join screen button clicked`, {
                 //   position: "top-left",
                 //   autoClose: 4000,
@@ -655,7 +712,7 @@ export function MeetingDetailsScreen({
             }
           }}
         >
-          {iscreateMeetingClicked ? "Start a meeting" : "Join a meeting"}
+          {iscreateMeetingClicked ? "Start meeting" : "Join meeting"}
         </button>
 
 

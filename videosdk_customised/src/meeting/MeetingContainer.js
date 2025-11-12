@@ -50,7 +50,9 @@ export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
     whisperModeParticipantId,
     setWhisperModeParticipantId,  
     participantId,  // Salim
+    JoinWithInteraction,
   } = useMeetingAppContext();  
+  const { getVideoTrack} = useMediaStream();
   //console.log('participantIdcontext11:', participantId);
   const [meetingErrorVisible, setMeetingErrorVisible] = useState(false);
   const [meetingError, setMeetingError] = useState(false);
@@ -135,7 +137,7 @@ export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
     // console.log(participant);
     // Change quality to low, med or high based on resolution
     //participant && participant.setQuality("high");
-    // if (participantMode !== participantModes.STEALTH && participant.metaData.mode !== participantModes.STEALTH) {
+    if (participantMode !== participantModes.STEALTH && participant.metaData.mode !== participantModes.STEALTH) {
       toast(
         `${trimSnackBarText(nameTructed(participant.displayName, 15))} ${
           participantLeftReason === meetingLeftReasons.TAB_BROWSER_CLOSED
@@ -153,7 +155,7 @@ export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
           theme: "light",
         }
       );
-    // }
+    }
   }
 
   function onMeetingStateChanged(data) {
@@ -203,12 +205,23 @@ export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
   // }
 
   async function onMeetingJoined() {
+    if (allowedVirtualBackground && initialWebcamOn) {     
+      let customTrack = await getVideoTrack({
+        webcamId: selectedWebcamDevice?.id,
+        useVirtualBackground,        
+      });
+      mMeeting.changeWebcam(customTrack)
+    }
+
     const { muteMic, changeMic, changeWebcam, disableWebcam, toggleWebcam,
       localParticipant, //Suggested
      } =
       mMeetingRef.current;    
 
-    // if (initialWebcamOn && selectedWebcamDevice.id) {
+      
+    // if (!initialWebcamOn) {
+    //   disableWebcam()
+    // }
     //   await new Promise((resolve) => {
     //     disableWebcam();
     //     setTimeout(() => {
@@ -300,7 +313,7 @@ export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
     if (whisperModeParticipantIdRef.current?.senderId === participant.id) {
       setWhisperModeParticipantId(null);
     }
-    // if (participantMode !== participantModes.STEALTH && participant.metaData.mode !== participantModes.STEALTH) {
+    if (participantMode !== participantModes.STEALTH && participant.metaData.mode !== participantModes.STEALTH) {
       toast(
         `${trimSnackBarText(nameTructed(participant.displayName, 15))} ${
           participantLeftReason === meetingLeftReasons.TAB_BROWSER_CLOSED
@@ -318,7 +331,7 @@ export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
           theme: "light",
         }
       );
-    // }
+    }
   }
 
   const mMeeting = useMeeting({

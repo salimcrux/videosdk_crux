@@ -6,7 +6,7 @@ import {
   usePubSub,
   useMediaDevice
 } from "@videosdk.live/react-sdk";
-import React, { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import React, { Fragment, useEffect, useMemo, useRef, useState, memo } from "react";
 import {
   ClipboardIcon,
   CheckIcon,
@@ -50,7 +50,8 @@ import { nameTructed, trimSnackBarText } from "../../utils/helper";
 import OutlineIconTextButton from "../../components/buttons/OutlineIconTextButton";
 import PipLayout from "../../components/PipLayout"; // Pranav
 
-export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }) {
+// export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }) {
+function BottomBarComponent({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }) {
   const {
     sideBarMode,
     setSideBarMode,
@@ -62,12 +63,13 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
     AllowRaiseHand,
     AllowScreenShare,
     ParticipantPanelView,
-    // AllowCam,
+    camAllowed,
+    micAllowed,
   } = useMeetingAppContext();
   // setInterval(() => {
   // console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
   //   }, 10000);
-
+  // console.log("Render BottomBar");
   const RaiseHandBTN = ({ isMobile, isTab }) => {
     const { publish } = usePubSub("RAISE_HAND");
     const RaiseHand = async() => {
@@ -462,9 +464,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
       });
     };
     // ------ Salim ------------
-    useEffect(() => {
-      // console.log("isPipModeOn has been updated:", isPipModeOn);
-    }, [isPipModeOn]); // This runs whenever isPipModeOn changes
+    // useEffect(() => {
+    //   // console.log("isPipModeOn has been updated:", isPipModeOn);
+    // }, [isPipModeOn]); // This runs whenever isPipModeOn changes
     // -----------------------
 
     const { participants } = useMeeting();
@@ -723,6 +725,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
               });
             }
           }
+          console.log("useVirtualBackground: ", useVirtualBackground);
           console.log("track", track?.getVideoTracks())
           mMeeting.toggleWebcam(track);
         }}
@@ -880,9 +883,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
   let windowsize = 0;
 
   if (participantMode === participantModes.AGENT) {
-    windowsize = 450;
+    windowsize = 300;
   } else if (participantMode === participantModes.CLIENT) {
-    windowsize = 400;
+    windowsize = 300;
   }
   // console.log(participantModes.CLIENT);
 
@@ -956,7 +959,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
   };
 
   const SWITCHSTEALTHMODEBTN = ({ isMobile, isTab }) => {
-    const { muteMic, disableWebcam, disableScreenShare, localParticipant } =
+    const { muteMic, disableWebcam, disableScreenShare, localParticipant, changeMode } =
       useMeeting();
 
     const { publish } = usePubSub(`STEALTH_MODE_CHANGE`, {});
@@ -972,9 +975,10 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
       setStealthModeClicked((s) => !s);
 
       if (isStealthModeClicked) {
-        muteMic();
-        disableWebcam();
-        disableScreenShare();
+        changeMode("RECV_ONLY");
+        // muteMic();
+        // disableWebcam();
+        // disableScreenShare();
 
         try {
           await publish(
@@ -990,6 +994,7 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
           
         }
       } else {
+        changeMode("SEND_AND_RECV");
         try {
           await publish(
           {
@@ -1251,15 +1256,19 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
     >
       {/* {participantMode !== participantModes.AGENT && <LeaveBTN />} */}
 
-      {participantMode === participantModes.STEALTH && <SWITCHSTEALTHMODEBTN />}
+      {/* {participantMode === participantModes.STEALTH && <SWITCHSTEALTHMODEBTN />} */}
 
       <PipBTN setIsPipLayoutActive={setIsPipLayoutActive} />
 
       {(stealthModeClicked || participantMode !== participantModes.STEALTH) && (
         <>
-          <WebCamBTN />
+          {(participantMode === participantModes.AGENT && (camAllowed) || (participantMode === participantModes.CLIENT && (camAllowed))) && (              
+            <WebCamBTN />
+          )}
           {/* {participantMode !== participantModes.AGENT && <LandscapeModeBTN />} */}
-          <MicBTN />
+          {(participantMode === participantModes.AGENT && (micAllowed) || (participantMode === participantModes.CLIENT && (micAllowed))) && (              
+            <MicBTN />
+          )}
         </>
       )}
       {/* <MicBTN />
@@ -1312,13 +1321,16 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
                             icon === BottomBarButtonTypes.RAISE_HAND && 
                               // (stealthModeClicked || participantMode !== participantModes.CLIENT || AllowRaiseHand) 
                               // (participantMode !== participantModes.CLIENT)  
-                              (stealthModeClicked || (participantMode === "AGENT" && AllowRaiseHand) || (participantMode === "CLIENT" && AllowRaiseHand)) 
+                              ((participantMode === "AGENT" && AllowRaiseHand) || (participantMode === "CLIENT" && AllowRaiseHand)) 
                               ? (
                               <RaiseHandBTN
                               //  isMobile={isMobile} isTab={isTab} 
                               />
                             ) : icon === BottomBarButtonTypes.SCREEN_SHARE &&                              
-                              (stealthModeClicked || participantMode !== participantModes.CLIENT || AllowScreenShare
+                              (
+                                //stealthModeClicked || participantMode !== participantModes.CLIENT || AllowScreenShare
+                                (participantMode === participantModes.CLIENT && AllowScreenShare) || 
+                                (participantMode === participantModes.AGENT && AllowScreenShare)
                               ) ? (
                               <ScreenShareBTN
                               // isMobile={isMobile}
@@ -1331,12 +1343,15 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
                               //  isMobile={isMobile} isTab={isTab} 
                               />
                             ) : icon === BottomBarButtonTypes.PARTICIPANTS && 
-                            (                              
-                              ParticipantPanelView || participantMode !== participantModes.CLIENT) ? (
-                              <ParticipantsBTN
-                              // isMobile={isMobile}
-                              // isTab={isTab}
-                              />
+                                                          
+                              //ParticipantPanelView || participantMode !== participantModes.CLIENT) ? (
+                              (ParticipantPanelView || participantMode === participantModes.CLIENT) &&
+                              (ParticipantPanelView || participantMode === participantModes.AGENT) ? (
+                                <ParticipantsBTN
+                                // isMobile={isMobile}
+                                // isTab={isTab}
+                                />
+                              
                             ) : icon === BottomBarButtonTypes.RECORDING &&
                               (stealthModeClicked ||
                                 participantMode ===
@@ -1361,7 +1376,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
                                 // <EndBTN/>
                                 <EndMeetingButton />
                               ) : icon === BottomBarButtonTypes.END_MEETING && (participantMode !== participantModes.AGENT) ? (
-                                <LeaveBTN />                                
+                                <>
+                                <LeaveBTN />
+                                </>                                                                
                               ) : null
                             }
                           </div>
@@ -1382,9 +1399,9 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
       {/* <MeetingIdCopyBTN /> */}
 
       <div className="flex flex-1 items-center justify-center" ref={tollTipEl}>
-        {participantMode === participantModes.STEALTH && (
+        {/* {participantMode === participantModes.STEALTH && (
           <SWITCHSTEALTHMODEBTN />
-        )}
+        )} */}
 
         {(stealthModeClicked ||
           participantMode !== participantModes.STEALTH) && (
@@ -1407,11 +1424,14 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
               {/* Salim --- */}
               <PipBTN setIsPipLayoutActive={setIsPipLayoutActive} />
 
-              <WebCamBTN />
-              {/* {(participantMode === participantModes.AGENT && (AllowCam) || (participantMode === participantModes.CLIENT && (AllowCam))) && (              
+              {/* <WebCamBTN /> */}
+              {(participantMode === participantModes.AGENT && (camAllowed) || (participantMode === participantModes.CLIENT && (camAllowed))) && (              
                 <WebCamBTN />
-              )} */}
-              <MicBTN />
+              )}
+              {/* <MicBTN /> */}
+              {(participantMode === participantModes.AGENT && (micAllowed) || (participantMode === participantModes.CLIENT && (micAllowed))) && (              
+                <MicBTN />
+              )}
               
               {/* <ScreenShareBTN
             //  isMobile={isMobile} isTab={isTab} 
@@ -1474,3 +1494,5 @@ export function BottomBar({ setIsPipLayoutActive, bottomBarHeight, chatEnabled }
     </div>
   );
 }
+
+export const BottomBar = memo(BottomBarComponent);
