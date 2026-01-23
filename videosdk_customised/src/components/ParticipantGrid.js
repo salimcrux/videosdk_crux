@@ -23,7 +23,7 @@ let searchParams = new URLSearchParams(url.search);
 const meetingTitle = getConfig().title;
 // ***********************************************//
   const { participants } = useMeeting();
-  console.log("Participants: ",participants);
+  // console.log("Participants: ",participants);
 
   const gtThanMD = useMediaQuery({ minWidth: 768 });
 

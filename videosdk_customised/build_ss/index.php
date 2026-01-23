@@ -44,6 +44,7 @@
                                 micAllowed: (params.has('micAllowed') ? parseBoolean(params.get('micAllowed')):(params.get('mode')=='AGENT'?true:false)), 
                                 camMandatory: (params.has('camMandatory') ? parseBoolean(params.get('camMandatory')):(params.get('mode')=='AGENT'?true:false)),                               
                                 micMandatory: (params.has('micMandatory') ? parseBoolean(params.get('micMandatory')):(params.get('mode')=='AGENT'?true:false)),                                                                
+                                screenShareMode: (params.has('screenShareMode') ? params.get('screenShareMode'):''),                                                                                               
                         }
                 </script>
                 <script defer="defer" src="./static/js/main.<?php echo $conf["js_id"]; ?>.js"></script>

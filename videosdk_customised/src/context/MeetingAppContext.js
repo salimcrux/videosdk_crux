@@ -71,6 +71,7 @@ export const MeetingAppProvider = ({
   const [micAllowed, setmicAllowed] = useState("");
   const [camMandatory, setcamMandatory] = useState("");
   const [micMandatory, setmicMandatory] = useState("");
+  const [screenShareMode, setscreenShareMode] = useState("");
 
   useEffect(() => {
     const config = getConfig();
@@ -91,6 +92,13 @@ export const MeetingAppProvider = ({
           ? false
           : true
         : true
+    );
+    setscreenShareMode(
+      typeof config.screenShareMode !== 'undefined'
+        ? config.screenShareMode === "sharer" || config.screenShareMode === "viewer" 
+          ? config.screenShareMode
+          : false
+        : false
     );
     setParticipantPanelView(
       typeof config.ParticipantPanelView !== 'undefined'
@@ -245,6 +253,7 @@ export const MeetingAppProvider = ({
         micAllowed,
         camMandatory,
         micMandatory,
+        screenShareMode,
 
         // ⚙️ Initial Join Settings
         initialMicOn,

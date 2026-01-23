@@ -49,7 +49,7 @@
         captureImgSubmitApi: "http://localhost:3000/videosdk_crux/api/save_image/", // saveImgUrl: "/api/save_image/",        
         promoUrl: "media/infographics.mp4",
         promoText: "Promo Text ....",  
-        AllowChat: false,   // CLient and Admin -- Done
+        AllowChat: true,   // CLient and Admin -- Done
         AllowRaiseHand: false,  // not displayed on agent mobile if true
         AllowScreenShare: true,
         ParticipantPanelView: true,         
@@ -60,9 +60,10 @@
         targetWindow: "top",
         JoinWithInteraction: false,
         camAllowed: true,   
-        camMandatory: true,
+        camMandatory: false,
         micAllowed: true,        
-        micMandatory: true,  
+        micMandatory: false,  
+        screenShareMode: "sharer",   //sharer/viewer, if mode = SCREENSHARE     
       };
     </script>
   </head>

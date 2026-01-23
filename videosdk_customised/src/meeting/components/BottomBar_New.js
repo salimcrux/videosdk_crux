@@ -65,6 +65,7 @@ function BottomBarComponent({ setIsPipLayoutActive, bottomBarHeight, chatEnabled
     ParticipantPanelView,
     camAllowed,
     micAllowed,
+    screenShareMode,
   } = useMeetingAppContext();
   // setInterval(() => {
   // console.log("--selected webcam device printing from bottombar_new", selectedWebcamDevice);
@@ -919,19 +920,22 @@ function BottomBarComponent({ setIsPipLayoutActive, bottomBarHeight, chatEnabled
         isFocused={localScreenShareOn}
         Icon={ScreenShareIcon}
         onClick={async () => {
-          let customTrack = await createScreenShareVideoTrack({
-            optimizationMode: "text",
-            encoderConfig: "h720p_15fps",
-          });
-          toggleScreenShare(customTrack);
+          // let customTrack = await createScreenShareVideoTrack({
+          //   optimizationMode: "text",
+          //   encoderConfig: "h720p_15fps",
+          // });
+          // toggleScreenShare(customTrack);
+
+          toggleScreenShare();
         }}
+        // disabled={presenterId ? (localScreenShareOn ? false : true) : false}
         disabled={
           presenterId
             ? localScreenShareOn
               ? false
               : true
             : isNewMobile
-              ? true
+              ? false
               : false
         }
       />
@@ -939,11 +943,13 @@ function BottomBarComponent({ setIsPipLayoutActive, bottomBarHeight, chatEnabled
       <OutlinedButton
         Icon={ScreenShareIcon}
         onClick={async () => {
-          let customTrack = await createScreenShareVideoTrack({
-            optimizationMode: "text",
-            encoderConfig: "h720p_15fps",
-          });
-          toggleScreenShare(customTrack);
+          // let customTrack = await createScreenShareVideoTrack({
+          //   optimizationMode: "text",
+          //   encoderConfig: "h720p_15fps",
+          // });
+          // toggleScreenShare(customTrack);
+
+          toggleScreenShare();          
         }}
         isFocused={localScreenShareOn}
         tooltip={
@@ -1248,7 +1254,6 @@ function BottomBarComponent({ setIsPipLayoutActive, bottomBarHeight, chatEnabled
 
   const { width } = useWindowSize();
 
-
   return isNewMobile ? (
     <div
       className="flex items-center justify-center"
@@ -1330,12 +1335,19 @@ function BottomBarComponent({ setIsPipLayoutActive, bottomBarHeight, chatEnabled
                               (
                                 //stealthModeClicked || participantMode !== participantModes.CLIENT || AllowScreenShare
                                 (participantMode === participantModes.CLIENT && AllowScreenShare) || 
-                                (participantMode === participantModes.AGENT && AllowScreenShare)
+                                (participantMode === participantModes.AGENT && AllowScreenShare) ||
+                                (participantMode === participantModes.SCREENSHARE && AllowScreenShare && screenShareMode==='sharer')
+                                
+                                // ||
+                                // (participantMode === participantModes.SCREENSHARE && AllowScreenShare) 
                               ) ? (
-                              <ScreenShareBTN
-                              // isMobile={isMobile}
-                              // isTab={isTab}
-                              />
+                                <>
+                                <ScreenShareBTN
+                                // isMobile={isMobile}
+                                // isTab={isTab}
+                                />
+                                </>
+                              
                             ) : icon === BottomBarButtonTypes.CHAT &&
                               (stealthModeClicked ||
                                 participantMode !== participantModes.STEALTH) ? (
@@ -1345,8 +1357,8 @@ function BottomBarComponent({ setIsPipLayoutActive, bottomBarHeight, chatEnabled
                             ) : icon === BottomBarButtonTypes.PARTICIPANTS && 
                                                           
                               //ParticipantPanelView || participantMode !== participantModes.CLIENT) ? (
-                              (ParticipantPanelView || participantMode === participantModes.CLIENT) &&
-                              (ParticipantPanelView || participantMode === participantModes.AGENT) ? (
+                              (ParticipantPanelView && participantMode === participantModes.CLIENT) &&
+                              (ParticipantPanelView && participantMode === participantModes.AGENT) ? (
                                 <ParticipantsBTN
                                 // isMobile={isMobile}
                                 // isTab={isTab}
@@ -1442,6 +1454,11 @@ function BottomBarComponent({ setIsPipLayoutActive, bottomBarHeight, chatEnabled
                 />
               )}
               {participantMode === participantModes.AGENT && (AllowScreenShare) && (
+                <ScreenShareBTN
+                //  isMobile={isMobile} isTab={isTab} 
+                />
+              )}
+              {participantMode === participantModes.SCREENSHARE && (AllowScreenShare) && (screenShareMode==='sharer') && (
                 <ScreenShareBTN
                 //  isMobile={isMobile} isTab={isTab} 
                 />

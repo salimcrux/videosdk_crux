@@ -1,7 +1,6 @@
 <?php
 	//$token1 = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTY3ODcwNzcxMiwiZXhwIjoxNjc4NzE4NTEyfQ.4xWedLkv6MB3WvJ5d6Dtv0P7Ksid28JVghY092VqruY';
 	//$vidUrl = 'http://localhost:3001/videosdk/?mode=CLIENT&token='.$token;
-	
 	$mode = (($_REQUEST)?$_REQUEST['mode']:"" );
 	$pid = (($_REQUEST)?$_REQUEST['pid']:"" );
 	// $clegid = (($_REQUEST)?$_REQUEST['clegid']:"" );
