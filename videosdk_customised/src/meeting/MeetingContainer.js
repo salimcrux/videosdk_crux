@@ -28,6 +28,7 @@ import { ScreenShareView } from "../components/ScreenShareView";
 import ModeListner from "../components/ModeListner";
 import StealthModeListner from "../components/StealthModeListner"; //Suggested
 import MediaRequested from "../components/MediaRequested";
+import ImageUploadListner from "../components/ImageUploadListner"; //====
 
 export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
   const bottomBarHeight = 60;
@@ -477,6 +478,7 @@ export function MeetingContainer({ onMeetingLeave, chatEnabled }) {
       {typeof localParticipantAllowedJoin === "boolean" ? (
         localParticipantAllowedJoin ? (
           <>
+            <ImageUploadListner />
             <ResolutionListner />
             <ModeListner />
             <StealthModeListner />

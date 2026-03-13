@@ -5,7 +5,11 @@
 	$pid = (($_REQUEST)?$_REQUEST['pid']:"" );
 	// $clegid = (($_REQUEST)?$_REQUEST['clegid']:"" );
 	$redirectUrl = "https://www.iciciprulife.com/";
-	$roomId = "uyru-ctzz-81nb";
+	// $roomId = "uyru-ctzz-81nb";
+	$roomId = "1kke-rpy9-er38";
+    // $roomId = "9fd2-df9i-c2rs";
+
+	// $roomId = "19oe-0whm-kj8b";
 	//$redirectUrl = "";
 
 	$curl = curl_init("https://rcvautonew.ipru.co/api/videosdk/get-token/");
@@ -209,9 +213,9 @@
 				if (event.data.type === "leave_meeting_button_click") {
 					leave_meeting_button_click(event.data.clegId);
 				}
-				if (event.data.type === "leave_meeting_button_click") {
-					leave_meeting_button_click(event.data.clegId);
-				}
+				// if (event.data.type === "leave_meeting_button_click") {
+				// 	leave_meeting_button_click(event.data.clegId);
+				// }
 				if (event.data.type === "end_meeting_button_click") {
 					end_meeting_button_click(event.data.clegId);
 				}

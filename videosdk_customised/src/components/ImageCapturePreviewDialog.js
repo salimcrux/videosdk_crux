@@ -6,7 +6,7 @@ import { useMeetingAppContext } from "../context/MeetingAppContext";
 //import { useParticipant } from "@videosdk.live/react-sdk"; 
 import getConfig from "../config";  // Salim
 
-const ImageCapturePreviewDialog = ({ image, open, setOpen, participantId }) => {
+const ImageCapturePreviewDialog = ({ image, open, setOpen, participantId, portrait }) => {
 
   const { saveImgUrl, setSaveImgUrl } = useMeetingAppContext();
   //const {participantId} = useParticipant(participantId);
@@ -20,6 +20,7 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen, participantId }) => {
   const [imageSrc, setImageSrc] = useState(null);
 
 // ***** added by Salim **************************//  
+  const cropperHeight = portrait ? "70vh" : "50vh"; // New
   const [buttonColor, setButtonColor] = useState("bg-transparent");
   const [buttonEnabled, setButtonEnabled] = useState(false);
   const handleColorChange = () => { 
@@ -49,30 +50,73 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen, participantId }) => {
   const roomid = getConfig().roomId;
 // ***********************************************//
 
-  useEffect(() => {
-    if (open && image) {
-      let canvas = canvasRef.current;
+  // useEffect(() => {
+  //   if (open && image) {
+  //     let canvas = canvasRef.current;
 
-      if (canvas) {
-        canvas.width = image.width;
-        canvas.height = image.height;
+  //     if (canvas) {
+  //       canvas.width = image.width;
+  //       canvas.height = image.height;
 
-        let ratio = 16 / 9;
-        let x = (canvas.width - image.width * ratio) / 2;
-        let y = (canvas.height - image.height * ratio) / 2;        
-        canvas.getContext("2d").clearRect(0, 0, x / 2, y / 2);
-        canvas.getContext("2d").drawImage(image, 0, 0);
-        canvas.getContext("2d", { willReadFrequently: true });
+  //       let ratio = 16 / 9;
+        
+  //       let x = (canvas.width - image.width * ratio) / 2;
+  //       let y = (canvas.height - image.height * ratio) / 2;    
+            
+  //       canvas.getContext("2d").clearRect(0, 0, x / 2, y / 2);
+  //       canvas.getContext("2d").drawImage(image, 0, 0);
+  //       canvas.getContext("2d", { willReadFrequently: true });
 
-        var url = canvas.toDataURL("image/png");
+  //       var url = canvas.toDataURL("image/png");
 
-        setImageSrc(url);
-        //console.log("Base64 Image Data:", base64ImageData);
+  //       setImageSrc(url);
+  //       //console.log("Base64 Image Data:", base64ImageData);
 
-        setDrawComplete(true);
-      }
-    }
-  }, [image, canvasRef.current]);
+  //       setDrawComplete(true);
+  //     }
+  //   }
+  // }, [image, canvasRef.current]);
+
+// NEW CODE
+useEffect(() => {
+  if (open && image) {
+    const canvas = canvasRef.current;
+
+// const videoRef = useRef(null);
+// const video = videoRef.current;
+// canvas.width = video.videoWidth;
+// canvas.height = video.videoHeight;
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    const imgWidth = image.width;
+    const imgHeight = image.height;
+
+    // Keep original bitmap resolution
+    canvas.width = imgWidth;
+    canvas.height = imgHeight;
+
+    console.log("imagecaptureDialog 1: "+image.width, image.height);
+
+    ctx.clearRect(0, 0, imgWidth, imgHeight);
+    // ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // draw current frame
+    ctx.drawImage(image, 0, 0, imgWidth, imgHeight);
+
+    // convert to image
+    const url = canvas.toDataURL("image/png");
+
+    setImageSrc(url);    
+    
+    setDrawComplete(true);
+    console.log("imagecaptureDialog 2: "+canvas.width, canvas.height);
+  }
+}, [image, open]);
+
+
 
   useEffect(() => {
     if (!open) {
@@ -191,10 +235,10 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen, participantId }) => {
       }).then((json) => {
         console.log(json);
         if (json.status == 'success') {
-          if (typeof window.parent.suttle_notify_mini === 'function') {
-              window.parent.suttle_notify_mini("Image uploaded successfully","upload","green");
-          }          
-          //window.parent.postMessage({ type: "suttle_notify_mini", message: "Saved!" }, "http://localhost:3000");
+          // if (typeof window.parent.suttle_notify_mini === 'function') {
+          //     window.parent.suttle_notify_mini("Image uploaded successfully","upload","green");
+          // }          
+          window.parent.postMessage({ type: "suttle_notify_mini", message: "Saved!" }, "http://localhost:3000");
         } else {
           window.parent.suttle_notify_mini("Image upload failed","upload","red");
           //window.parent.postMessage({ type: "suttle_notify_mini", message: "Failed!" }, "http://localhost:3000");
@@ -246,7 +290,9 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen, participantId }) => {
                   )}
 
                  {!cropButtonClicked &&  (                  
-                  <div className="flex mt-2 mr-4">
+                  // <div className="flex mt-2 mr-4">
+                  // New
+                  <div className="flex justify-center items-center mt-2 mr-4">
                     <canvas
                       ref={canvasRef}
                       id="previewCanvas"
@@ -262,7 +308,11 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen, participantId }) => {
                       >
                       <Cropper                      
                         className="ml-4"
+                        // className="mt-4 max-h-[60vh] w-auto" // New
                         // style={{ height: 400, width: "100%" }}
+                        // style={{ height: 400, width: "100%", objectFit: "contain", marginLeft: 0, marginTop: "1rem" }}
+                        style={{ maxHeight: cropperHeight, width: "auto" }} // New
+                        aspectRatio={NaN} // New
                         zoomTo={0.5}
                         initialAspectRatio={1}
                         preview=".img-preview"

@@ -541,11 +541,11 @@ function BottomBarComponent({ setIsPipLayoutActive, bottomBarHeight, chatEnabled
 
     const confirmEndMeeting = () => {
       //console.log("PartID: "+localParticipant.id);
-      // if (typeof window.parent.end_meeting_button_click === 'function') {
-      //     window.parent.end_meeting_button_click(localParticipant.id);
-      // }      
+      if (typeof window.parent.end_meeting_button_click === 'function') {
+        if (!window.parent.end_meeting_button_click(localParticipant.id)) return;
+      }      
       // To run on localhost uncomment below code.
-      window.parent.postMessage({type:"end_meeting_button_click", clegId: localParticipant.id}, '*'); // added by Salim
+      // window.parent.postMessage({type:"end_meeting_button_click", clegId: localParticipant.id}, '*'); // added by Salim
       end();
       setIsPopupOpen(false);
       toast(

@@ -17,7 +17,7 @@ import VideoCamOffIcon from "../icons/ParticipantTabPanel/VideoCamOffIcon";
 import { toast } from "react-toastify";
 
 
-function ParticipantView({ participantId, showImageCapture, showResolution }) {
+function ParticipantView({ participantId, showImageCapture, showResolution, captureImage  }) {
   const {
     displayName,
     webcamStream,
@@ -91,8 +91,6 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
   }
 
   const { selectedSpeaker } = useMeetingAppContext();
-
-  
 
   useEffect(() => {
     const isFirefox =
@@ -363,8 +361,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
             </button>
           </div>
         </div>
-      )}
-
+      )}      
       {/* Display image capture button in Agent Mode. */}
       {showImageCapture && !isLocal && webcamStream && saveImgUrl && (
         <div
@@ -372,30 +369,38 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           style={{
             backgroundColor: "#00000066",
           }}
-          onClick={(e) => {
-            e.stopPropagation();
+          onClick={async (e) => {
+            e.stopPropagation();            
             //console.log("PID: " + participantId);
-            if (typeof window.parent.image_capture_icon_click === 'function') {
-                window.parent.image_capture_icon_click(participantId);
-            }            
+            // if (typeof window.parent.image_capture_icon_click === 'function') {
+            //     window.parent.image_capture_icon_click(participantId);
+            // }            
             // To run on localhost, uncomment the below line
-            // window.parent.postMessage({ type: "image_capture_icon_click", clegId: participantId }, "*");
-            const track = new MediaStream();
-            track.addTrack(webcamStream.track);
-            let imageCapture = new ImageCapture(track.getVideoTracks()[0]);
+            window.parent.postMessage({ type: "image_capture_icon_click", clegId: participantId }, "*");
+            
+            // const track = new MediaStream();
+            // track.addTrack(webcamStream.track);
+            // let imageCapture = new ImageCapture(track.getVideoTracks()[0]);
+            
+            const videoTrack = webcamStream.track;
+            const imageCapture = new ImageCapture(videoTrack); 
+            
             imageCapture
-              .grabFrame()
+              .grabFrame()              
               .then((imageBitmap) => {
                 setImage(imageBitmap);
                 setShowImagePreview(true);
+                checkAndUpdatePortrait();
               })
               .catch((error) => console.log("image capture", error));
+
+              console.log("Base64: : "+image);
+              console.log("ParticipantView: : "+image.width, image.height);
           }}
         >
           <CameraIcon className="w-6 h-6 text-white" />
         </div>
-      )}
-     
+      )}  
 
       {showImagePreview && (
         <ImageCapturePreviewDialog
@@ -404,6 +409,7 @@ function ParticipantView({ participantId, showImageCapture, showResolution }) {
           setOpen={setShowImagePreview}
           metaData={metaData}
           participantId={participantId}
+          portrait={portrait} // New
         />
       )}
       <CornerDisplayName
