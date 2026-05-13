@@ -1031,20 +1031,22 @@ function BottomBarComponent({ setIsPipLayoutActive, bottomBarHeight, chatEnabled
   };
 
   const LeaveBTN = () => {
-    const { leave, localParticipant } = useMeeting();
-
-    return (
-      <OutlinedButton
-        Icon={EndIcon}
-        bgColor="bg-red-150"
-        onClick={() => {
-          //console.log(localParticipant.id);
-          if (typeof window.parent.leave_meeting_button_click === 'function') {
+    // const { leave, localParticipant } = useMeeting();
+    const { leave, localParticipant } = useMeeting({
+        onMeetingLeft: () => {          
+            // ✅ Fired when meeting is actually left
+            if (typeof window.parent.leave_meeting_button_click === "function") {
               window.parent.leave_meeting_button_click(localParticipant.id);
-          }
-          // For Localhost uncomment the below line and comment the above line
-          // window.parent.postMessage({type:"leave_meeting_button_click", clegId: localParticipant.id}, '*'); // added by Salim
-          toast(
+            }
+
+            // For localhost
+            // window.parent.postMessage({ type: "leave_meeting_button_click", clegId: localParticipant.id }, "*");
+
+            window.parent.postMessage(
+              { type: "notify", info: "Left the meeting." },"*"
+            );
+
+            toast(
             `${trimSnackBarText(
               nameTructed(localParticipant.displayName, 15)
             )} left the meeting.`,
@@ -1059,10 +1061,14 @@ function BottomBarComponent({ setIsPipLayoutActive, bottomBarHeight, chatEnabled
               theme: "light",
             }
           );
-          window.parent.postMessage(
-            { type: "notify", info: "Left the meeting." },
-            "*"
-          );
+
+        },
+    });
+    return (
+      <OutlinedButton
+        Icon={EndIcon}
+        bgColor="bg-red-150"
+        onClick={() => {          
           leave();
         }}
         tooltip="Leave Meeting"

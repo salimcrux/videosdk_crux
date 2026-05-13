@@ -1,12 +1,12 @@
-<?php
+<?php 
 	//$token1 = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTY3ODcwNzcxMiwiZXhwIjoxNjc4NzE4NTEyfQ.4xWedLkv6MB3WvJ5d6Dtv0P7Ksid28JVghY092VqruY';
 	//$vidUrl = 'http://localhost:3001/videosdk/?mode=CLIENT&token='.$token;
 	$mode = (($_REQUEST)?$_REQUEST['mode']:"" );
 	$pid = (($_REQUEST)?$_REQUEST['pid']:"" );
 	// $clegid = (($_REQUEST)?$_REQUEST['clegid']:"" );
 	$redirectUrl = "https://www.iciciprulife.com/";
-	// $roomId = "uyru-ctzz-81nb";
-	$roomId = "1kke-rpy9-er38";
+	$roomId = "uyru-ctzz-81nb";
+	// $roomId = "1kke-rpy9-er38";
     // $roomId = "9fd2-df9i-c2rs";
 
 	// $roomId = "19oe-0whm-kj8b";
@@ -23,6 +23,7 @@
 	]);
 
 	$token = str_replace('"', '', curl_exec($curl) );
+	// echo "Token: ".$token; die;
 	// $token = "";
 	// $roomId = "";
 
@@ -36,7 +37,7 @@
 	//$vidUrl = "http://localhost:3001/?mode=".$mode."&token=".$token."&roomid=npsm-q3go-8cc7&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
 	$vidUrl = "http://localhost:3001/?mode=".$mode."&token=".$token."&roomid=".$roomId."&pName=".$pid."&pid=".$pid."&title=Meeting Title"."&redirectUrl=".$redirectUrl;
 	// $vidUrl = "http://192.168.173.250:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
-// echo $vidUrl; die;
+// echo $vidUrl; die; 
 ?>
 <html>
 	<head>

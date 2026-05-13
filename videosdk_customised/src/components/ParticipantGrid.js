@@ -11,7 +11,7 @@ import getConfig from "../config";
 function ParticipantGrid({ participantIds, isPresenting, sideBarMode }) {
   const { promoText, promoUrl } = useMeetingAppContext(); // Salim
   //console.log('Text11: ',promoText);
-  //console.log('Url11: ',promoUrl);
+  console.log('PromoUrl: ',promoUrl);
   const isMobile = window.matchMedia(
     "only screen and (max-width: 768px)"
   ).matches;

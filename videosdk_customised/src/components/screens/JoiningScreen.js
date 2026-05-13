@@ -531,7 +531,7 @@ export function JoiningScreen({
                           setVideoTrack(null);
                         }
                         onClickStartMeeting();
-                        //console.log("pid join:"+clegId);                         
+                        console.log("==================pid join:"+clegId);                         
                         if (typeof window.parent.join_button_click === 'function') {
                             window.parent.join_button_click(clegId);
                         }

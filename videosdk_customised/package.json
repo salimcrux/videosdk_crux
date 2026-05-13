@@ -12,7 +12,7 @@
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.3",
     "@popperjs/core": "2.9.2",
     "@svgr/webpack": "^5.5.0",
-    "@videosdk.live/react-sdk": "^0.4.2",
+    "@videosdk.live/react-sdk": "^0.4.12",
     "@videosdk.live/videosdk-media-processor-web": "0.0.22",
     "babel-jest": "^27.4.2",
     "babel-loader": "^8.2.3",

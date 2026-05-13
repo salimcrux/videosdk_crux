@@ -15,6 +15,7 @@ import VideoCamOnIcon from "../icons/ParticipantTabPanel/VideoCamOnIcon";
 import MicOffIcon from "../icons/ParticipantTabPanel/MicOffIcon";
 import VideoCamOffIcon from "../icons/ParticipantTabPanel/VideoCamOffIcon";
 import { toast } from "react-toastify";
+import getConfig from "../config";  // Salim
 
 
 function ParticipantView({ participantId, showImageCapture, showResolution, captureImage  }) {
@@ -64,6 +65,8 @@ function ParticipantView({ participantId, showImageCapture, showResolution, capt
   const [showImagePreview, setShowImagePreview] = useState(false);
   const [image, setImage] = useState(null);
   const [portrait, setPortrait] = useState(false);
+  // const clegId = getConfig().pid; // Video
+  const clegId = metaData.clegId;
 
   const checkAndUpdatePortrait = () => {
     if (webcamStream && maintainVideoAspectRatio) {
@@ -161,7 +164,14 @@ function ParticipantView({ participantId, showImageCapture, showResolution, capt
 
       {webcamOn ? (
         <ReactPlayer
-          //
+          config={{
+            file: {
+              attributes: {
+                // id: `video-${participantId}`,
+                id: `video-${clegId}`,
+              },
+            },
+          }}
           playsinline // very very imp prop
           playIcon={<></>}
           //
@@ -372,30 +382,45 @@ function ParticipantView({ participantId, showImageCapture, showResolution, capt
           onClick={async (e) => {
             e.stopPropagation();            
             //console.log("PID: " + participantId);
-            // if (typeof window.parent.image_capture_icon_click === 'function') {
-            //     window.parent.image_capture_icon_click(participantId);
-            // }            
+            if (typeof window.parent.image_capture_icon_click === 'function') {
+                window.parent.image_capture_icon_click(participantId);
+            }            
             // To run on localhost, uncomment the below line
-            window.parent.postMessage({ type: "image_capture_icon_click", clegId: participantId }, "*");
+            // window.parent.postMessage({ type: "image_capture_icon_click", clegId: participantId }, "*");
             
             // const track = new MediaStream();
             // track.addTrack(webcamStream.track);
             // let imageCapture = new ImageCapture(track.getVideoTracks()[0]);
             
-            const videoTrack = webcamStream.track;
-            const imageCapture = new ImageCapture(videoTrack); 
+            // const videoTrack = webcamStream.track;
+            // const imageCapture = new ImageCapture(videoTrack); 
             
-            imageCapture
-              .grabFrame()              
-              .then((imageBitmap) => {
-                setImage(imageBitmap);
-                setShowImagePreview(true);
-                checkAndUpdatePortrait();
-              })
-              .catch((error) => console.log("image capture", error));
+            // imageCapture
+            //   .grabFrame()              
+            //   .then((imageBitmap) => {
+            //     setImage(imageBitmap);
+            //     setShowImagePreview(true);
+            //     checkAndUpdatePortrait();
+            //   })
+            //   .catch((error) => console.log("image capture", error));
 
-              console.log("Base64: : "+image);
-              console.log("ParticipantView: : "+image.width, image.height);
+            // const video = document.getElementById("vtest");
+            // const video = document.getElementById(`video-${participantId}`);
+            const video = document.getElementById(`video-${clegId}`);
+            // const video = document.querySelector(`#video-${participantId} video`);
+            const canvas = document.createElement("canvas");
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            const ctx = canvas.getContext("2d");
+
+            // draw current frame
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            // convert to image
+            const imgN = canvas.toDataURL("image/png");
+            setImage(imgN);
+            setShowImagePreview(true);              
           }}
         >
           <CameraIcon className="w-6 h-6 text-white" />

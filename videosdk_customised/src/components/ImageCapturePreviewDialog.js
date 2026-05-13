@@ -80,39 +80,40 @@ const ImageCapturePreviewDialog = ({ image, open, setOpen, participantId, portra
 // NEW CODE
 useEffect(() => {
   if (open && image) {
-    const canvas = canvasRef.current;
+    // const canvas = canvasRef.current;
 
 // const videoRef = useRef(null);
 // const video = videoRef.current;
 // canvas.width = video.videoWidth;
 // canvas.height = video.videoHeight;
 
-    if (!canvas) return;
+    // if (!canvas) return;
 
-    const ctx = canvas.getContext("2d");
+    // const ctx = canvas.getContext("2d");
 
-    const imgWidth = image.width;
-    const imgHeight = image.height;
+    // const imgWidth = image.width;
+    // const imgHeight = image.height;
 
-    // Keep original bitmap resolution
-    canvas.width = imgWidth;
-    canvas.height = imgHeight;
+    // // Keep original bitmap resolution
+    // canvas.width = imgWidth;
+    // canvas.height = imgHeight;
 
-    console.log("imagecaptureDialog 1: "+image.width, image.height);
+    // console.log("imagecaptureDialog 1: "+image.width, image.height);
 
-    ctx.clearRect(0, 0, imgWidth, imgHeight);
-    // ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // ctx.clearRect(0, 0, imgWidth, imgHeight);
+    // // ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // draw current frame
-    ctx.drawImage(image, 0, 0, imgWidth, imgHeight);
+    // // draw current frame
+    // ctx.drawImage(image, 0, 0, imgWidth, imgHeight);
 
-    // convert to image
-    const url = canvas.toDataURL("image/png");
-
-    setImageSrc(url);    
+    // // convert to image
+    // const url = canvas.toDataURL("image/png");
+    // setImageSrc(url);
+    
+    setImageSrc(image);
     
     setDrawComplete(true);
-    console.log("imagecaptureDialog 2: "+canvas.width, canvas.height);
+    // console.log("imagecaptureDialog 2: "+image.width, image.height);
   }
 }, [image, open]);
 
@@ -235,10 +236,10 @@ useEffect(() => {
       }).then((json) => {
         console.log(json);
         if (json.status == 'success') {
-          // if (typeof window.parent.suttle_notify_mini === 'function') {
-          //     window.parent.suttle_notify_mini("Image uploaded successfully","upload","green");
-          // }          
-          window.parent.postMessage({ type: "suttle_notify_mini", message: "Saved!" }, "http://localhost:3000");
+          if (typeof window.parent.suttle_notify_mini === 'function') {
+              window.parent.suttle_notify_mini("Image uploaded successfully","upload","green");
+          }          
+          // window.parent.postMessage({ type: "suttle_notify_mini", message: "Saved!" }, "http://localhost:3000");
         } else {
           window.parent.suttle_notify_mini("Image upload failed","upload","red");
           //window.parent.postMessage({ type: "suttle_notify_mini", message: "Failed!" }, "http://localhost:3000");
