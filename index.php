@@ -5,8 +5,11 @@
 	$pid = (($_REQUEST)?$_REQUEST['pid']:"" );
 	// $clegid = (($_REQUEST)?$_REQUEST['clegid']:"" );
 	$redirectUrl = "https://www.iciciprulife.com/";
-	$roomId = "uyru-ctzz-81nb";
-	// $roomId = "1kke-rpy9-er38";
+	$screenShareMode = (($_REQUEST)?$_REQUEST['screenShareMode']:"" );
+	$JoinWithInteraction = (($_REQUEST)?$_REQUEST['JoinWithInteraction']:"" );
+
+	// $roomId = "uyru-ctzz-81nb";
+	$roomId = "1kke-rpy9-er38";
     // $roomId = "9fd2-df9i-c2rs";
 
 	// $roomId = "19oe-0whm-kj8b";
@@ -27,7 +30,8 @@
 	// $token = "";
 	// $roomId = "";
 
-//	$token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTc1MTg3MzU3NSwiZXhwIjoxNzUxODg0Mzc1fQ.Q_rEs8fs_ifcYrGiB3nPm8b1rvhyksk6NNDeqpkqjCA";
+	// $token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTc1MTg3MzU3NSwiZXhwIjoxNzUxODg0Mzc1fQ.Q_rEs8fs_ifcYrGiB3nPm8b1rvhyksk6NNDeqpkqjCA";
+	$token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJhcGlrZXkiOiI2NzFmZGQwYy1iZDc1LTQ0YzUtYjlmOC0xNTZiYThiZDMzNWMiLCJwZXJtaXNzaW9ucyI6WyJhbGxvd19qb2luIiwiYWxsb3dfbW9kIl0sImlhdCI6MTc5Njk2Njk0MSwiZXhwIjoxNzk2OTc3NzQxfQ.PLcBvE8eslaQodaM01AiKDTg4Dc2tUkKtK03NhRK7Q0";
 	curl_close($curl);
 
 	// uyru-ctzz-81nb
@@ -35,9 +39,9 @@
 	// webphone/video/build_new/
 
 	//$vidUrl = "http://localhost:3001/?mode=".$mode."&token=".$token."&roomid=npsm-q3go-8cc7&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
-	$vidUrl = "http://localhost:3001/?mode=".$mode."&token=".$token."&roomid=".$roomId."&pName=".$pid."&pid=".$pid."&title=Meeting Title"."&redirectUrl=".$redirectUrl;
+	$vidUrl = "http://localhost:3001/?mode=".$mode."&token=".$token."&roomid=".$roomId."&pName=".$pid."&pid=".$pid."&title=Meeting Title&redirectUrl=".$redirectUrl."&screenShareMode=".$screenShareMode."&JoinWithInteraction=".$JoinWithInteraction;
 	// $vidUrl = "http://192.168.173.250:3001/webphone/video/build_new/?mode=".$mode."&token=".$token."&roomid=19oe-0whm-kj8b&cname=".$clegid."&clegid=".$clegid."&title=Meeting Title"."&redirect_url=".$redirect_url;
-// echo $vidUrl; die; 
+	// echo $vidUrl; die; 
 ?>
 <html>
 	<head>
@@ -101,7 +105,8 @@
 						background-size: 200px 162px;
 					}
 					#logo {		
-						top: 90%;				
+						top: 90%;
+						z-index:10;									
 						/* width: 25%; */
 					}
 					/* #logo {
@@ -205,7 +210,7 @@
 				if (event.data.type === "suttle_notify_mini") {
 					suttle_notify_mini(event.data.clegId);
 				}
-				if (event.data.type === "image_capture_icon_click") {
+				if (event.data.type === "image_capture_icon_click") {					
 					image_capture_icon_click(event.data.clegId);
 				}
 				if (event.data.type === "join_button_click") {
@@ -213,13 +218,19 @@
 				}
 				if (event.data.type === "leave_meeting_button_click") {
 					leave_meeting_button_click(event.data.clegId);
-				}
-				// if (event.data.type === "leave_meeting_button_click") {
-				// 	leave_meeting_button_click(event.data.clegId);
-				// }
+				}				
 				if (event.data.type === "end_meeting_button_click") {
 					end_meeting_button_click(event.data.clegId);
 				}
+				
+				if (event.data.type === "hide_logo") {
+					console.log("1111111");
+					// document.getElementById("logo").style.display = "none";
+				}
+				if (event.data.type === "show_logo") {
+					console.log("222222");
+					// document.getElementById("logo").style.display = "none";
+				}				
 			});
 			
 			window.suttle_notify_mini = function() {
@@ -246,6 +257,14 @@
 				console.log(clegId + " endmeeting_button_click function called from iframe!");
 				// alert(msg+" join_button_click Function executed successfully!");
 			};
+			window.chat_button_click = function(clegId) {
+				console.log("chat_button_click function called from iframe!");
+				// alert(msg+" join_button_click Function executed successfully!");
+			};
+			window.chat_window_close = function(clegId) {
+				console.log("chat_window_close function called from iframe!");
+				// alert(msg+" join_button_click Function executed successfully!");
+			};
 		</script>
 	</head>
 	<body>
@@ -268,4 +287,3 @@
 		
 	</body>
 </html>
-

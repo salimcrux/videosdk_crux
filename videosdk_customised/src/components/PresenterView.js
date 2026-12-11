@@ -66,7 +66,8 @@ export function PresenterView({ height }) {
     }
   }, [screenShareAudioStream, screenShareOn, isLocal]);
 
-  return (
+  return (    
+    // To display shared window in full screen
     // <div
     //   onMouseEnter={() => {
     //     setMouseOver(true);
@@ -74,11 +75,15 @@ export function PresenterView({ height }) {
     //   onMouseLeave={() => {
     //     setMouseOver(false);
     //   }}
-    //   className={`video-cover bg-gray-750 rounded m-2 relative overflow-hidden w-full h-[${
-    //     height - "xl:p-6 lg:p-[52px] md:p-[26px] p-1"
-    //   }] `}
+    //   className={
+    //     screenShareMode === "viewer"
+    //       ? `fixed top-0 left-0 w-screen h-screen bg-black z-50`
+    //       : `video-cover bg-gray-750 rounded m-2 relative overflow-hidden w-full h-[${
+    //           height - "xl:p-6 lg:p-[52px] md:p-[26px] p-1"
+    //         }]`
+    //   }
     // >
-    // To display shared window in full screen
+    
     <div
       onMouseEnter={() => {
         setMouseOver(true);
@@ -86,15 +91,10 @@ export function PresenterView({ height }) {
       onMouseLeave={() => {
         setMouseOver(false);
       }}
-      className={
-        screenShareMode === "viewer"
-          ? `fixed top-0 left-0 w-screen h-screen bg-black z-50`
-          : `video-cover bg-gray-750 rounded m-2 relative overflow-hidden w-full h-[${
-              height - "xl:p-6 lg:p-[52px] md:p-[26px] p-1"
-            }]`
-      }
+      className={`video-cover bg-gray-750 rounded m-2 relative overflow-hidden w-full h-[${
+        height - "xl:p-6 lg:p-[52px] md:p-[26px] p-1"
+      }] `}
     >
-    
       <audio
         autoPlay
         playsInline

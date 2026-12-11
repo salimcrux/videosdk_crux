@@ -132,7 +132,7 @@ const App = () => {
 
   // Check Token And MeetingID
   // -----------------------------------------------------------------------------------
-  // console.log("Token: "+ token);
+  console.log("Token: "+ token);
   // console.log("MeetingId: "+ meetingId);
     
   useEffect(() => {
@@ -180,6 +180,7 @@ const App = () => {
         console.error("Error checking camera permission:", err);
       });
     } else {
+      // console.log("camPermissionN: ",camPermissionN);
       // setcamPermissionN(true);
     }
 
@@ -196,6 +197,7 @@ const App = () => {
         console.error("Error checking Microphone permission:", err);
       });
     } else {
+      // console.log("micPermissionN: ",micPermissionN);
       // if not mandatory, treat as allowed
       // setmicPermissionN(true);
     }
@@ -224,7 +226,7 @@ const App = () => {
       // ( (participantMode === agentMode || participantMode === clientMode) && clegId && meetingId && token && !isMeetingLeft) ? (
       // (((participantMode === "AGENT" ) || (participantMode === "CLIENT" && !JoinWithInteraction)) && clegId && meetingId && token && !isMeetingLeft) ? (
       // (( (participantMode === "AGENT" && !JoinWithInteraction) || (participantMode === "CLIENT" && !JoinWithInteraction)) && clegId && meetingId && token && !isMeetingLeft && (!camMandatoryN || camPermissionN) && (!micMandatoryN || micPermissionN)) ? (      
-      (( (participantMode === "AGENT" && !JoinWithInteraction) || (participantMode === "CLIENT" && !JoinWithInteraction) || (participantMode === "STEALTH" || (participantMode === "SCREENSHARE"))) && clegId && meetingId && token && !isMeetingLeft && (!camMandatoryN || camPermissionN) && (!micMandatoryN || micPermissionN)) ? (      
+      (( (participantMode === "AGENT" && !JoinWithInteraction) || (participantMode === "CLIENT" && !JoinWithInteraction) || (participantMode === "STEALTH" || (participantMode === "SCREENSHARE" && !JoinWithInteraction))) && clegId && meetingId && token && !isMeetingLeft && (!camMandatoryN || camPermissionN) && (!micMandatoryN || micPermissionN)) ? (      
           <MeetingProvider
             config={{
               meetingId,

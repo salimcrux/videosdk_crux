@@ -63,6 +63,7 @@ const meetingTitle = getConfig().title;
 
   return (
     <>
+    {!(isPresenting && participantMode === participantModes.SCREENSHARE) && (
     <div
       className={`flex flex-col md:flex-row flex-grow m-3 items-center justify-center ${
         participantIds.length < 2 && !sideBarMode && !isPresenting
@@ -75,7 +76,7 @@ const meetingTitle = getConfig().title;
         ? "md:px-14"
         : "md:px-0"
       }`}
-    >      
+    >    
       <div
         className={`flex ${
           isPresenting && isMobile ? "flex-row" : "flex-col"
@@ -160,8 +161,9 @@ const meetingTitle = getConfig().title;
             );
           }
         )}
-      </div>
+      </div>    
     </div>
+    )}
     </>
   );
   

@@ -29,6 +29,16 @@ const SideBarTabView = ({
       return !stealthParticipantArr.includes(participantId);
     }
   );
+  const handleCloseSidebar = () => {
+    if (sideBarMode === "CHAT") {      
+      if (typeof window.parent.chat_window_close === "function") {
+        window.parent.chat_window_close();
+      }
+      // To run on localhost uncomment below code
+      // window.parent.postMessage({ type: "chat_window_close" }, "*");
+    }
+    handleClose();
+  };
   //------------------//
 
   return (
@@ -82,7 +92,8 @@ const SideBarTabView = ({
                 </p> */}
                 <button
                   className="text-white"
-                  onClick={handleClose}
+                  // onClick={handleClose}
+                  onClick={handleCloseSidebar}
                   style={{ margin: 0, padding: 0 }}
                 >
                   <XMarkIcon className="h-5 w-5" />

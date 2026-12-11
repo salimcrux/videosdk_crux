@@ -35,6 +35,8 @@
       const pName = params.get('pName');
       const pid = params.get('pid');
       const redirectUrl = params.get('redirectUrl');
+      const screenShareMode = params.get('screenShareMode');
+      const JoinWithInteraction = params.get('JoinWithInteraction');
       // const redirectUrl = "";
 
       window.APP_CONFIG = {
@@ -50,7 +52,7 @@
         promoUrl: "media/infographics.mp4",
         promoText: "Promo Text ....",  
         AllowChat: true,   // CLient and Admin -- Done
-        AllowRaiseHand: false,  // not displayed on agent mobile if true
+          AllowRaiseHand: true,  // not displayed on agent mobile if true
         AllowScreenShare: true,
         ParticipantPanelView: true,         
         canToggleRemoteMic: true, 
@@ -58,12 +60,13 @@
         canChangeSelfResolution: true,
         canChangeRemoteResolution: true,
         targetWindow: "top",
+        // JoinWithInteraction: JoinWithInteraction,
         JoinWithInteraction: false,
         camAllowed: true,   
         camMandatory: false,
         micAllowed: true,        
         micMandatory: false,  
-        screenShareMode: "sharer",   //sharer/viewer, if mode = SCREENSHARE     
+        screenShareMode: screenShareMode,   //sharer/viewer, if mode = SCREENSHARE     
       };
     </script>
   </head>
